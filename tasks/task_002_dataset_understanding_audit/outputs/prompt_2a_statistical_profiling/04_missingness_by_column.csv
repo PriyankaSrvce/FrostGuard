@@ -1,0 +1,221 @@
+worksheet,sheet_group,column_position,column_name,semantic_role,total_rows,non_null_count,null_count,null_pct,blank_string_count,missingness_tier,dd_documented_nullable,dd_agrees_with_observed,missingness_pattern_explanation
+Master_Observations,Substantive Data / Result / Evidence,1,observation_id,Identifier,10000,10000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Master_Observations,Substantive Data / Result / Evidence,2,timestamp,Temporal,10000,10000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Master_Observations,Substantive Data / Result / Evidence,3,batch_id,Relationship,10000,10000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Master_Observations,Substantive Data / Result / Evidence,4,parent_batch_id,Relationship,10000,0,10000,100.0,0,Complete (100%),YES,True,Structurally expected in V3 sample: all 250 observed batches in Master_Observations are root batches (parent_batch_id is null in Batches too).
+Master_Observations,Substantive Data / Result / Evidence,5,product_id,Relationship,10000,10000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Master_Observations,Substantive Data / Result / Evidence,6,product_name,Descriptive,10000,10000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Master_Observations,Substantive Data / Result / Evidence,7,product_type,Descriptive,10000,10000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Master_Observations,Substantive Data / Result / Evidence,8,manufactured_date,Temporal,10000,10000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Master_Observations,Substantive Data / Result / Evidence,9,expiry_date,Temporal,10000,10000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Master_Observations,Substantive Data / Result / Evidence,10,age_days,Calculated,10000,10000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Master_Observations,Substantive Data / Result / Evidence,11,batch_status,Status,10000,10000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Master_Observations,Substantive Data / Result / Evidence,12,location_id,Relationship,10000,10000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Master_Observations,Substantive Data / Result / Evidence,13,location_name,Descriptive,10000,10000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Master_Observations,Substantive Data / Result / Evidence,14,location_type,Descriptive,10000,10000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Master_Observations,Substantive Data / Result / Evidence,15,district,Descriptive,10000,10000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Master_Observations,Substantive Data / Result / Evidence,16,state,Descriptive,10000,10000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Master_Observations,Substantive Data / Result / Evidence,17,gps_lat,Measurement,10000,10000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Master_Observations,Substantive Data / Result / Evidence,18,gps_lng,Measurement,10000,10000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Master_Observations,Substantive Data / Result / Evidence,19,zone_id,Relationship,10000,10000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Master_Observations,Substantive Data / Result / Evidence,20,device_id,Relationship,10000,10000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Master_Observations,Substantive Data / Result / Evidence,21,temperature_c,Measurement,10000,10000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Master_Observations,Substantive Data / Result / Evidence,22,humidity_pct,Measurement,10000,10000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Master_Observations,Substantive Data / Result / Evidence,23,light_lux,Measurement,10000,10000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Master_Observations,Substantive Data / Result / Evidence,24,shock_g,Measurement,10000,10000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Master_Observations,Substantive Data / Result / Evidence,25,temp_min_limit,Configuration,10000,10000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Master_Observations,Substantive Data / Result / Evidence,26,temp_max_limit,Configuration,10000,10000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Master_Observations,Substantive Data / Result / Evidence,27,temp_excursion,Calculated,10000,10000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Master_Observations,Substantive Data / Result / Evidence,28,humidity_excursion,Calculated,10000,10000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Master_Observations,Substantive Data / Result / Evidence,29,light_excursion,Calculated,10000,10000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Master_Observations,Substantive Data / Result / Evidence,30,mechanical_excursion,Calculated,10000,10000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Master_Observations,Substantive Data / Result / Evidence,31,in_excursion,Calculated,10000,10000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Master_Observations,Substantive Data / Result / Evidence,32,mkt_celsius,Calculated,10000,10000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Master_Observations,Substantive Data / Result / Evidence,33,cpis_current,Calculated,10000,10000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Master_Observations,Substantive Data / Result / Evidence,34,ersl_days,Calculated,10000,10000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Master_Observations,Substantive Data / Result / Evidence,35,provenance,Descriptive,10000,10000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Master_Observations,Substantive Data / Result / Evidence,36,batch_status_reference_date,Temporal,10000,10000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Products,Substantive Data / Result / Evidence,1,product_id,Identifier,16,16,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Products,Substantive Data / Result / Evidence,2,name,Descriptive,16,16,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Products,Substantive Data / Result / Evidence,3,product_type,Descriptive,16,16,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Products,Substantive Data / Result / Evidence,4,manufacturer_id,Relationship,16,16,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Products,Substantive Data / Result / Evidence,5,nominal_shelf_days,Configuration,16,16,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Products,Substantive Data / Result / Evidence,6,temp_min_celsius,Configuration,16,16,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Products,Substantive Data / Result / Evidence,7,temp_max_celsius,Configuration,16,16,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Products,Substantive Data / Result / Evidence,8,humidity_max_pct,Configuration,16,16,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Products,Substantive Data / Result / Evidence,9,light_max_lux,Configuration,16,16,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Products,Substantive Data / Result / Evidence,10,vibration_max_g,Configuration,16,16,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Products,Substantive Data / Result / Evidence,11,mkt_activation_energy,Configuration,16,16,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+CPIS_Weight_Config,Substantive Data / Result / Evidence,1,product_id,Relationship,16,16,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+CPIS_Weight_Config,Substantive Data / Result / Evidence,2,product_name,Descriptive,16,16,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+CPIS_Weight_Config,Substantive Data / Result / Evidence,3,weight_config_id,Identifier,16,16,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+CPIS_Weight_Config,Substantive Data / Result / Evidence,4,thermal_weight,Configuration,16,16,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+CPIS_Weight_Config,Substantive Data / Result / Evidence,5,humidity_weight,Configuration,16,16,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+CPIS_Weight_Config,Substantive Data / Result / Evidence,6,light_weight,Configuration,16,16,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+CPIS_Weight_Config,Substantive Data / Result / Evidence,7,mechanical_weight,Configuration,16,16,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+CPIS_Weight_Config,Substantive Data / Result / Evidence,8,age_weight,Configuration,16,16,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+CPIS_Weight_Config,Substantive Data / Result / Evidence,9,weight_sum,Calculated,16,16,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+CPIS_Weight_Config,Substantive Data / Result / Evidence,10,formula_version,Configuration,16,16,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+CPIS_Weight_Config,Substantive Data / Result / Evidence,11,config_source,Configuration,16,16,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+CPIS_Weight_Config,Substantive Data / Result / Evidence,12,config_status,Configuration,16,16,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Batches,Substantive Data / Result / Evidence,1,batch_id,Identifier,500,500,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Batches,Substantive Data / Result / Evidence,2,parent_batch_id,Relationship,500,50,450,90.0,0,High (60-99.9%),YES,True,Structurally expected: 450 batches (90.0%) are root manufactured lots; 50 batches (10.0%) are split child batches with a parent_batch_id.
+Batches,Substantive Data / Result / Evidence,3,product_id,Relationship,500,500,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Batches,Substantive Data / Result / Evidence,4,manufactured_date,Temporal,500,500,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Batches,Substantive Data / Result / Evidence,5,expiry_date,Temporal,500,500,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Batches,Substantive Data / Result / Evidence,6,quantity_initial,Measurement,500,500,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Batches,Substantive Data / Result / Evidence,7,quantity_current,Measurement,500,500,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Batches,Substantive Data / Result / Evidence,8,current_location,Relationship,500,500,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Batches,Substantive Data / Result / Evidence,9,current_zone_id,Relationship,500,500,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Batches,Substantive Data / Result / Evidence,10,batch_status,Status,500,500,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Batches,Substantive Data / Result / Evidence,11,cpis_current,Calculated,500,500,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Batches,Substantive Data / Result / Evidence,12,ersl_days,Calculated,500,500,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Batches,Substantive Data / Result / Evidence,13,deleted_at,Temporal,500,0,500,100.0,0,Complete (100%),YES,True,Structurally expected: soft-delete timestamp column; 0 of 500 batches are soft-deleted in the V3 snapshot.
+Batches,Substantive Data / Result / Evidence,14,batch_status_as_of_date,Temporal,500,500,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Facilities,Substantive Data / Result / Evidence,1,location_id,Identifier,50,50,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Facilities,Substantive Data / Result / Evidence,2,name,Descriptive,50,50,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Facilities,Substantive Data / Result / Evidence,3,location_type,Descriptive,50,50,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Facilities,Substantive Data / Result / Evidence,4,address,Descriptive,50,50,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Facilities,Substantive Data / Result / Evidence,5,district,Descriptive,50,50,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Facilities,Substantive Data / Result / Evidence,6,state,Descriptive,50,50,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Facilities,Substantive Data / Result / Evidence,7,pincode,Descriptive,50,50,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Facilities,Substantive Data / Result / Evidence,8,gps_lat,Measurement,50,50,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Facilities,Substantive Data / Result / Evidence,9,gps_lng,Measurement,50,50,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Storage_Zones,Substantive Data / Result / Evidence,1,zone_id,Identifier,102,102,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Storage_Zones,Substantive Data / Result / Evidence,2,location_id,Relationship,102,102,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Storage_Zones,Substantive Data / Result / Evidence,3,zone_label,Descriptive,102,102,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Storage_Zones,Substantive Data / Result / Evidence,4,insulation_rating,Configuration,102,102,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Storage_Zones,Substantive Data / Result / Evidence,5,capacity_vials,Measurement,102,102,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Storage_Zones,Substantive Data / Result / Evidence,6,has_backup_power,Configuration,102,102,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Storage_Zones,Substantive Data / Result / Evidence,7,zone_notes,Descriptive,102,102,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Vehicles,Substantive Data / Result / Evidence,1,vehicle_id,Identifier,50,50,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Vehicles,Substantive Data / Result / Evidence,2,registration,Descriptive,50,50,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Vehicles,Substantive Data / Result / Evidence,3,vehicle_type,Descriptive,50,50,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Vehicles,Substantive Data / Result / Evidence,4,refrigeration_type,Configuration,50,50,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Vehicles,Substantive Data / Result / Evidence,5,insulation_rating,Configuration,50,50,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Vehicles,Substantive Data / Result / Evidence,6,max_load_vials,Measurement,50,50,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Vehicles,Substantive Data / Result / Evidence,7,assigned_driver,Descriptive,50,50,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Vehicles,Substantive Data / Result / Evidence,8,contact_phone,Descriptive,50,50,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Vehicles,Substantive Data / Result / Evidence,9,last_calibration,Temporal,50,50,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Shipments,Substantive Data / Result / Evidence,1,shipment_id,Identifier,1000,1000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Shipments,Substantive Data / Result / Evidence,2,batch_id,Relationship,1000,1000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Shipments,Substantive Data / Result / Evidence,3,origin_location,Relationship,1000,1000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Shipments,Substantive Data / Result / Evidence,4,destination_loc,Relationship,1000,1000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Shipments,Substantive Data / Result / Evidence,5,vehicle_id,Relationship,1000,1000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Shipments,Substantive Data / Result / Evidence,6,origin_zone_id,Relationship,1000,1000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Shipments,Substantive Data / Result / Evidence,7,dest_zone_id,Relationship,1000,1000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Shipments,Substantive Data / Result / Evidence,8,departed_at,Temporal,1000,1000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Shipments,Substantive Data / Result / Evidence,9,arrived_at,Temporal,1000,1000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Shipments,Substantive Data / Result / Evidence,10,shipment_status,Status,1000,1000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Shipments,Substantive Data / Result / Evidence,11,mongo_gps_ref,Relationship,1000,1000,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Sensor_Events,Substantive Data / Result / Evidence,1,event_id,Identifier,183,183,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Sensor_Events,Substantive Data / Result / Evidence,2,location_id,Relationship,183,183,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Sensor_Events,Substantive Data / Result / Evidence,3,zone_id,Relationship,183,183,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Sensor_Events,Substantive Data / Result / Evidence,4,device_id,Relationship,183,183,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Sensor_Events,Substantive Data / Result / Evidence,5,event_type,Status,183,183,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Sensor_Events,Substantive Data / Result / Evidence,6,severity,Status,183,183,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Sensor_Events,Substantive Data / Result / Evidence,7,measured_value,Measurement,183,183,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Sensor_Events,Substantive Data / Result / Evidence,8,threshold_value,Configuration,183,183,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Sensor_Events,Substantive Data / Result / Evidence,9,breach_duration_min,Calculated,183,183,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Sensor_Events,Substantive Data / Result / Evidence,10,detected_at,Temporal,183,183,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Sensor_Events,Substantive Data / Result / Evidence,11,resolved_at,Temporal,183,183,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Sensor_Events,Substantive Data / Result / Evidence,12,mongo_raw_ref,Relationship,183,183,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+CPIS_Results,Substantive Data / Result / Evidence,1,cpis_id,Identifier,500,500,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+CPIS_Results,Substantive Data / Result / Evidence,2,batch_id,Relationship,500,500,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+CPIS_Results,Substantive Data / Result / Evidence,3,thermal_stress,Measurement,500,500,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+CPIS_Results,Substantive Data / Result / Evidence,4,humidity_stress,Measurement,500,500,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+CPIS_Results,Substantive Data / Result / Evidence,5,light_stress,Measurement,500,500,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+CPIS_Results,Substantive Data / Result / Evidence,6,mechanical_stress,Measurement,500,500,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+CPIS_Results,Substantive Data / Result / Evidence,7,age_stress,Measurement,500,500,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+CPIS_Results,Substantive Data / Result / Evidence,8,cpis_value,Calculated,500,500,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+CPIS_Results,Substantive Data / Result / Evidence,9,cpis_tier,Calculated,500,500,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+CPIS_Results,Substantive Data / Result / Evidence,10,recommendation,Calculated,500,500,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+CPIS_Results,Substantive Data / Result / Evidence,11,triggered_by_event,Relationship,500,80,420,84.0,0,High (60-99.9%),YES,True,Conditionally missing: populated for 80 batches (16.0%) whose CPIS update was linked to a specific Sensor_Events.event_id; null for 420 baseline/non-event batch scores.
+CPIS_Results,Substantive Data / Result / Evidence,12,computed_at,Temporal,500,500,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+CPIS_Results,Substantive Data / Result / Evidence,13,product_id,Relationship,500,500,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+CPIS_Results,Substantive Data / Result / Evidence,14,weight_config_id,Relationship,500,500,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+ERSL_Results,Substantive Data / Result / Evidence,1,batch_id,Identifier,500,500,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+ERSL_Results,Substantive Data / Result / Evidence,2,assessment_date,Temporal,500,500,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+ERSL_Results,Substantive Data / Result / Evidence,3,expiry_date,Temporal,500,500,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+ERSL_Results,Substantive Data / Result / Evidence,4,original_remaining_days,Calculated,500,500,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+ERSL_Results,Substantive Data / Result / Evidence,5,penalty_days,Calculated,500,500,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+ERSL_Results,Substantive Data / Result / Evidence,6,ersl_days,Calculated,500,500,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+ERSL_Results,Substantive Data / Result / Evidence,7,incident_count,Measurement,500,500,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+ERSL_Results,Substantive Data / Result / Evidence,8,is_expired_by_calendar,Calculated,500,500,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+ERSL_Results,Substantive Data / Result / Evidence,9,is_compromised_to_zero,Calculated,500,500,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+MKT_Results,Substantive Data / Result / Evidence,1,batch_id,Identifier,500,500,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+MKT_Results,Substantive Data / Result / Evidence,2,product_id,Relationship,500,500,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+MKT_Results,Substantive Data / Result / Evidence,3,product_name,Descriptive,500,500,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+MKT_Results,Substantive Data / Result / Evidence,4,mkt_status,Status,500,500,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+MKT_Results,Substantive Data / Result / Evidence,5,mkt_celsius,Calculated,500,250,250,50.0,0,Moderate (20-60%),YES,True,Conditionally missing by mkt_status: populated for all 250 VALID batches (reading_count=40); null for all 250 INSUFFICIENT_DATA batches (reading_count=0).
+MKT_Results,Substantive Data / Result / Evidence,6,mkt_kelvin,Calculated,500,250,250,50.0,0,Moderate (20-60%),YES,True,Conditionally missing by mkt_status: populated for all 250 VALID batches; null for all 250 INSUFFICIENT_DATA batches.
+MKT_Results,Substantive Data / Result / Evidence,7,reading_count,Measurement,500,500,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+MKT_Results,Substantive Data / Result / Evidence,8,duration_hours,Measurement,500,500,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+MKT_Results,Substantive Data / Result / Evidence,9,arithmetic_mean_c,Calculated,500,250,250,50.0,0,Moderate (20-60%),YES,True,Conditionally missing by mkt_status: populated for all 250 VALID batches; null for all 250 INSUFFICIENT_DATA batches.
+MKT_Results,Substantive Data / Result / Evidence,10,activation_energy_dh,Configuration,500,500,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+BRPE_Results,Substantive Data / Result / Evidence,1,source_event_id,Relationship,6448,6448,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+BRPE_Results,Substantive Data / Result / Evidence,2,origin_incident_id,Relationship,6448,6448,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+BRPE_Results,Substantive Data / Result / Evidence,3,origin_batch_id,Relationship,6448,6448,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+BRPE_Results,Substantive Data / Result / Evidence,4,assessed_batch_id,Relationship,6448,6448,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+BRPE_Results,Substantive Data / Result / Evidence,5,propagation_status,Status,6448,6448,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+BRPE_Results,Substantive Data / Result / Evidence,6,rule_id,Configuration,6448,6448,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+BRPE_Results,Substantive Data / Result / Evidence,7,relationship_type,Descriptive,6448,6448,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+BRPE_Results,Substantive Data / Result / Evidence,8,parent_batch_id,Relationship,6448,660,5788,89.7643,0,High (60-99.9%),YES,True,"Conditionally missing by lineage context: populated for all 633 split_child rows plus 27 direct/co_located rows involving a child batch (660 non-null, 10.24%); null for 5,788 root-batch rows (89.76%)."
+BRPE_Results,Substantive Data / Result / Evidence,9,shipment_id,Relationship,6448,1488,4960,76.9231,0,High (60-99.9%),YES,True,"Conditionally missing by shipment association: populated for 1,488 rows (23.08%) where the assessed/origin batch has a linked shipment; null for 4,960 rows (76.92%)."
+BRPE_Results,Substantive Data / Result / Evidence,10,source_facility_id,Relationship,6448,6448,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+BRPE_Results,Substantive Data / Result / Evidence,11,dest_facility_id,Relationship,6448,6448,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+BRPE_Results,Substantive Data / Result / Evidence,12,storage_zone_id,Relationship,6448,6448,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+BRPE_Results,Substantive Data / Result / Evidence,13,exposure_start,Temporal,6448,6448,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+BRPE_Results,Substantive Data / Result / Evidence,14,exposure_end,Temporal,6448,6448,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+BRPE_Results,Substantive Data / Result / Evidence,15,exposure_overlap_min,Calculated,6448,5815,633,9.817,0,Low (<20%),YES,True,"Conditionally missing by relationship_type: populated for all 4,996 direct and 819 co_located rows (5,815 rows, 90.18%); null for all 633 split_child lineage rows (9.82%)."
+BRPE_Results,Substantive Data / Result / Evidence,16,propagation_path,Calculated,6448,6448,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+BRPE_Results,Substantive Data / Result / Evidence,17,path_length,Calculated,6448,6448,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+BRPE_Results,Substantive Data / Result / Evidence,18,propagation_depth,Calculated,6448,6448,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+BRPE_Results,Substantive Data / Result / Evidence,19,cpis_at_assessment,Calculated,6448,6448,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+BRPE_Results,Substantive Data / Result / Evidence,20,risk_tier,Calculated,6448,6448,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+BRPE_Results,Substantive Data / Result / Evidence,21,recommended_action,Calculated,6448,6448,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+BRPE_Results,Substantive Data / Result / Evidence,22,explanation,Calculated,6448,6448,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+BRPE_Results,Substantive Data / Result / Evidence,23,evidence_status,Status,6448,6448,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+BRPE_Results,Substantive Data / Result / Evidence,24,rule_version,Configuration,6448,6448,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+BRPE_Results,Substantive Data / Result / Evidence,25,assessed_at,Temporal,6448,6448,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+BRPE_Results,Substantive Data / Result / Evidence,26,assessment_id,Identifier,6448,6448,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Data_Dictionary,Metadata / Documentation,1,Worksheet,Metadata / documentation,220,220,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Data_Dictionary,Metadata / Documentation,2,Table,Metadata / documentation,220,220,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Data_Dictionary,Metadata / Documentation,3,Column_Name,Metadata / documentation,220,220,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Data_Dictionary,Metadata / Documentation,4,Description,Metadata / documentation,220,220,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Data_Dictionary,Metadata / Documentation,5,Data_Type,Metadata / documentation,220,220,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Data_Dictionary,Metadata / Documentation,6,Unit,Metadata / documentation,220,50,170,77.2727,0,High (60-99.9%),NO,False,Metadata optional attribute: 50 measurement/temporal/flag columns have explicit units; 170 ID/text/metadata columns have no physical unit (DD marks Nullable=NO).
+Data_Dictionary,Metadata / Documentation,7,Key_Type,Metadata / documentation,220,220,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Data_Dictionary,Metadata / Documentation,8,Nullable,Metadata / documentation,220,220,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Data_Dictionary,Metadata / Documentation,9,Valid_Range,Metadata / documentation,220,220,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Data_Dictionary,Metadata / Documentation,10,Provenance,Metadata / documentation,220,220,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Data_Dictionary,Metadata / Documentation,11,Formula,Metadata / documentation,220,11,209,95.0,0,High (60-99.9%),NO,False,Metadata optional attribute: 11 derived columns have explicit symbolic formula strings; 209 non-formula columns are null (DD marks Nullable=NO).
+Data_Dictionary,Metadata / Documentation,12,Example_Value,Metadata / documentation,220,202,18,8.1818,0,Low (<20%),NO,False,Metadata gap on V3-appended/all-null rows: 18 rows (2 all-null columns parent_batch_id & deleted_at + 16 V3-appended rows 204..219) have null Example_Value (DD marks Nullable=NO).
+Data_Dictionary,Metadata / Documentation,13,Validation_Rule,Metadata / documentation,220,220,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Data_Quality_Report,Metadata / Documentation,1,Metric,Metadata / documentation,17,17,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Data_Quality_Report,Metadata / Documentation,2,Value,Metadata / documentation,17,17,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Data_Quality_Report,Metadata / Documentation,3,Target,Metadata / documentation,17,17,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Data_Quality_Report,Metadata / Documentation,4,Status,Metadata / status,17,17,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Provenance_Report,Metadata / Documentation,1,Section,Metadata / documentation,15,15,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Provenance_Report,Metadata / Documentation,2,Entity,Metadata / documentation,15,15,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Provenance_Report,Metadata / Documentation,3,Category,Metadata / documentation,15,15,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Provenance_Report,Metadata / Documentation,4,Count,Metadata / documentation,15,14,1,6.6667,0,Low (<20%),NO,False,"Metadata note row: 14 entity rows have numeric counts; row 15 (Section='NOTE', Category='COUNTING_RULE') has null Count (DD marks Nullable=NO)."
+Provenance_Report,Metadata / Documentation,5,Notes,Metadata / documentation,15,15,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Change_Log,Metadata / Documentation,1,Version,Metadata / documentation,7,7,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Change_Log,Metadata / Documentation,2,Date,Metadata / temporal,7,7,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Change_Log,Metadata / Documentation,3,Component,Metadata / documentation,7,7,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Change_Log,Metadata / Documentation,4,Change,Metadata / documentation,7,7,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+BRPE_Synthetic_Evidence,Substantive Data / Result / Evidence,1,synthetic_evidence_id,Identifier,1638,1638,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+BRPE_Synthetic_Evidence,Substantive Data / Result / Evidence,2,assessment_id,Relationship,1638,1638,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+BRPE_Synthetic_Evidence,Substantive Data / Result / Evidence,3,source_event_id,Relationship,1638,1638,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+BRPE_Synthetic_Evidence,Substantive Data / Result / Evidence,4,batch_id,Relationship,1638,1638,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+BRPE_Synthetic_Evidence,Substantive Data / Result / Evidence,5,batch_role,Descriptive,1638,1638,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+BRPE_Synthetic_Evidence,Substantive Data / Result / Evidence,6,facility_id,Relationship,1638,1638,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+BRPE_Synthetic_Evidence,Substantive Data / Result / Evidence,7,storage_zone_id,Relationship,1638,1638,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+BRPE_Synthetic_Evidence,Substantive Data / Result / Evidence,8,occupancy_start,Temporal,1638,1638,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+BRPE_Synthetic_Evidence,Substantive Data / Result / Evidence,9,occupancy_end,Temporal,1638,1638,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+BRPE_Synthetic_Evidence,Substantive Data / Result / Evidence,10,evidence_basis,Descriptive,1638,1638,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+BRPE_Synthetic_Evidence,Substantive Data / Result / Evidence,11,scenario_note,Descriptive,1638,1638,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Methodology_Notes,Metadata / Documentation,1,Topic,Metadata / documentation,12,12,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Methodology_Notes,Metadata / Documentation,2,Definition / status,Metadata / documentation,12,12,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).
+Methodology_Notes,Metadata / Documentation,3,Important interpretation,Metadata / documentation,12,12,0,0.0,0,0% (No Missing Values),NO,True,Complete (100% populated across all rows).

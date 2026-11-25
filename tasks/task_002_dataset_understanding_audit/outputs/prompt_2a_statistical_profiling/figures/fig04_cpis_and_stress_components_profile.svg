@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 460" width="980" height="460" style="font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif; background: #ffffff;">
+<rect width="980" height="460" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="30" y="34" font-size="18" font-weight="700" fill="#0f172a">Figure 4: CPIS_Results (N = 500 Batches) — Tier Distribution &amp; 5 Stress Component Means/Non-Zero Rates</text>
+<text x="30" y="54" font-size="12" fill="#475569">Left: Batch counts by CPIS Tier | Right: Mean stress value [0..1] and count of batches with elevated stress (&gt; baseline)</text>
+<rect x="30" y="75" width="435" height="355" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="48" y="102" font-size="13.5" font-weight="700" fill="#0f172a">CPIS Tier Breakdown (500 Batches)</text>
+<text x="48" y="135" font-size="12" font-weight="600" fill="#1e293b">intact (0.75 - 1.00)</text>
+<rect x="48" y="143" width="207.7" height="20" rx="3" fill="#16a34a"/>
+<text x="263.7" y="157" font-size="11.5" font-weight="600" fill="#0f172a">472 batches (94.4%)</text>
+<text x="48" y="190" font-size="12" font-weight="600" fill="#1e293b">monitor (0.50 - &lt;0.75)</text>
+<rect x="48" y="198" width="7.5" height="20" rx="3" fill="#ca8a04"/>
+<text x="63.5" y="212" font-size="11.5" font-weight="600" fill="#0f172a">17 batches (3.4%)</text>
+<text x="48" y="245" font-size="12" font-weight="600" fill="#1e293b">assess (0.25 - &lt;0.50)</text>
+<rect x="48" y="253" width="4.0" height="20" rx="3" fill="#ea580c"/>
+<text x="60.0" y="267" font-size="11.5" font-weight="600" fill="#0f172a">9 batches (1.8%)</text>
+<text x="48" y="300" font-size="12" font-weight="600" fill="#1e293b">compromised (0.00 - &lt;0.25)</text>
+<rect x="48" y="308" width="4.0" height="20" rx="3" fill="#dc2626"/>
+<text x="60.0" y="322" font-size="11.5" font-weight="600" fill="#0f172a">2 batches (0.4%)</text>
+<text x="48" y="375" font-size="11" fill="#475569">cpis_value Summary: Min = 0.0773 | Q25 = 0.9960 | Median = 0.9970</text>
+<text x="48" y="393" font-size="11" fill="#475569">Mean = 0.9587 | Q75 = 0.9970 | Max = 0.9980 | Mode = 0.9970 (320 batches)</text>
+<rect x="495" y="75" width="455" height="355" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="513" y="102" font-size="13.5" font-weight="700" fill="#0f172a">5 Component Stress Indices (Range [0.0, 1.0])</text>
+<text x="513" y="132" font-size="12" font-weight="600" fill="#1e293b">thermal_stress (distinct=4)</text>
+<rect x="513" y="139" width="79.4" height="18" rx="3" fill="#2563eb"/>
+<text x="600.4" y="152" font-size="11" fill="#0f172a">Mean=0.0441 | Elevated (&gt;0.0): 39/500 (7.8%)</text>
+<text x="513" y="186" font-size="12" font-weight="600" fill="#1e293b">humidity_stress (distinct=3)</text>
+<rect x="513" y="193" width="41.4" height="18" rx="3" fill="#0d9488"/>
+<text x="562.4" y="206" font-size="11" fill="#0f172a">Mean=0.0230 | Elevated (&gt;0.0): 15/500 (3.0%)</text>
+<text x="513" y="240" font-size="12" font-weight="600" fill="#1e293b">light_stress (distinct=3)</text>
+<rect x="513" y="247" width="52.2" height="18" rx="3" fill="#d97706"/>
+<text x="573.2" y="260" font-size="11" fill="#0f172a">Mean=0.0290 | Elevated (&gt;0.0): 19/500 (3.8%)</text>
+<text x="513" y="294" font-size="12" font-weight="600" fill="#1e293b">mechanical_stress (distinct=4)</text>
+<rect x="513" y="301" width="63.7" height="18" rx="3" fill="#7c3aed"/>
+<text x="584.7" y="314" font-size="11" fill="#0f172a">Mean=0.0354 | Elevated (&gt;0.0): 21/500 (4.2%)</text>
+<text x="513" y="348" font-size="12" font-weight="600" fill="#1e293b">age_stress (baseline=0.02) (distinct=71)</text>
+<rect x="513" y="355" width="121.5" height="18" rx="3" fill="#475569"/>
+<text x="642.5" y="368" font-size="11" fill="#0f172a">Mean=0.0675 | Elevated (&gt;0.02): 80/500 (16.0%)</text>
+</svg>

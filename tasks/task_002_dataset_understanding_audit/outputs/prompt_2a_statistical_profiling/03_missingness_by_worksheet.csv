@@ -1,0 +1,20 @@
+worksheet_order,worksheet_name,sheet_group,total_rows,total_columns,total_cells,null_cells,blank_string_cells,sheet_null_pct,columns_with_nulls_count,columns_with_nulls_list
+1,Master_Observations,Substantive Data / Result / Evidence,10000,36,360000,10000,0,2.7778,1,parent_batch_id
+2,Products,Substantive Data / Result / Evidence,16,11,176,0,0,0.0,0,None
+3,CPIS_Weight_Config,Substantive Data / Result / Evidence,16,12,192,0,0,0.0,0,None
+4,Batches,Substantive Data / Result / Evidence,500,14,7000,950,0,13.5714,2,"parent_batch_id, deleted_at"
+5,Facilities,Substantive Data / Result / Evidence,50,9,450,0,0,0.0,0,None
+6,Storage_Zones,Substantive Data / Result / Evidence,102,7,714,0,0,0.0,0,None
+7,Vehicles,Substantive Data / Result / Evidence,50,9,450,0,0,0.0,0,None
+8,Shipments,Substantive Data / Result / Evidence,1000,11,11000,0,0,0.0,0,None
+9,Sensor_Events,Substantive Data / Result / Evidence,183,12,2196,0,0,0.0,0,None
+10,CPIS_Results,Substantive Data / Result / Evidence,500,14,7000,420,0,6.0,1,triggered_by_event
+11,ERSL_Results,Substantive Data / Result / Evidence,500,9,4500,0,0,0.0,0,None
+12,MKT_Results,Substantive Data / Result / Evidence,500,10,5000,750,0,15.0,3,"mkt_celsius, mkt_kelvin, arithmetic_mean_c"
+13,BRPE_Results,Substantive Data / Result / Evidence,6448,26,167648,11381,0,6.7886,3,"parent_batch_id, shipment_id, exposure_overlap_min"
+14,Data_Dictionary,Metadata / Documentation,220,13,2860,397,0,13.8811,3,"Unit, Formula, Example_Value"
+15,Data_Quality_Report,Metadata / Documentation,17,4,68,0,0,0.0,0,None
+16,Provenance_Report,Metadata / Documentation,15,5,75,1,0,1.3333,1,Count
+17,Change_Log,Metadata / Documentation,7,4,28,0,0,0.0,0,None
+18,BRPE_Synthetic_Evidence,Substantive Data / Result / Evidence,1638,11,18018,0,0,0.0,0,None
+19,Methodology_Notes,Metadata / Documentation,12,3,36,0,0,0.0,0,None

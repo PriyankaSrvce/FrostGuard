@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 440" width="980" height="440" style="font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif; background: #ffffff;">
+<rect width="980" height="440" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="30" y="34" font-size="18" font-weight="700" fill="#0f172a">Figure 5: ERSL_Results (N = 500) &amp; MKT_Results (N = 500) — Descriptive Distributions</text>
+<text x="30" y="54" font-size="12" fill="#475569">Left: ERSL_Results shelf-life days &amp; penalty distribution (as of 2024-06-30) | Right: MKT_Results status &amp; temperature comparison</text>
+<rect x="30" y="75" width="445" height="335" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="48" y="100" font-size="13.5" font-weight="700" fill="#0f172a">ERSL_Results: ersl_days Distribution (N = 500)</text>
+<text x="48" y="118" font-size="11" fill="#475569">Min=58d | Q25=549.8d | Med=598.5d | Mean=580.6d | Q75=649.2d | Max=1032d</text>
+<text x="48" y="135" font-size="11" fill="#475569">penalty_days: 0d for 420 batches (84.0%); 6..96d for 80 batches (16.0%, mean=4.98d)</text>
+<line x1="70" y1="365" x2="450.0" y2="365" stroke="#94a3b8" stroke-width="1"/>
+<rect x="71.5" y="346.4" width="20.8" height="18.6" fill="#0d9488" fill-opacity="0.85"/>
+<rect x="95.2" y="325.2" width="20.8" height="39.8" fill="#0d9488" fill-opacity="0.85"/>
+<rect x="119.0" y="322.6" width="20.8" height="42.4" fill="#0d9488" fill-opacity="0.85"/>
+<rect x="142.8" y="322.6" width="20.8" height="42.4" fill="#0d9488" fill-opacity="0.85"/>
+<rect x="166.5" y="362.3" width="20.8" height="2.7" fill="#0d9488" fill-opacity="0.85"/>
+<rect x="190.2" y="365.0" width="20.8" height="0.0" fill="#0d9488" fill-opacity="0.85"/>
+<rect x="214.0" y="363.7" width="20.8" height="1.3" fill="#0d9488" fill-opacity="0.85"/>
+<rect x="237.8" y="354.4" width="20.8" height="10.6" fill="#0d9488" fill-opacity="0.85"/>
+<rect x="261.5" y="170.0" width="20.8" height="195.0" fill="#0d9488" fill-opacity="0.85"/>
+<rect x="285.2" y="176.6" width="20.8" height="188.4" fill="#0d9488" fill-opacity="0.85"/>
+<rect x="309.0" y="359.7" width="20.8" height="5.3" fill="#0d9488" fill-opacity="0.85"/>
+<rect x="332.8" y="365.0" width="20.8" height="0.0" fill="#0d9488" fill-opacity="0.85"/>
+<rect x="356.5" y="365.0" width="20.8" height="0.0" fill="#0d9488" fill-opacity="0.85"/>
+<rect x="380.2" y="362.3" width="20.8" height="2.7" fill="#0d9488" fill-opacity="0.85"/>
+<rect x="404.0" y="322.6" width="20.8" height="42.4" fill="#0d9488" fill-opacity="0.85"/>
+<rect x="427.8" y="293.4" width="20.8" height="71.6" fill="#0d9488" fill-opacity="0.85"/>
+<text x="70" y="381" font-size="10" text-anchor="middle" fill="#475569">58 days</text>
+<text x="260.0" y="381" font-size="10" text-anchor="middle" fill="#475569">545 days</text>
+<text x="450.0" y="381" font-size="10" text-anchor="middle" fill="#475569">1032 days</text>
+<text x="64" y="178.0" font-size="10" text-anchor="end" fill="#64748b">147</text>
+<rect x="505" y="75" width="445" height="335" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="523" y="100" font-size="13.5" font-weight="700" fill="#0f172a">MKT_Results: Status &amp; Valid MKT Distribution (N = 500)</text>
+<text x="523" y="122" font-size="11.5" font-weight="600" fill="#16a34a">VALID: 250 batches (50.0%) — reading_count=40, duration=120h</text>
+<text x="523" y="140" font-size="11.5" font-weight="600" fill="#dc2626">INSUFFICIENT_DATA: 250 batches (50.0%) — reading_count=0, MKT=NULL</text>
+<text x="523" y="168" font-size="11" fill="#1e293b">1. Freezer Regime (bOPV, N=14 batches):</text>
+<text x="538" y="185" font-size="11" fill="#475569">mkt_celsius: Min=-17.584°C | Med=-17.489°C | Max=-17.390°C</text>
+<text x="523" y="210" font-size="11" fill="#1e293b">2. Refrigerated Regime (15 Products, N=236 batches):</text>
+<text x="538" y="227" font-size="11" fill="#475569">mkt_celsius: Min=4.755°C | Med=5.047°C | Max=9.236°C</text>
+<line x1="545" y1="365" x2="920.0" y2="365" stroke="#94a3b8" stroke-width="1"/>
+<rect x="546.5" y="250.0" width="22.0" height="115.0" fill="#2563eb" fill-opacity="0.85"/>
+<rect x="571.5" y="297.1" width="22.0" height="67.9" fill="#2563eb" fill-opacity="0.85"/>
+<rect x="596.5" y="365.0" width="22.0" height="0.0" fill="#2563eb" fill-opacity="0.85"/>
+<rect x="621.5" y="365.0" width="22.0" height="0.0" fill="#2563eb" fill-opacity="0.85"/>
+<rect x="646.5" y="365.0" width="22.0" height="0.0" fill="#2563eb" fill-opacity="0.85"/>
+<rect x="671.5" y="365.0" width="22.0" height="0.0" fill="#2563eb" fill-opacity="0.85"/>
+<rect x="696.5" y="365.0" width="22.0" height="0.0" fill="#2563eb" fill-opacity="0.85"/>
+<rect x="721.5" y="365.0" width="22.0" height="0.0" fill="#2563eb" fill-opacity="0.85"/>
+<rect x="746.5" y="365.0" width="22.0" height="0.0" fill="#2563eb" fill-opacity="0.85"/>
+<rect x="771.5" y="365.0" width="22.0" height="0.0" fill="#2563eb" fill-opacity="0.85"/>
+<rect x="796.5" y="358.4" width="22.0" height="6.6" fill="#2563eb" fill-opacity="0.85"/>
+<rect x="821.5" y="353.7" width="22.0" height="11.3" fill="#2563eb" fill-opacity="0.85"/>
+<rect x="846.5" y="349.0" width="22.0" height="16.0" fill="#2563eb" fill-opacity="0.85"/>
+<rect x="871.5" y="361.2" width="22.0" height="3.8" fill="#2563eb" fill-opacity="0.85"/>
+<rect x="896.5" y="363.1" width="22.0" height="1.9" fill="#2563eb" fill-opacity="0.85"/>
+<text x="545" y="381" font-size="10" text-anchor="middle" fill="#475569">4.75°C</text>
+<text x="732.5" y="381" font-size="10" text-anchor="middle" fill="#475569">Refrigerated MKT (°C, N=236)</text>
+<text x="920.0" y="381" font-size="10" text-anchor="middle" fill="#475569">9.24°C</text>
+</svg>

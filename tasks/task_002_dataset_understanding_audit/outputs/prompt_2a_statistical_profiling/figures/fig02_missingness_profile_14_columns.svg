@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 500" width="980" height="500" style="font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif; background: #ffffff;">
+<rect width="980" height="500" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="30" y="34" font-size="18" font-weight="700" fill="#0f172a">Figure 2: FROSTGUARD V3 — Missingness Profile Across All 14 Columns with Observed Nulls</text>
+<text x="30" y="54" font-size="12" fill="#475569">206 of 220 columns have 0% missingness. Blue = Substantive Columns (10 cols, DD Nullable=YES) | Amber = Metadata Columns (4 cols, DD Nullable=NO)</text>
+<line x1="310.0" y1="80" x2="310.0" y2="455" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="310.0" y="74" font-size="11" text-anchor="middle" fill="#64748b">0%</text>
+<line x1="422.5" y1="80" x2="422.5" y2="455" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="422.5" y="74" font-size="11" text-anchor="middle" fill="#64748b">25%</text>
+<line x1="535.0" y1="80" x2="535.0" y2="455" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="535.0" y="74" font-size="11" text-anchor="middle" fill="#64748b">50%</text>
+<line x1="647.5" y1="80" x2="647.5" y2="455" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="647.5" y="74" font-size="11" text-anchor="middle" fill="#64748b">75%</text>
+<line x1="760.0" y1="80" x2="760.0" y2="455" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="760.0" y="74" font-size="11" text-anchor="middle" fill="#64748b">100%</text>
+<text x="300" y="105.0" font-size="11.5" text-anchor="end" fill="#1e293b">Master_Observations.parent_batch_id</text>
+<rect x="310" y="92.0" width="450.0" height="17" rx="3" fill="#2563eb"/>
+<text x="768.0" y="105.0" font-size="11" fill="#0f172a">100.00% (10,000/10,000) [DD:YES]</text>
+<text x="300" y="130.5" font-size="11.5" text-anchor="end" fill="#1e293b">Batches.deleted_at</text>
+<rect x="310" y="117.5" width="450.0" height="17" rx="3" fill="#2563eb"/>
+<text x="768.0" y="130.5" font-size="11" fill="#0f172a">100.00% (500/500) [DD:YES]</text>
+<text x="300" y="156.0" font-size="11.5" text-anchor="end" fill="#1e293b">Data_Dictionary.Formula</text>
+<rect x="310" y="143.0" width="427.5" height="17" rx="3" fill="#d97706"/>
+<text x="745.5" y="156.0" font-size="11" fill="#0f172a">95.00% (209/220) [DD:NO]</text>
+<text x="300" y="181.5" font-size="11.5" text-anchor="end" fill="#1e293b">Batches.parent_batch_id</text>
+<rect x="310" y="168.5" width="405.0" height="17" rx="3" fill="#2563eb"/>
+<text x="723.0" y="181.5" font-size="11" fill="#0f172a">90.00% (450/500) [DD:YES]</text>
+<text x="300" y="207.0" font-size="11.5" text-anchor="end" fill="#1e293b">BRPE_Results.parent_batch_id</text>
+<rect x="310" y="194.0" width="403.9" height="17" rx="3" fill="#2563eb"/>
+<text x="721.9" y="207.0" font-size="11" fill="#0f172a">89.76% (5,788/6,448) [DD:YES]</text>
+<text x="300" y="232.5" font-size="11.5" text-anchor="end" fill="#1e293b">CPIS_Results.triggered_by_event</text>
+<rect x="310" y="219.5" width="378.0" height="17" rx="3" fill="#2563eb"/>
+<text x="696.0" y="232.5" font-size="11" fill="#0f172a">84.00% (420/500) [DD:YES]</text>
+<text x="300" y="258.0" font-size="11.5" text-anchor="end" fill="#1e293b">Data_Dictionary.Unit</text>
+<rect x="310" y="245.0" width="347.7" height="17" rx="3" fill="#d97706"/>
+<text x="665.7" y="258.0" font-size="11" fill="#0f172a">77.27% (170/220) [DD:NO]</text>
+<text x="300" y="283.5" font-size="11.5" text-anchor="end" fill="#1e293b">BRPE_Results.shipment_id</text>
+<rect x="310" y="270.5" width="346.2" height="17" rx="3" fill="#2563eb"/>
+<text x="664.2" y="283.5" font-size="11" fill="#0f172a">76.92% (4,960/6,448) [DD:YES]</text>
+<text x="300" y="309.0" font-size="11.5" text-anchor="end" fill="#1e293b">MKT_Results.mkt_celsius</text>
+<rect x="310" y="296.0" width="225.0" height="17" rx="3" fill="#2563eb"/>
+<text x="543.0" y="309.0" font-size="11" fill="#0f172a">50.00% (250/500) [DD:YES]</text>
+<text x="300" y="334.5" font-size="11.5" text-anchor="end" fill="#1e293b">MKT_Results.mkt_kelvin</text>
+<rect x="310" y="321.5" width="225.0" height="17" rx="3" fill="#2563eb"/>
+<text x="543.0" y="334.5" font-size="11" fill="#0f172a">50.00% (250/500) [DD:YES]</text>
+<text x="300" y="360.0" font-size="11.5" text-anchor="end" fill="#1e293b">MKT_Results.arithmetic_mean_c</text>
+<rect x="310" y="347.0" width="225.0" height="17" rx="3" fill="#2563eb"/>
+<text x="543.0" y="360.0" font-size="11" fill="#0f172a">50.00% (250/500) [DD:YES]</text>
+<text x="300" y="385.5" font-size="11.5" text-anchor="end" fill="#1e293b">BRPE_Results.exposure_overlap_min</text>
+<rect x="310" y="372.5" width="44.2" height="17" rx="3" fill="#2563eb"/>
+<text x="362.2" y="385.5" font-size="11" fill="#0f172a">9.82% (633/6,448) [DD:YES]</text>
+<text x="300" y="411.0" font-size="11.5" text-anchor="end" fill="#1e293b">Data_Dictionary.Example_Value</text>
+<rect x="310" y="398.0" width="36.8" height="17" rx="3" fill="#d97706"/>
+<text x="354.8" y="411.0" font-size="11" fill="#0f172a">8.18% (18/220) [DD:NO]</text>
+<text x="300" y="436.5" font-size="11.5" text-anchor="end" fill="#1e293b">Provenance_Report.Count</text>
+<rect x="310" y="423.5" width="30.0" height="17" rx="3" fill="#d97706"/>
+<text x="348.0" y="436.5" font-size="11" fill="#0f172a">6.67% (1/15) [DD:NO]</text>
+</svg>

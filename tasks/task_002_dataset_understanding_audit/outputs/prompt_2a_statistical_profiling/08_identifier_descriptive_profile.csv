@@ -1,0 +1,59 @@
+worksheet,column_name,semantic_role,total_rows,non_null_count,null_count,distinct_count,duplicate_count,is_unique_in_sheet,value_type,pattern_or_range,prefix_pattern,min_length_or_val,max_length_or_val,is_contiguous_sequence_1_to_N,sequence_gaps_count,max_repeat_frequency,min_repeat_frequency
+Master_Observations,observation_id,Identifier,10000,10000,0,10000,0,True,Integer ID,"Integer range [1, 10000]",Numeric (no prefix),1,10000,True,0,1,1
+Master_Observations,batch_id,Relationship,10000,10000,0,250,9750,False,String ID,"String (len 21..21), e.g. BATCH-JAP-202404-0001",BATCH,21,21,False,N/A (string ID),40,40
+Master_Observations,parent_batch_id,Relationship,10000,0,10000,0,0,False,All Null,100% NULL,N/A,N/A,N/A,False,N/A,0,0
+Master_Observations,product_id,Relationship,10000,10000,0,16,9984,False,Integer ID,"Integer range [1, 16]",Numeric (no prefix),1,16,True,0,1000,320
+Master_Observations,location_id,Relationship,10000,10000,0,12,9988,False,Integer ID,"Integer range [1, 15]",Numeric (no prefix),1,15,False,3,1360,480
+Master_Observations,zone_id,Relationship,10000,10000,0,12,9988,False,Integer ID,"Integer range [1, 41]",Numeric (no prefix),1,41,False,29,1360,480
+Master_Observations,device_id,Relationship,10000,10000,0,12,9988,False,String ID,"String (len 10..10), e.g. DEV-TEL-02",DEV,10,10,False,N/A (string ID),1360,480
+Products,product_id,Identifier,16,16,0,16,0,True,Integer ID,"Integer range [1, 16]",Numeric (no prefix),1,16,True,0,1,1
+Products,manufacturer_id,Relationship,16,16,0,6,10,False,Integer ID,"Integer range [1, 8]",Numeric (no prefix),1,8,False,2,8,1
+CPIS_Weight_Config,product_id,Relationship,16,16,0,16,0,True,Integer ID,"Integer range [1, 16]",Numeric (no prefix),1,16,True,0,1,1
+CPIS_Weight_Config,weight_config_id,Identifier,16,16,0,16,0,True,String ID,"String (len 11..11), e.g. WCFG-VAC-01",WCFG,11,11,False,N/A (string ID),1,1
+Batches,batch_id,Identifier,500,500,0,500,0,True,String ID,"String (len 21..31), e.g. BATCH-JAP-202404-0001",BATCH,21,31,False,N/A (string ID),1,1
+Batches,parent_batch_id,Relationship,500,50,450,46,4,False,String ID,"String (len 21..21), e.g. BATCH-INS-202401-0225",BATCH,21,21,False,N/A (string ID),2,1
+Batches,product_id,Relationship,500,500,0,16,484,False,Integer ID,"Integer range [1, 16]",Numeric (no prefix),1,16,True,0,44,19
+Batches,current_location,Relationship,500,500,0,35,465,False,Integer ID,"Integer range [1, 47]",Numeric (no prefix),1,47,False,12,45,1
+Batches,current_zone_id,Relationship,500,500,0,35,465,False,Integer ID,"Integer range [1, 99]",Numeric (no prefix),1,99,False,64,45,1
+Facilities,location_id,Identifier,50,50,0,50,0,True,Integer ID,"Integer range [1, 50]",Numeric (no prefix),1,50,True,0,1,1
+Storage_Zones,zone_id,Identifier,102,102,0,102,0,True,Integer ID,"Integer range [1, 102]",Numeric (no prefix),1,102,True,0,1,1
+Storage_Zones,location_id,Relationship,102,102,0,50,52,False,Integer ID,"Integer range [1, 50]",Numeric (no prefix),1,50,True,0,3,1
+Vehicles,vehicle_id,Identifier,50,50,0,50,0,True,Integer ID,"Integer range [1, 50]",Numeric (no prefix),1,50,True,0,1,1
+Shipments,shipment_id,Identifier,1000,1000,0,1000,0,True,Integer ID,"Integer range [1, 1000]",Numeric (no prefix),1,1000,True,0,1,1
+Shipments,batch_id,Relationship,1000,1000,0,430,570,False,String ID,"String (len 21..31), e.g. BATCH-BOP-202402-0422",BATCH,21,31,False,N/A (string ID),9,1
+Shipments,origin_location,Relationship,1000,1000,0,35,965,False,Integer ID,"Integer range [1, 47]",Numeric (no prefix),1,47,False,12,103,1
+Shipments,destination_loc,Relationship,1000,1000,0,50,950,False,Integer ID,"Integer range [1, 50]",Numeric (no prefix),1,50,True,0,30,12
+Shipments,vehicle_id,Relationship,1000,1000,0,50,950,False,Integer ID,"Integer range [1, 50]",Numeric (no prefix),1,50,True,0,33,10
+Shipments,origin_zone_id,Relationship,1000,1000,0,35,965,False,Integer ID,"Integer range [1, 99]",Numeric (no prefix),1,99,False,64,103,1
+Shipments,dest_zone_id,Relationship,1000,1000,0,50,950,False,Integer ID,"Integer range [1, 102]",Numeric (no prefix),1,102,False,52,30,12
+Shipments,mongo_gps_ref,Relationship,1000,1000,0,1000,0,True,String ID,"String (len 24..24), e.g. 000000000000000000000001",000000,24,24,False,N/A (string ID),1,1
+Sensor_Events,event_id,Identifier,183,183,0,183,0,True,Integer ID,"Integer range [1, 183]",Numeric (no prefix),1,183,True,0,1,1
+Sensor_Events,location_id,Relationship,183,183,0,18,165,False,Integer ID,"Integer range [1, 46]",Numeric (no prefix),1,46,False,28,23,1
+Sensor_Events,zone_id,Relationship,183,183,0,18,165,False,Integer ID,"Integer range [1, 98]",Numeric (no prefix),1,98,False,80,23,1
+Sensor_Events,device_id,Relationship,183,183,0,183,0,True,String ID,"String (len 18..18), e.g. DEV-LOGGER-04-0001",DEV,18,18,False,N/A (string ID),1,1
+Sensor_Events,mongo_raw_ref,Relationship,183,183,0,183,0,True,String ID,"String (len 24..24), e.g. 000000000000000000000001",000000,24,24,False,N/A (string ID),1,1
+CPIS_Results,cpis_id,Identifier,500,500,0,500,0,True,Integer ID,"Integer range [1, 500]",Numeric (no prefix),1,500,True,0,1,1
+CPIS_Results,batch_id,Relationship,500,500,0,500,0,True,String ID,"String (len 21..31), e.g. BATCH-JAP-202404-0001",BATCH,21,31,False,N/A (string ID),1,1
+CPIS_Results,triggered_by_event,Relationship,500,80,420,80,0,False,Integer ID,"Integer range [3, 183]",Numeric (no prefix),3,183,False,101,1,1
+CPIS_Results,product_id,Relationship,500,500,0,16,484,False,Integer ID,"Integer range [1, 16]",Numeric (no prefix),1,16,True,0,44,19
+CPIS_Results,weight_config_id,Relationship,500,500,0,16,484,False,String ID,"String (len 11..11), e.g. WCFG-VAC-16",WCFG,11,11,False,N/A (string ID),44,19
+ERSL_Results,batch_id,Identifier,500,500,0,500,0,True,String ID,"String (len 21..31), e.g. BATCH-JAP-202404-0001",BATCH,21,31,False,N/A (string ID),1,1
+MKT_Results,batch_id,Identifier,500,500,0,500,0,True,String ID,"String (len 21..31), e.g. BATCH-JAP-202404-0001",BATCH,21,31,False,N/A (string ID),1,1
+MKT_Results,product_id,Relationship,500,500,0,16,484,False,Integer ID,"Integer range [1, 16]",Numeric (no prefix),1,16,True,0,44,19
+BRPE_Results,source_event_id,Relationship,6448,6448,0,183,6265,False,Integer ID,"Integer range [1, 183]",Numeric (no prefix),1,183,True,0,52,1
+BRPE_Results,origin_incident_id,Relationship,6448,6448,0,183,6265,False,Integer ID,"Integer range [1, 183]",Numeric (no prefix),1,183,True,0,52,1
+BRPE_Results,origin_batch_id,Relationship,6448,6448,0,461,5987,False,String ID,"String (len 21..31), e.g. BATCH-PEN-202402-0007",BATCH,21,31,False,N/A (string ID),69,1
+BRPE_Results,assessed_batch_id,Relationship,6448,6448,0,500,5948,False,String ID,"String (len 21..31), e.g. BATCH-PEN-202402-0007",BATCH,21,31,False,N/A (string ID),24,3
+BRPE_Results,parent_batch_id,Relationship,6448,660,5788,46,614,False,String ID,"String (len 21..21), e.g. BATCH-HEP-202404-0024",BATCH,21,21,False,N/A (string ID),46,3
+BRPE_Results,shipment_id,Relationship,6448,1488,4960,461,1027,False,Integer ID,"Integer range [3, 1000]",Numeric (no prefix),3,1000,False,537,13,1
+BRPE_Results,source_facility_id,Relationship,6448,6448,0,18,6430,False,Integer ID,"Integer range [1, 46]",Numeric (no prefix),1,46,False,28,1189,2
+BRPE_Results,dest_facility_id,Relationship,6448,6448,0,50,6398,False,Integer ID,"Integer range [1, 50]",Numeric (no prefix),1,50,True,0,811,4
+BRPE_Results,storage_zone_id,Relationship,6448,6448,0,35,6413,False,Integer ID,"Integer range [1, 99]",Numeric (no prefix),1,99,False,64,1029,3
+BRPE_Results,assessment_id,Identifier,6448,6448,0,6448,0,True,Integer ID,"Integer range [1, 6448]",Numeric (no prefix),1,6448,True,0,1,1
+BRPE_Synthetic_Evidence,synthetic_evidence_id,Identifier,1638,1638,0,1638,0,True,String ID,"String (len 18..18), e.g. SIM-COLOC-000452-O",SIM,18,18,False,N/A (string ID),1,1
+BRPE_Synthetic_Evidence,assessment_id,Relationship,1638,1638,0,819,819,False,Integer ID,"Integer range [452, 6286]",Numeric (no prefix),452,6286,False,5016,2,2
+BRPE_Synthetic_Evidence,source_event_id,Relationship,1638,1638,0,47,1591,False,Integer ID,"Integer range [13, 174]",Numeric (no prefix),13,174,False,115,68,4
+BRPE_Synthetic_Evidence,batch_id,Relationship,1638,1638,0,189,1449,False,String ID,"String (len 21..21), e.g. BATCH-ROT-202401-0034",BATCH,21,21,False,N/A (string ID),31,1
+BRPE_Synthetic_Evidence,facility_id,Relationship,1638,1638,0,5,1633,False,Integer ID,"Integer range [2, 14]",Numeric (no prefix),2,14,False,8,438,270
+BRPE_Synthetic_Evidence,storage_zone_id,Relationship,1638,1638,0,5,1633,False,Integer ID,"Integer range [4, 39]",Numeric (no prefix),4,39,False,31,438,270
+Vehicles,registration,Descriptive,50,50,0,50,0,True,String ID,"String (len 12..12), e.g. KA-82-Z-2824","KA, MH, TN",12,12,False,N/A (string ID),1,1

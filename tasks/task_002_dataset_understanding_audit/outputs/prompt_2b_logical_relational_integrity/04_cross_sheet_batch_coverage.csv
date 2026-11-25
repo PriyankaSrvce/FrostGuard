@@ -1,0 +1,19 @@
+Worksheet,Population_Subset,Total_Distinct_Batches,Root_Batches_450,Parent_Roots_46,Non_Parent_Roots_404,Split_Child_Batches_50,Unmatched_Out_Of_500
+Batches,batch_id (All),500,450,46,404,50,0
+Master_Observations,batch_id (40 readings/batch),250,250,28,222,0,0
+MKT_Results,batch_id (mkt_status == VALID),250,250,28,222,0,0
+MKT_Results,batch_id (mkt_status == INSUFFICIENT_DATA),250,200,18,182,50,0
+CPIS_Results,batch_id (All),500,450,46,404,50,0
+CPIS_Results,batch_id (triggered_by_event NOT NULL),80,74,11,63,6,0
+ERSL_Results,batch_id (All),500,450,46,404,50,0
+ERSL_Results,batch_id (incident_count > 0),80,74,11,63,6,0
+Shipments,"batch_id (1,000 shipment legs)",430,386,37,349,44,0
+BRPE_Results,origin_batch_id (All),461,450,46,404,11,0
+BRPE_Results,assessed_batch_id (All),500,450,46,404,50,0
+BRPE_Results,assessed_batch_id (direct),461,450,46,404,11,0
+BRPE_Results,assessed_batch_id (co_located),150,150,21,129,0,0
+BRPE_Results,assessed_batch_id (split_child),50,0,0,0,50,0
+BRPE_Results,parent_batch_id (non-null),46,46,46,0,0,0
+BRPE_Synthetic_Evidence,batch_id (All),189,189,24,165,0,0
+BRPE_Synthetic_Evidence,batch_id (batch_role == origin),150,150,18,132,0,0
+BRPE_Synthetic_Evidence,batch_id (batch_role == assessed),150,150,21,129,0,0
