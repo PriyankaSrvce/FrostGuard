@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 440" width="980" height="440" style="font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif; background: #ffffff;">
+<rect width="980" height="440" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="30" y="34" font-size="18" font-weight="700" fill="#0f172a">Figure 6: BRPE_Results (N = 6,448 Assessments) — Scenario Rules, Risk Tiers &amp; Propagation Depth</text>
+<text x="30" y="54" font-size="12" fill="#475569">Descriptive profile of synthetic Batch Risk Propagation Engine outputs across 183 source events and 500 assessed batches</text>
+<rect x="30" y="75" width="300" height="335" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="45" y="100" font-size="13" font-weight="700" fill="#0f172a">1. Scenario / Rule Breakdown</text>
+<text x="45" y="132" font-size="11.5" font-weight="600" fill="#1e293b">direct (BRPE-DIR-01)</text>
+<rect x="45" y="140" width="147.2" height="20" rx="3" fill="#2563eb"/>
+<text x="45" y="175" font-size="11" fill="#475569">4,996 rows (77.48%)</text>
+<text x="45" y="202" font-size="11.5" font-weight="600" fill="#1e293b">co_located (BRPE-COL-02)</text>
+<rect x="45" y="210" width="24.1" height="20" rx="3" fill="#0d9488"/>
+<text x="45" y="245" font-size="11" fill="#475569">819 rows (12.70%)</text>
+<text x="45" y="272" font-size="11.5" font-weight="600" fill="#1e293b">split_child (BRPE-SPL-03)</text>
+<rect x="45" y="280" width="18.7" height="20" rx="3" fill="#7c3aed"/>
+<text x="45" y="315" font-size="11" fill="#475569">633 rows (9.82%)</text>
+<rect x="345" y="75" width="300" height="335" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="360" y="100" font-size="13" font-weight="700" fill="#0f172a">2. Risk Tier / Action (1:1)</text>
+<text x="360" y="128" font-size="11.5" font-weight="600" fill="#1e293b">possible -&gt; monitor</text>
+<rect x="360" y="134" width="136.8" height="18" rx="3" fill="#ca8a04"/>
+<text x="360" y="166" font-size="11" fill="#475569">4,901 rows (76.01%)</text>
+<text x="360" y="192" font-size="11.5" font-weight="600" fill="#1e293b">none -&gt; release</text>
+<rect x="360" y="198" width="39.0" height="18" rx="3" fill="#16a34a"/>
+<text x="360" y="230" font-size="11" fill="#475569">1,397 rows (21.67%)</text>
+<text x="360" y="256" font-size="11.5" font-weight="600" fill="#1e293b">probable -&gt; assess</text>
+<rect x="360" y="262" width="4.0" height="18" rx="3" fill="#ea580c"/>
+<text x="360" y="294" font-size="11" fill="#475569">126 rows (1.95%)</text>
+<text x="360" y="320" font-size="11.5" font-weight="600" fill="#1e293b">confirmed -&gt; quarantine</text>
+<rect x="360" y="326" width="4.0" height="18" rx="3" fill="#dc2626"/>
+<text x="360" y="358" font-size="11" fill="#475569">24 rows (0.37%)</text>
+<rect x="660" y="75" width="290" height="335" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="675" y="100" font-size="13" font-weight="700" fill="#0f172a">3. Propagation Depth &amp; Overlap</text>
+<text x="675" y="130" font-size="11.5" font-weight="600" fill="#1e293b">Depth 0 (Direct): 4,996 (77.48%)</text>
+<rect x="675" y="137" width="135.6" height="16" rx="3" fill="#2563eb"/>
+<text x="675" y="186" font-size="11.5" font-weight="600" fill="#1e293b">Depth 1 (1-Hop): 1,333 (20.67%)</text>
+<rect x="675" y="193" width="36.2" height="16" rx="3" fill="#0d9488"/>
+<text x="675" y="242" font-size="11.5" font-weight="600" fill="#1e293b">Depth 2 (2-Hop): 119 (1.85%)</text>
+<rect x="675" y="249" width="4.0" height="16" rx="3" fill="#7c3aed"/>
+<text x="675" y="315" font-size="11.5" font-weight="700" fill="#0f172a">exposure_overlap_min (N=5,815):</text>
+<text x="675" y="334" font-size="11" fill="#475569">Min = 17 min | Q25 = 66 min</text>
+<text x="675" y="352" font-size="11" fill="#475569">Median = 167 min | Mean = 250.0 min</text>
+<text x="675" y="370" font-size="11" fill="#475569">Q75 = 416 min | Max = 712 min</text>
+<text x="675" y="388" font-size="11" fill="#64748b">Null for all 633 split_child rows (9.82%)</text>
+</svg>

@@ -1,0 +1,20 @@
+worksheet_order,worksheet_name,sheet_group,row_count,column_count,total_cells,non_null_cells,null_cells,cell_null_pct,columns_with_nulls,memory_bytes,size_classification,identifier_cols_count,relationship_cols_count,measurement_cols_count,calculated_cols_count,configuration_cols_count,temporal_cols_count,status_cols_count,descriptive_cols_count,metadata_cols_count,pandas_dtypes_summary
+1,Master_Observations,Substantive Data / Result / Evidence,10000,36,360000,350000,10000,2.7778,1,10697932,"Large (>= 5,000 rows)",1,6,6,9,2,4,1,7,0,str:13; float64:9; int64:8; bool:5; datetime64[us]:1
+2,Products,Substantive Data / Result / Evidence,16,11,176,176,0,0.0,0,3639,Small / Reference / Metadata (< 50 rows),1,1,0,0,7,0,0,2,0,int64:8; str:2; float64:1
+3,CPIS_Weight_Config,Substantive Data / Result / Evidence,16,12,192,192,0,0.0,0,8068,Small / Reference / Metadata (< 50 rows),1,1,0,1,8,0,0,1,0,str:5; float64:5; int64:2
+4,Batches,Substantive Data / Result / Evidence,500,14,7000,6050,950,13.5714,2,192460,"Medium (500 - 4,999 rows)",1,4,2,2,0,4,1,0,0,int64:6; str:5; float64:2; datetime64[us]:1
+5,Facilities,Substantive Data / Result / Evidence,50,9,450,450,0,0.0,0,21357,Small-Medium (50 - 499 rows),1,0,2,0,0,0,0,6,0,str:5; int64:2; float64:2
+6,Storage_Zones,Substantive Data / Result / Evidence,102,7,714,714,0,0.0,0,27708,Small-Medium (50 - 499 rows),1,1,1,0,2,0,0,2,0,int64:4; str:3
+7,Vehicles,Substantive Data / Result / Evidence,50,9,450,450,0,0.0,0,20823,Small-Medium (50 - 499 rows),1,0,1,0,2,1,0,4,0,str:6; int64:3
+8,Shipments,Substantive Data / Result / Evidence,1000,11,11000,11000,0,0.0,0,434182,"Medium (500 - 4,999 rows)",1,7,0,0,0,2,1,0,0,int64:6; str:5
+9,Sensor_Events,Substantive Data / Result / Evidence,183,12,2196,2196,0,0.0,0,91194,Small-Medium (50 - 499 rows),1,4,1,1,1,2,2,0,0,str:6; int64:4; float64:2
+10,CPIS_Results,Substantive Data / Result / Evidence,500,14,7000,6580,420,6.0,1,248858,"Medium (500 - 4,999 rows)",1,4,5,3,0,1,0,0,0,float64:7; str:5; int64:2
+11,ERSL_Results,Substantive Data / Result / Evidence,500,9,4500,4500,0,0.0,0,123632,"Medium (500 - 4,999 rows)",1,0,1,5,0,2,0,0,0,int64:4; str:3; bool:2
+12,MKT_Results,Substantive Data / Result / Evidence,500,10,5000,4250,750,15.0,3,143076,"Medium (500 - 4,999 rows)",1,1,2,3,1,0,1,1,0,int64:4; str:3; float64:3
+13,BRPE_Results,Substantive Data / Result / Evidence,6448,26,167648,156267,11381,6.7886,3,8609686,"Large (>= 5,000 rows)",1,9,0,8,2,3,2,1,0,str:13; int64:8; float64:3; object:2
+14,Data_Dictionary,Metadata / Documentation,220,13,2860,2463,397,13.8811,3,188135,Small-Medium (50 - 499 rows),0,0,0,0,0,0,0,0,13,str:13
+15,Data_Quality_Report,Metadata / Documentation,17,4,68,68,0,0.0,0,5681,Small / Reference / Metadata (< 50 rows),0,0,0,0,0,0,1,0,3,str:3; object:1
+16,Provenance_Report,Metadata / Documentation,15,5,75,74,1,1.3333,1,5536,Small / Reference / Metadata (< 50 rows),0,0,0,0,0,0,0,0,5,str:4; float64:1
+17,Change_Log,Metadata / Documentation,7,4,28,28,0,0.0,0,2886,Small / Reference / Metadata (< 50 rows),0,0,0,0,0,1,0,0,3,str:4
+18,BRPE_Synthetic_Evidence,Substantive Data / Result / Evidence,1638,11,18018,18018,0,0.0,0,873186,"Medium (500 - 4,999 rows)",1,5,0,0,0,2,0,3,0,str:5; int64:4; datetime64[us]:2
+19,Methodology_Notes,Metadata / Documentation,12,3,36,36,0,0.0,0,4801,Small / Reference / Metadata (< 50 rows),0,0,0,0,0,0,0,0,3,str:3

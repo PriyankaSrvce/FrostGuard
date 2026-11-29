@@ -1,0 +1,84 @@
+relation_name,constraint_type,constraint_name,constrained_attributes,referenced_relation,referenced_attributes,cardinality,nullability,business_enforcement_rule
+Product,PRIMARY_KEY,PK_Product,product_id,NONE,NONE,1:1,NOT NULL,Surrogate primary key
+Product,OBSERVED_DATASET_PROPERTY,OBS_Product_Name_Unique,name,NONE,NONE,1:1,NOT NULL,Observed unique drug formulation name across 16 products in catalogue (OBSERVED_UNIQUE_CATALOGUE; NOT an alternate key and NOT enforced as a mandatory database UNIQUE constraint without business/legal justification).
+Product,FOREIGN_KEY,FK_Product_Manufacturer,manufacturer_id,Manufacturer,manufacturer_id,N:1,NOT NULL,REL-01 (Subject to Decision D-01)
+Facility,PRIMARY_KEY,PK_Facility,location_id,NONE,NONE,1:1,NOT NULL,Surrogate primary key
+Facility,OBSERVED_DATASET_PROPERTY,OBS_Facility_Name_Unique,name,NONE,NONE,1:1,NOT NULL,Observed unique facility name across 50 network facilities in this sample (OBSERVED_UNIQUE_CATALOGUE; NOT an alternate key and NOT enforced as a mandatory database UNIQUE constraint without business/legal justification).
+Facility,OBSERVED_DATASET_PROPERTY,OBS_Facility_GPS_Unique,"gps_lat, gps_lng",NONE,NONE,1:1,NOT NULL,Observed unique geographic coordinate survey pair in 50-site sample (OBSERVED_UNIQUE_SURVEY; NOT an alternate key and NOT enforced as a mandatory database UNIQUE constraint without business/legal justification).
+Facility,FOREIGN_KEY,FK_Facility_Pincode,pincode,Postal_Code_Directory,pincode,N:1,NOT NULL,3NF decomposition of postal directory (DEC-02)
+Postal_Code_Directory,PRIMARY_KEY,PK_Postal_Code_Directory,pincode,NONE,NONE,1:1,NOT NULL,Postal pincode primary key
+Storage_Zone,PRIMARY_KEY,PK_Storage_Zone,zone_id,NONE,NONE,1:1,NOT NULL,Empirical unique zone identifier
+Storage_Zone,ALTERNATE_KEY,AK_Storage_Zone_Composite,"location_id, zone_label",NONE,NONE,1:1,NOT NULL,"Minimal natural composite alternate key (BUSINESS_GUARANTEED_COMPOSITE, Decision D-03)."
+Storage_Zone,FOREIGN_KEY,FK_Storage_Zone_Facility,location_id,Facility,location_id,N:1,NOT NULL,REL-04: Zone housed in Facility
+Vehicle,PRIMARY_KEY,PK_Vehicle,vehicle_id,NONE,NONE,1:1,NOT NULL,Surrogate primary key
+Vehicle,ALTERNATE_KEY,AK_Vehicle_Registration,registration,NONE,NONE,1:1,NOT NULL,Natural license plate alternate key
+Batch,PRIMARY_KEY,PK_Batch,batch_id,NONE,NONE,1:1,NOT NULL,Surrogate primary key
+Batch,FOREIGN_KEY,FK_Batch_Recursive_Lineage,parent_batch_id,Batch,batch_id,N:1,"NULLABLE (450 root nulls, 50 split children)","REL-07: Recursive split lineage (Rule BR-06/07, FK-13). NOT an alternate key."
+Batch,FOREIGN_KEY,FK_Batch_Product,product_id,Product,product_id,N:1,NOT NULL,REL-03: Batch produced from product formulation
+Batch,FOREIGN_KEY,FK_Batch_Facility,current_location,Facility,location_id,N:1,NOT NULL,REL-05: Batch stored at facility
+Batch,FOREIGN_KEY,FK_Batch_Storage_Zone,current_zone_id,Storage_Zone,zone_id,N:1,NULLABLE,REL-06: Batch storage zone (targets PK_Storage_Zone)
+Shipment,PRIMARY_KEY,PK_Shipment,shipment_id,NONE,NONE,1:1,NOT NULL,Surrogate primary key
+Shipment,FOREIGN_KEY,FK_Shipment_Batch,batch_id,Batch,batch_id,N:1,NOT NULL,REL-08: Shipment transports batch
+Shipment,FOREIGN_KEY,FK_Shipment_Origin_Facility,origin_location,Facility,location_id,N:1,NOT NULL,REL-09: Origin facility
+Shipment,FOREIGN_KEY,FK_Shipment_Dest_Facility,destination_loc,Facility,location_id,N:1,NOT NULL,REL-10: Destination facility
+Shipment,FOREIGN_KEY,FK_Shipment_Vehicle,vehicle_id,Vehicle,vehicle_id,N:1,NOT NULL,REL-13: Transport vehicle
+Shipment,FOREIGN_KEY,FK_Shipment_Origin_Zone,origin_zone_id,Storage_Zone,zone_id,N:1,NULLABLE,REL-11: Origin dispatch storage zone (targets PK_Storage_Zone)
+Shipment,FOREIGN_KEY,FK_Shipment_Dest_Zone,dest_zone_id,Storage_Zone,zone_id,N:1,NULLABLE,REL-12: Destination receiving storage zone (targets PK_Storage_Zone)
+Equipment,PRIMARY_KEY,PK_Equipment,device_id,NONE,NONE,1:1,NOT NULL,Supertype root primary key (Decision D-02)
+Telemetry_Gateway,PRIMARY_KEY,PK_Telemetry_Gateway,device_id,NONE,NONE,1:1,NOT NULL,Inherited subtype primary key
+Telemetry_Gateway,FOREIGN_KEY,FK_Gateway_Equipment,device_id,Equipment,device_id,1:1,NOT NULL,REL-31: IS-A specialization from Equipment
+Telemetry_Gateway,FOREIGN_KEY,FK_Gateway_Facility,installed_location_id,Facility,location_id,N:1,NOT NULL,REL-14: Installed facility (targets PK_Facility)
+Telemetry_Gateway,FOREIGN_KEY,FK_Gateway_Facility,installed_location_id,Facility,location_id,N:1,NOT NULL,Installed facility (targets PK_Facility)
+Telemetry_Gateway,FOREIGN_KEY,FK_Gateway_Storage_Zone,installed_zone_id,Storage_Zone,zone_id,N:1,NULLABLE,REL-14: Installed storage zone (targets PK_Storage_Zone)
+Telemetry_Gateway,ALTERNATE_KEY,AK_Gateway_MAC,mac_address,NONE,NONE,1:1,NOT NULL,Provisional hardware alternate key
+Incident_Logger,PRIMARY_KEY,PK_Incident_Logger,device_id,NONE,NONE,1:1,NOT NULL,Inherited subtype primary key
+Incident_Logger,FOREIGN_KEY,FK_Logger_Equipment,device_id,Equipment,device_id,1:1,NOT NULL,REL-32: IS-A specialization from Equipment
+Incident_Logger,ALTERNATE_KEY,AK_Logger_Serial,logger_serial,NONE,NONE,1:1,NOT NULL,Provisional hardware alternate key
+Master_Telemetry_Observation,PRIMARY_KEY,PK_Observation,observation_id,NONE,NONE,1:1,NOT NULL,Surrogate primary key
+Master_Telemetry_Observation,ALTERNATE_KEY,AK_Observation_Natural,"batch_id, timestamp",NONE,NONE,1:1,NOT NULL,Natural composite alternate key guaranteeing at most one reading per monitored batch per timestamp
+Master_Telemetry_Observation,FOREIGN_KEY,FK_Observation_Batch,batch_id,Batch,batch_id,N:1,NOT NULL,REL-15: Monitored batch
+Master_Telemetry_Observation,FOREIGN_KEY,FK_Observation_Gateway,device_id,Telemetry_Gateway,device_id,N:1,NOT NULL,REL-16: Streaming gateway (DEV-TEL-* namespace; Rule BR-10)
+Master_Telemetry_Observation,FOREIGN_KEY,FK_Observation_Facility,location_id,Facility,location_id,N:1,NOT NULL,REL-18: Facility where observation occurred (targets PK_Facility)
+Master_Telemetry_Observation,FOREIGN_KEY,FK_Observation_Facility,location_id,Facility,location_id,N:1,NOT NULL,REL-18: Facility where observation occurred (targets PK_Facility)
+Master_Telemetry_Observation,FOREIGN_KEY,FK_Observation_Storage_Zone,zone_id,Storage_Zone,zone_id,N:1,NOT NULL,REL-17: Zone where observation occurred (targets PK_Storage_Zone)
+Sensor_Breach_Event,PRIMARY_KEY,PK_Breach_Event,event_id,NONE,NONE,1:1,NOT NULL,Surrogate primary key
+Sensor_Breach_Event,OBSERVED_DATASET_PROPERTY,OBS_Event_Device_Detected_Unique,"device_id, detected_at",NONE,NONE,1:1,NOT NULL,Observed unique device/timestamp breach pair in 183-event snapshot (OBSERVED_UNIQUE_DATASET; NOT an alternate key and NOT enforced as a mandatory database UNIQUE constraint without business/legal justification).
+Sensor_Breach_Event,FOREIGN_KEY,FK_Event_Logger,device_id,Incident_Logger,device_id,N:1,NOT NULL,REL-18: Recording logger (DEV-LOGGER-* namespace; Rule BR-10)
+Sensor_Breach_Event,FOREIGN_KEY,FK_Event_Facility,location_id,Facility,location_id,N:1,NOT NULL,REL-18: Incident facility (targets PK_Facility)
+Sensor_Breach_Event,FOREIGN_KEY,FK_Event_Facility,location_id,Facility,location_id,N:1,NOT NULL,Incident facility (targets PK_Facility)
+Sensor_Breach_Event,FOREIGN_KEY,FK_Event_Storage_Zone,zone_id,Storage_Zone,zone_id,N:1,NULLABLE,REL-19: Incident storage zone (targets PK_Storage_Zone)
+CPIS_Weight_Configuration,PRIMARY_KEY,PK_CPIS_Weight_Config,weight_config_id,NONE,NONE,1:1,NOT NULL,Surrogate primary key
+CPIS_Weight_Configuration,ALTERNATE_KEY,AK_CPIS_Weight_Product,product_id,NONE,NONE,1:1,NOT NULL,REL-02: 1:1 weighting profile per product (conditional on provisional 1:1 assumption; BR-12 governs weight sum)
+CPIS_Weight_Configuration,FOREIGN_KEY,FK_Weight_Product,product_id,Product,product_id,1:1,NOT NULL,REL-02
+CPIS_Weight_Configuration,CHECK_CONSTRAINT,CK_Weight_Sum_Invariant,"thermal_weight, humidity_weight, light_weight, mechanical_weight, age_weight",NONE,NONE,N/A,N/A,"CHECK (ROUND(thermal_weight + humidity_weight + light_weight + mechanical_weight + age_weight, 4) = 1.0000)"
+CPIS_Result,PRIMARY_KEY,PK_CPIS_Result,cpis_id,NONE,NONE,1:1,NOT NULL,Surrogate primary key
+CPIS_Result,ALTERNATE_KEY,AK_CPIS_Result_Batch,batch_id,NONE,NONE,1:1,NOT NULL,REL-20: 1:1 analytical result per batch
+CPIS_Result,FOREIGN_KEY,FK_CPIS_Batch,batch_id,Batch,batch_id,1:1,NOT NULL,REL-20
+CPIS_Result,FOREIGN_KEY,FK_CPIS_Weight_Config,weight_config_id,CPIS_Weight_Configuration,weight_config_id,N:1,NOT NULL,"REL-21: CPIS Result uses specific weight configuration profile (Audit Check FK-27, 500/500 matches). Preserves historical configuration traceability."
+CPIS_Result,FOREIGN_KEY,FK_CPIS_Risk_Tier,risk_tier,CPIS_Risk_Tier_Lookup,risk_tier,N:1,NOT NULL,3NF decomposition of risk tier classification (DEC-04)
+CPIS_Result,CHECK_CONSTRAINT,CK_CPIS_Score_Tier_Sync,"cpis_value, risk_tier",NONE,NONE,N/A,N/A,PROPOSED CONSTRAINT: CHECK ((cpis_value >= 0.75 AND cpis_value <= 1.00 AND risk_tier = 'intact') OR (cpis_value >= 0.50 AND cpis_value < 0.75 AND risk_tier = 'monitor') OR (cpis_value >= 0.25 AND cpis_value < 0.50 AND risk_tier = 'assess') OR (cpis_value >= 0.00 AND cpis_value < 0.25 AND risk_tier = 'compromised'))
+CPIS_Result,FOREIGN_KEY,FK_CPIS_Trigger_Event,triggered_by_event,Sensor_Breach_Event,event_id,N:1,"NULLABLE (80 triggered, 420 scheduled)",REL-22: Triggering breach incident (optional)
+CPIS_Risk_Tier_Lookup,PRIMARY_KEY,PK_Risk_Tier_Lookup,risk_tier,NONE,NONE,1:1,NOT NULL,Primary key for risk tier lookup
+ERSL_Result,PRIMARY_KEY,PK_ERSL_Result,batch_id,NONE,NONE,1:1,NOT NULL,Inherited primary key (1:1 extension)
+ERSL_Result,FOREIGN_KEY,FK_ERSL_Batch,batch_id,Batch,batch_id,1:1,NOT NULL,REL-23: 1:1 derived extension referencing Batches
+MKT_Result,PRIMARY_KEY,PK_MKT_Result,batch_id,NONE,NONE,1:1,NOT NULL,Inherited primary key (1:1 extension)
+MKT_Result,FOREIGN_KEY,FK_MKT_Batch,batch_id,Batch,batch_id,1:1,NOT NULL,REL-24: 1:1 derived extension referencing Batches
+BRPE_Propagation_Rule,PRIMARY_KEY,PK_Propagation_Rule,rule_id,NONE,NONE,1:1,NOT NULL,Propagation rule primary key
+BRPE_Result,PRIMARY_KEY,PK_BRPE_Result,assessment_id,NONE,NONE,1:1,NOT NULL,Surrogate primary key
+BRPE_Result,ALTERNATE_KEY,AK_BRPE_Result_Natural,"source_event_id, assessed_batch_id",NONE,NONE,1:1,NOT NULL,Natural composite alternate key guaranteeing at most one assessment per candidate batch per incident
+BRPE_Result,FOREIGN_KEY,FK_BRPE_Source_Event,source_event_id,Sensor_Breach_Event,event_id,N:1,NOT NULL,REL-25: Source breach incident
+BRPE_Result,FOREIGN_KEY,FK_BRPE_Assessed_Batch,assessed_batch_id,Batch,batch_id,N:1,NOT NULL,REL-26: Target assessed candidate batch
+BRPE_Result,FOREIGN_KEY,FK_BRPE_Origin_Batch,origin_batch_id,Batch,batch_id,N:1,NOT NULL,REL-27: Catalyst origin batch
+BRPE_Result,FOREIGN_KEY,FK_BRPE_Rule,rule_id,BRPE_Propagation_Rule,rule_id,N:1,NOT NULL,3NF decomposition of propagation rules (DEC-03)
+BRPE_Result,FOREIGN_KEY,FK_BRPE_Parent_Batch,parent_batch_id,Batch,batch_id,N:1,NULLABLE (Populated only for split_child lineage),REL-07 recursive lineage linkage
+BRPE_Result,FOREIGN_KEY,FK_BRPE_Shipment,shipment_id,Shipment,shipment_id,N:1,"NULLABLE (1,488 in-transit; 4,960 not shipment-linked)",REL-28: Linked shipment dispatch
+BRPE_Result,FOREIGN_KEY,FK_BRPE_Source_Facility,source_facility_id,Facility,location_id,N:1,NOT NULL,Assessment source facility (targets PK_Facility)
+BRPE_Result,FOREIGN_KEY,FK_BRPE_Source_Facility,source_facility_id,Facility,location_id,N:1,NOT NULL,Assessment source facility (targets PK_Facility)
+BRPE_Result,FOREIGN_KEY,FK_BRPE_Storage_Zone,storage_zone_id,Storage_Zone,zone_id,N:1,NULLABLE,REL-29: Assessment storage zone (targets PK_Storage_Zone)
+BRPE_Synthetic_Evidence,PRIMARY_KEY,PK_Synthetic_Evidence,synthetic_evidence_id,NONE,NONE,1:1,NOT NULL,Surrogate primary key
+BRPE_Synthetic_Evidence,ALTERNATE_KEY,AK_Synthetic_Evidence_Role,"assessment_id, batch_role",NONE,NONE,1:1,NOT NULL,Enforces exactly one 'origin' and one 'assessed' evidence record per co-located assessment (Rule BR-15)
+BRPE_Synthetic_Evidence,FOREIGN_KEY,FK_Evidence_Assessment,assessment_id,BRPE_Result,assessment_id,N:1,NOT NULL,REL-30: Supporting evidence for co-located assessment
+BRPE_Synthetic_Evidence,FOREIGN_KEY,FK_Evidence_Batch,batch_id,Batch,batch_id,N:1,NOT NULL,Referenced batch in presence interval
+BRPE_Synthetic_Evidence,FOREIGN_KEY,FK_Evidence_Facility,facility_id,Facility,location_id,N:1,NOT NULL,Presence facility (targets PK_Facility)
+BRPE_Synthetic_Evidence,FOREIGN_KEY,FK_Evidence_Facility,facility_id,Facility,location_id,N:1,NOT NULL,Presence facility (targets PK_Facility)
+BRPE_Synthetic_Evidence,FOREIGN_KEY,FK_Evidence_Storage_Zone,storage_zone_id,Storage_Zone,zone_id,N:1,NULLABLE,Presence storage zone (targets PK_Storage_Zone)

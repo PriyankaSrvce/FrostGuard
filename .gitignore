@@ -1,0 +1,108 @@
+# =============================================================================
+# FROSTGUARD — .gitignore
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Environment & Secrets
+# -----------------------------------------------------------------------------
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# -----------------------------------------------------------------------------
+# Python Virtual Environments & Cache
+# -----------------------------------------------------------------------------
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# -----------------------------------------------------------------------------
+# Node / Frontend Dependencies & Build Outputs
+# -----------------------------------------------------------------------------
+node_modules/
+frontend/node_modules/
+dist/
+build/
+frontend/dist/
+frontend/build/
+.next/
+.vite/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# -----------------------------------------------------------------------------
+# Packaging & Distribution Build Outputs
+# -----------------------------------------------------------------------------
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# -----------------------------------------------------------------------------
+# Logs & Runtime Temporary Files
+# -----------------------------------------------------------------------------
+*.log
+logs/
+outputs/logs/*
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# -----------------------------------------------------------------------------
+# IDE, Editor & OS Temporary Files
+# -----------------------------------------------------------------------------
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Desktop.ini
+
+# -----------------------------------------------------------------------------
+# Dataset & Research Asset Handling Policy
+# -----------------------------------------------------------------------------
+# NOTE: The original research dataset is a primary research asset and is NOT
+# ignored by default so that controlled versioning strategies can be evaluated
+# explicitly.
+#
+# Traceability pipeline:
+#   Original Dataset -> Data Audit -> Documented Cleaning Decisions
+#   -> Normalized Dataset -> Database Import -> Validation Against Original
+#
+# If large intermediate or regenerated exports need to be excluded from Git
+# tracking later, uncomment or adjust specific paths below only after explicit
+# authorization:
+# data/processed/cleaned/*
+# data/processed/transformed/*
+# data/normalized/exports/*
+
+
+# Local one-off development and audit scripts
+/scratch/
+
+# Project virtual environment
+/frostguard/
