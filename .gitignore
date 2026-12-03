@@ -85,20 +85,13 @@ Desktop.ini
 # -----------------------------------------------------------------------------
 # Dataset & Research Asset Handling Policy
 # -----------------------------------------------------------------------------
-# NOTE: The original research dataset is a primary research asset and is NOT
-# ignored by default so that controlled versioning strategies can be evaluated
-# explicitly.
-#
-# Traceability pipeline:
-#   Original Dataset -> Data Audit -> Documented Cleaning Decisions
-#   -> Normalized Dataset -> Database Import -> Validation Against Original
-#
-# If large intermediate or regenerated exports need to be excluded from Git
-# tracking later, uncomment or adjust specific paths below only after explicit
-# authorization:
-# data/processed/cleaned/*
-# data/processed/transformed/*
-# data/normalized/exports/*
+# Exclude datasets from Git tracking (local files remain on disk).
+/data/
+data/generated/
+data/normalized/exports/
+data/processed/cleaned/
+data/processed/transformed/
+data/raw/
 
 
 # Local one-off development and audit scripts
