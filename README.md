@@ -1,3 +1,26 @@
+# FrostGuard working prototype
+
+> Source-fidelity audit on 2026-12-01 confirmed the raw workbook is unchanged and found import precision defects affecting 50 phone numbers and 6,948 timestamps. See [the audit report](docs/implementation/raw_data_integrity_audit.md). Repair is pending.
+
+A local Flask, MySQL and MongoDB application with green dashboard panels on a white background is implemented. It loads the V3 dataset and exposes batch monitoring, historical risk evidence, formula evaluation, evidence-backed propagation, sensor ingestion, quarantine transitions and an audit trail.
+
+- [Setup and sign-in](docs/implementation/setup.md)
+- [Dashboard filters, sorting and location history](docs/implementation/dashboard_filters.md)
+- [10× dataset copy and dataset selector](docs/implementation/dataset_expansion.md)
+- [Implementation roadmap and decisions](docs/implementation/roadmap.md)
+- [API reference](docs/implementation/api.md)
+- [Verification and remaining scope](docs/implementation/verification.md)
+- [Detailed file inventory](docs/implementation/change_inventory.md)
+- [Phase 0 closure](tasks/task_006_formal_normalization/reports/phase_0_closure.md)
+
+The system suite previously passed 24 tests. The dashboard update adds 17 passing read-only checks for filters, sorting and location history. Live ingestion records readings and excursion flags. Live ingestion now creates separate persisted assessments, excursion flags, lineage-risk records and threshold-based quarantine orders using documented prototype calibration. The research AI extensions in the reference reports also remain pending. Review the verification boundaries before representing this as the complete research system.
+
+A separate **10× replicated demo** is available from the dashboard Dataset dropdown, with **5,000 batches and 100,000 readings**. Original source files and database fingerprints remain unchanged. The copy is read only and explicitly labelled as replication. Its creation and integration passed 63 checks, including the existing dashboard filter cases.
+
+## Original project documentation
+
+The following text records the earlier project baseline. Current implementation status and setup are documented above.
+
 # FrostGuard
 
 **FROSTGUARD — Hybrid SQL–NoSQL Multi-Factor Cold-Chain Batch Integrity and Risk Propagation Intelligence System**

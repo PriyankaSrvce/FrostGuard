@@ -3559,3 +3559,45 @@ Executed final FD-FAC-04 classification reconciliation:
    - Downstream TASK-007 strictly unstarted.
 Decision: READY FOR TASK-006 CLOSURE
 ================================================================================
+
+
+2026-12-01 — TASK-006 closure and TASK-007 through TASK-014 implementation
+User requested all roadmap phases sequentially, detailed Markdown documentation, a proper backend and white UI. User explicitly answered "Continue through all phases" and supplied the two PDF reports as references.
+Actions and file inventory are recorded in docs/implementation/change_inventory.md. Decisions, failures and verification are recorded in docs/implementation/roadmap.md and verification.md. The local prototype has 21 imported SQL relations, 10,000 Mongo observations, authenticated Flask APIs, calculations, propagation previews, quarantine workflow and a dashboard. 22 tests passed. Source checksum preserved. No original files deleted.
+Status: Working prototype delivered; overall roadmap remains open for automated ingestion-to-risk integration and research extensions. No claim of an error-free or production-validated system. Next authorized work remains the unfinished scope in verification.md.
+
+2026-12-01 — Subsequent implementation reconciliation
+Completed automatic ingestion-to-assessment integration after the earlier progress entry. Added prototype accumulation, persisted live assessments and lineage risks, quarantine creation/reopening, read APIs and sensor submission UI. Final test result: 24 passed in 1.03s. Added SQL ERSL/lineage procedures and restricted runtime grants. Research AI, calibration and production deployment remain future scope. Complete assumptions and current behaviour are recorded in docs/implementation/roadmap.md.
+
+
+2026-12-01 — TASK-015 raw data preservation verification
+Exact prompt: verify we have used the raw data we had it has been everywhere no data manipulation has been made
+# TASK-015 — Raw data preservation verification
+
+Date 2026-12-01.
+
+User request was to verify use of the original raw data and the absence of manipulation.
+
+Verified the source workbook against Git HEAD and the recorded SHA-256. Compared 21 SQL tables, 330,488 retained source-derived field values, 10,000 Mongo observations and all 500 batch API records. Source file is intact. All expected row counts and key sets match. Detected 50 rounded vehicle phone numbers and 6,948 timestamps with lost fractional seconds in SQL. The normalized JSON stage also loses microseconds. The dashboard batch values and retained Mongo telemetry fields matched.
+
+Status is audit complete with import-fidelity defects identified. Repair is pending. The detailed report records normalization, omitted fields, generated metadata and live calculation assumptions. See docs/implementation/raw_data_integrity_audit.md.
+
+Created this summary and the audit report. Updated README.md with the current finding and appended docs/project_log/log.txt. No application data repairs were executed during this verification.
+
+2026-12-01 — TASK-016 green dashboard and dropdown browsing
+Exact prompt: also the dashboard make the panels green and background white ,,, also we need sorted tables in dashboard like we dont need to type and search we can even have drop downs and easily sort like at this time this batch at place xyz ,
+Implemented green panels and white canvas, product/facility/batch/tier dropdowns, complete-result sorting, 25-row pages and source location history with UTC dates/hours. History reads 10,000 telemetry observations and 1,000 shipment intervals with explicit evidence labels. Added authenticated read-only APIs, input validation and stale-response protection. Restarted the local server. All 17 new read-only checks passed in 0.60s; syntax and browser checks passed. Original workbook SHA-256 remains a1c0579a44773806f101e0b9c43da7a5e37d81cedc0a55d466f026cb09f26f5d. No source data writes, migrations, new packages, Git commits or pushes. Prior import-fidelity repairs remain pending. Full behaviour, small styling changes, complete file inventory, validation, limitations and browser observations are documented in docs/implementation/dashboard_filters.md, with TASK-016 summary and task README.
+Status: dashboard update complete.
+
+2026-12-01 — TASK-017 separate 10x dataset copy
+Objective: expand a copy and use it in the dashboard while preserving original data.
+Exact prompt: suppose if u can increase the datasets copy and then do it
+Scale answer: 10×: 5,000 batches, 100,000 readings
+Approval answer: Yes, enable the local read-only account
+Approved scope: frostguard_expanded_reader at172.19.0.1, SELECT only on frostguard_expanded_10x, no original database access.
+Actions performed: created deterministic linked JSON/schema exports and a byte-identical workbook reference; loaded separate MySQL/Mongo databases; validated all retained exported values and all saved database values; added dataset selection, replica labelling and read-only enforcement; prepared then explicitly approved and enabled narrow reader; restarted local server.
+Verified: 63 tests passed; 3,281,408 retained source values, 3,919,478 SQL values and 1,600,000 Mongo values checked; all original SQL tables, Mongo readings and workbook fingerprints unchanged; browser overview5000/100000 and BCG filter270 verified; original access denied for reader.
+Files created/modified and database changes: complete inventory in docs/implementation/dataset_expansion.md, task summary and task README. No deletions, Git commits or pushes.
+Issues: quoted SQL parser fixed; replica-metadata validation strengthened; two automated access-review rejections resolved through explicit exact-scope user approval; a later browser tab became unavailable, so no unverified browser claims were made.
+Final report: The separate10x copy is ready in the dashboard with5000 batches and100000 readings. It uses labelled generated replicas; original data are unchanged. The task passed63 checks and has complete Markdown documentation.
+Status: complete. Next approved task: none started.

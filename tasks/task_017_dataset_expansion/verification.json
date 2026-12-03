@@ -1,0 +1,413 @@
+{
+  "dataset_id": "expanded_10x",
+  "manifest_sha256": "63e073401a272622e92b8b45df26a7d69973d76d4e40ba49d1c10a9bae2707ac",
+  "sql": {
+    "counts": {
+      "BRPE_Propagation_Rule": 3,
+      "CPIS_Risk_Tier_Lookup": 4,
+      "Equipment": 195,
+      "Postal_Code_Directory": 50,
+      "Vehicle": 50,
+      "Facility": 50,
+      "Incident_Logger": 183,
+      "Telemetry_Gateway": 12,
+      "Manufacturer": 6,
+      "Storage_Zone": 102,
+      "Product": 16,
+      "Sensor_Breach_Event": 1830,
+      "Batch": 5000,
+      "CPIS_Weight_Configuration": 16,
+      "CPIS_Result": 5000,
+      "ERSL_Result": 5000,
+      "MKT_Result": 5000,
+      "Master_Telemetry_Observation": 100000,
+      "Shipment": 10000,
+      "BRPE_Result": 64480,
+      "BRPE_Synthetic_Evidence": 16380
+    },
+    "checked_sql_values": 3919478,
+    "all_saved_values_match_exports": true
+  },
+  "mongo_count": 100000,
+  "checked_mongo_values": 1600000,
+  "original_before": {
+    "BRPE_Propagation_Rule": {
+      "count": 3,
+      "sha256": "9b9b78f02c3393c67ebcd2b62392f8dc5d0582948f390ec9c765836b1bb4f57f"
+    },
+    "BRPE_Result": {
+      "count": 6448,
+      "sha256": "e644bda4322209739c784fa3f7f64b62547c0ad1719eb676849ab70867afd89c"
+    },
+    "BRPE_Synthetic_Evidence": {
+      "count": 1638,
+      "sha256": "98f7a6b35fdd7014a80d74754090627c802d372cf58c7da1d0eab61713647565"
+    },
+    "Batch": {
+      "count": 500,
+      "sha256": "eaa086590bd823b3cd525f02ccc639ba66ae6115347835bbb7aa67a86620915c"
+    },
+    "CPIS_Result": {
+      "count": 500,
+      "sha256": "ffb1f9e19058d6f9145435c3b9650abfac5c46df4bb95d6c451f661f87f5edf5"
+    },
+    "CPIS_Risk_Tier_Lookup": {
+      "count": 4,
+      "sha256": "361d4202925efe767c2172aa091cd75bc44f4b7646468e5f8c74d43ca4e24b4f"
+    },
+    "CPIS_Weight_Configuration": {
+      "count": 16,
+      "sha256": "15714b7e7c702bf5e4631ccc4a7fa103aeac6c5d070546187ac20d975b3e854d"
+    },
+    "ERSL_Result": {
+      "count": 500,
+      "sha256": "e9823ecc0eccc4d30ee313c78e2c8ebff83637ec3f1698acb698e2164dd8485e"
+    },
+    "Equipment": {
+      "count": 195,
+      "sha256": "f0acc5c70a2a7695feb9ff93235432e79aaee93b0f510d3cf78894541367458b"
+    },
+    "Facility": {
+      "count": 50,
+      "sha256": "603ffc44041c19579bc3f3abb1f86c892801fbf6056c5e29d223791dd7d11db9"
+    },
+    "Incident_Logger": {
+      "count": 183,
+      "sha256": "d1bec9b605265dc409127389c880d60f25adf935c638077a1603fef39a8e2477"
+    },
+    "MKT_Result": {
+      "count": 500,
+      "sha256": "27cfaafd3a5e6c8f8fd3ea3918ff6962a91723ded9ee4f424ce53af8636ecf7d"
+    },
+    "Manufacturer": {
+      "count": 6,
+      "sha256": "484715dca1fa458c950f266b50d3cc4c2a06c7e6537ea4c87f9d6c33e8879edf"
+    },
+    "Master_Telemetry_Observation": {
+      "count": 10000,
+      "sha256": "2d6f773cba7c14cb2d6973acaef3c66c0637f90ff459480562dce71fdff14041"
+    },
+    "Postal_Code_Directory": {
+      "count": 50,
+      "sha256": "9db9e0ef1a1fbeb9fda665c47b8a7d50c1c56bfc28058fc3a1f172959b06fa8d"
+    },
+    "Product": {
+      "count": 16,
+      "sha256": "8bc5ddb33eba6b1404da2fc46271936341a605ec06a658676dc6e87ef5b4a517"
+    },
+    "Sensor_Breach_Event": {
+      "count": 183,
+      "sha256": "2396509fa2d7ab653ee7168fb66dd0efdc54c671c84b8c0d41639b858dd2c7e7"
+    },
+    "Shipment": {
+      "count": 1000,
+      "sha256": "fd89d04bb4a7146aa9a96b2a92e05463082a61dfe3d9561295fddaa6412dbce0"
+    },
+    "Storage_Zone": {
+      "count": 102,
+      "sha256": "002a2a4b5168b6958f583415fba2e2479301c2ffc89037c34279be2504aba267"
+    },
+    "Telemetry_Gateway": {
+      "count": 12,
+      "sha256": "6a8be457cc278fde778bc118ade28a25b6f201c242eaf8183eb47ed0d1e63631"
+    },
+    "Vehicle": {
+      "count": 50,
+      "sha256": "4367ad55bc4677a30447f2cdc338a23e81f787caf03776c89c052ed6bac0bf35"
+    },
+    "app_users": {
+      "count": 1,
+      "sha256": "a662ce22f0331830c9c9621e390000d1cee0cbf8c63670c8bcdf55aa68981f99"
+    },
+    "audit_log": {
+      "count": 6,
+      "sha256": "dce0ea5e0d8ae1c2c71e4e73d7ccfb46d5dfe08967f1f366390c1e54c6192540"
+    },
+    "ingestion_outbox": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "live_assessments": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "live_risk_assessments": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "migration_runs": {
+      "count": 1,
+      "sha256": "288520773400f15d02f5f4fe7b7409f50632dac12be5953c89df95238d7922cd"
+    },
+    "quarantine_orders": {
+      "count": 11,
+      "sha256": "eb7b4dd5e9d9af6272237802480252c3b255c52828e441876149603b582e2355"
+    },
+    "Mongo_sensor_readings": {
+      "count": 10000,
+      "sha256": "d3b165b7a40a81f104ed07a57836c777f8c03059eb7e847bf34d613de252d0bb"
+    },
+    "raw_workbook_sha256": "a1c0579a44773806f101e0b9c43da7a5e37d81cedc0a55d466f026cb09f26f5d"
+  },
+  "original_after": {
+    "BRPE_Propagation_Rule": {
+      "count": 3,
+      "sha256": "9b9b78f02c3393c67ebcd2b62392f8dc5d0582948f390ec9c765836b1bb4f57f"
+    },
+    "BRPE_Result": {
+      "count": 6448,
+      "sha256": "e644bda4322209739c784fa3f7f64b62547c0ad1719eb676849ab70867afd89c"
+    },
+    "BRPE_Synthetic_Evidence": {
+      "count": 1638,
+      "sha256": "98f7a6b35fdd7014a80d74754090627c802d372cf58c7da1d0eab61713647565"
+    },
+    "Batch": {
+      "count": 500,
+      "sha256": "eaa086590bd823b3cd525f02ccc639ba66ae6115347835bbb7aa67a86620915c"
+    },
+    "CPIS_Result": {
+      "count": 500,
+      "sha256": "ffb1f9e19058d6f9145435c3b9650abfac5c46df4bb95d6c451f661f87f5edf5"
+    },
+    "CPIS_Risk_Tier_Lookup": {
+      "count": 4,
+      "sha256": "361d4202925efe767c2172aa091cd75bc44f4b7646468e5f8c74d43ca4e24b4f"
+    },
+    "CPIS_Weight_Configuration": {
+      "count": 16,
+      "sha256": "15714b7e7c702bf5e4631ccc4a7fa103aeac6c5d070546187ac20d975b3e854d"
+    },
+    "ERSL_Result": {
+      "count": 500,
+      "sha256": "e9823ecc0eccc4d30ee313c78e2c8ebff83637ec3f1698acb698e2164dd8485e"
+    },
+    "Equipment": {
+      "count": 195,
+      "sha256": "f0acc5c70a2a7695feb9ff93235432e79aaee93b0f510d3cf78894541367458b"
+    },
+    "Facility": {
+      "count": 50,
+      "sha256": "603ffc44041c19579bc3f3abb1f86c892801fbf6056c5e29d223791dd7d11db9"
+    },
+    "Incident_Logger": {
+      "count": 183,
+      "sha256": "d1bec9b605265dc409127389c880d60f25adf935c638077a1603fef39a8e2477"
+    },
+    "MKT_Result": {
+      "count": 500,
+      "sha256": "27cfaafd3a5e6c8f8fd3ea3918ff6962a91723ded9ee4f424ce53af8636ecf7d"
+    },
+    "Manufacturer": {
+      "count": 6,
+      "sha256": "484715dca1fa458c950f266b50d3cc4c2a06c7e6537ea4c87f9d6c33e8879edf"
+    },
+    "Master_Telemetry_Observation": {
+      "count": 10000,
+      "sha256": "2d6f773cba7c14cb2d6973acaef3c66c0637f90ff459480562dce71fdff14041"
+    },
+    "Postal_Code_Directory": {
+      "count": 50,
+      "sha256": "9db9e0ef1a1fbeb9fda665c47b8a7d50c1c56bfc28058fc3a1f172959b06fa8d"
+    },
+    "Product": {
+      "count": 16,
+      "sha256": "8bc5ddb33eba6b1404da2fc46271936341a605ec06a658676dc6e87ef5b4a517"
+    },
+    "Sensor_Breach_Event": {
+      "count": 183,
+      "sha256": "2396509fa2d7ab653ee7168fb66dd0efdc54c671c84b8c0d41639b858dd2c7e7"
+    },
+    "Shipment": {
+      "count": 1000,
+      "sha256": "fd89d04bb4a7146aa9a96b2a92e05463082a61dfe3d9561295fddaa6412dbce0"
+    },
+    "Storage_Zone": {
+      "count": 102,
+      "sha256": "002a2a4b5168b6958f583415fba2e2479301c2ffc89037c34279be2504aba267"
+    },
+    "Telemetry_Gateway": {
+      "count": 12,
+      "sha256": "6a8be457cc278fde778bc118ade28a25b6f201c242eaf8183eb47ed0d1e63631"
+    },
+    "Vehicle": {
+      "count": 50,
+      "sha256": "4367ad55bc4677a30447f2cdc338a23e81f787caf03776c89c052ed6bac0bf35"
+    },
+    "app_users": {
+      "count": 1,
+      "sha256": "a662ce22f0331830c9c9621e390000d1cee0cbf8c63670c8bcdf55aa68981f99"
+    },
+    "audit_log": {
+      "count": 6,
+      "sha256": "dce0ea5e0d8ae1c2c71e4e73d7ccfb46d5dfe08967f1f366390c1e54c6192540"
+    },
+    "ingestion_outbox": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "live_assessments": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "live_risk_assessments": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "migration_runs": {
+      "count": 1,
+      "sha256": "288520773400f15d02f5f4fe7b7409f50632dac12be5953c89df95238d7922cd"
+    },
+    "quarantine_orders": {
+      "count": 11,
+      "sha256": "eb7b4dd5e9d9af6272237802480252c3b255c52828e441876149603b582e2355"
+    },
+    "Mongo_sensor_readings": {
+      "count": 10000,
+      "sha256": "d3b165b7a40a81f104ed07a57836c777f8c03059eb7e847bf34d613de252d0bb"
+    },
+    "raw_workbook_sha256": "a1c0579a44773806f101e0b9c43da7a5e37d81cedc0a55d466f026cb09f26f5d"
+  },
+  "original_unchanged": true,
+  "data_ready": true,
+  "dashboard_reader": "enabled after explicit user approval",
+  "original_final": {
+    "BRPE_Propagation_Rule": {
+      "count": 3,
+      "sha256": "9b9b78f02c3393c67ebcd2b62392f8dc5d0582948f390ec9c765836b1bb4f57f"
+    },
+    "BRPE_Result": {
+      "count": 6448,
+      "sha256": "e644bda4322209739c784fa3f7f64b62547c0ad1719eb676849ab70867afd89c"
+    },
+    "BRPE_Synthetic_Evidence": {
+      "count": 1638,
+      "sha256": "98f7a6b35fdd7014a80d74754090627c802d372cf58c7da1d0eab61713647565"
+    },
+    "Batch": {
+      "count": 500,
+      "sha256": "eaa086590bd823b3cd525f02ccc639ba66ae6115347835bbb7aa67a86620915c"
+    },
+    "CPIS_Result": {
+      "count": 500,
+      "sha256": "ffb1f9e19058d6f9145435c3b9650abfac5c46df4bb95d6c451f661f87f5edf5"
+    },
+    "CPIS_Risk_Tier_Lookup": {
+      "count": 4,
+      "sha256": "361d4202925efe767c2172aa091cd75bc44f4b7646468e5f8c74d43ca4e24b4f"
+    },
+    "CPIS_Weight_Configuration": {
+      "count": 16,
+      "sha256": "15714b7e7c702bf5e4631ccc4a7fa103aeac6c5d070546187ac20d975b3e854d"
+    },
+    "ERSL_Result": {
+      "count": 500,
+      "sha256": "e9823ecc0eccc4d30ee313c78e2c8ebff83637ec3f1698acb698e2164dd8485e"
+    },
+    "Equipment": {
+      "count": 195,
+      "sha256": "f0acc5c70a2a7695feb9ff93235432e79aaee93b0f510d3cf78894541367458b"
+    },
+    "Facility": {
+      "count": 50,
+      "sha256": "603ffc44041c19579bc3f3abb1f86c892801fbf6056c5e29d223791dd7d11db9"
+    },
+    "Incident_Logger": {
+      "count": 183,
+      "sha256": "d1bec9b605265dc409127389c880d60f25adf935c638077a1603fef39a8e2477"
+    },
+    "MKT_Result": {
+      "count": 500,
+      "sha256": "27cfaafd3a5e6c8f8fd3ea3918ff6962a91723ded9ee4f424ce53af8636ecf7d"
+    },
+    "Manufacturer": {
+      "count": 6,
+      "sha256": "484715dca1fa458c950f266b50d3cc4c2a06c7e6537ea4c87f9d6c33e8879edf"
+    },
+    "Master_Telemetry_Observation": {
+      "count": 10000,
+      "sha256": "2d6f773cba7c14cb2d6973acaef3c66c0637f90ff459480562dce71fdff14041"
+    },
+    "Postal_Code_Directory": {
+      "count": 50,
+      "sha256": "9db9e0ef1a1fbeb9fda665c47b8a7d50c1c56bfc28058fc3a1f172959b06fa8d"
+    },
+    "Product": {
+      "count": 16,
+      "sha256": "8bc5ddb33eba6b1404da2fc46271936341a605ec06a658676dc6e87ef5b4a517"
+    },
+    "Sensor_Breach_Event": {
+      "count": 183,
+      "sha256": "2396509fa2d7ab653ee7168fb66dd0efdc54c671c84b8c0d41639b858dd2c7e7"
+    },
+    "Shipment": {
+      "count": 1000,
+      "sha256": "fd89d04bb4a7146aa9a96b2a92e05463082a61dfe3d9561295fddaa6412dbce0"
+    },
+    "Storage_Zone": {
+      "count": 102,
+      "sha256": "002a2a4b5168b6958f583415fba2e2479301c2ffc89037c34279be2504aba267"
+    },
+    "Telemetry_Gateway": {
+      "count": 12,
+      "sha256": "6a8be457cc278fde778bc118ade28a25b6f201c242eaf8183eb47ed0d1e63631"
+    },
+    "Vehicle": {
+      "count": 50,
+      "sha256": "4367ad55bc4677a30447f2cdc338a23e81f787caf03776c89c052ed6bac0bf35"
+    },
+    "app_users": {
+      "count": 1,
+      "sha256": "a662ce22f0331830c9c9621e390000d1cee0cbf8c63670c8bcdf55aa68981f99"
+    },
+    "audit_log": {
+      "count": 6,
+      "sha256": "dce0ea5e0d8ae1c2c71e4e73d7ccfb46d5dfe08967f1f366390c1e54c6192540"
+    },
+    "ingestion_outbox": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "live_assessments": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "live_risk_assessments": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "migration_runs": {
+      "count": 1,
+      "sha256": "288520773400f15d02f5f4fe7b7409f50632dac12be5953c89df95238d7922cd"
+    },
+    "quarantine_orders": {
+      "count": 11,
+      "sha256": "eb7b4dd5e9d9af6272237802480252c3b255c52828e441876149603b582e2355"
+    },
+    "Mongo_sensor_readings": {
+      "count": 10000,
+      "sha256": "d3b165b7a40a81f104ed07a57836c777f8c03059eb7e847bf34d613de252d0bb"
+    },
+    "raw_workbook_sha256": "a1c0579a44773806f101e0b9c43da7a5e37d81cedc0a55d466f026cb09f26f5d"
+  },
+  "reader_scope": {
+    "account": "frostguard_expanded_reader",
+    "host": "172.19.0.1",
+    "database": "frostguard_expanded_10x",
+    "privileges": [
+      "SELECT"
+    ],
+    "original_database_access": false
+  },
+  "tests": {
+    "generation_selection_existing_filters": 57,
+    "expanded_integration": 6,
+    "total_checked": 63
+  },
+  "browser_verified": [
+    "expanded overview: 5000 batches and 100000 readings",
+    "BCG product dropdown: 270 batches",
+    "replication and read-only banner",
+    "green panels and white background"
+  ]
+}

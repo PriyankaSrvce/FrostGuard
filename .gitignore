@@ -107,3 +107,6 @@ Desktop.ini
 # Project virtual environment
 /frostguard/
 .DS_Store
+
+# Local runtime credentials, extracted references and implementation scratch files
+/work/

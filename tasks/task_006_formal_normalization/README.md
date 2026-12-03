@@ -1,3 +1,5 @@
+> Implementation handoff updated 2026-12-01. See reports/phase_0_closure.md for the DEC-04 proof scope and normalization qualifications. Earlier blanket proof claims below are historical.
+
 # TASK-006: Formal Relational Normalization
 ## Formal Technical Baseline & Handoff Index (Targeted Reconciliation Edition)
 

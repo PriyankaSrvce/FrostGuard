@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="frostguard-api-base" content="">
+  <title>FrostGuard · Cold-chain intelligence</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#home" id="brand-link">❄ <span>FrostGuard<small>COLD-CHAIN INTELLIGENCE</small></span></a>
+      <nav id="public-nav" class="topnav" aria-label="Public navigation">
+        <button data-public-view="home" class="active">Home</button>
+        <button data-public-view="about">About</button>
+        <button data-public-view="login" class="nav-cta">Sign in</button>
+      </nav>
+      <nav id="app-nav" class="topnav" aria-label="Workspace navigation" hidden>
+        <button data-view="overview" class="active">Overview</button>
+        <button data-view="batches">Batch inventory</button>
+        <button data-view="history">Location history</button>
+        <button data-view="readings">Sensor feed</button>
+        <button data-view="live-assessments">Live assessments</button>
+        <button data-view="events">Sensor events</button>
+        <button data-view="quarantine">Quarantine</button>
+        <button data-view="audit">Audit trail</button>
+        <button id="logout" class="nav-signout">Sign out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div id="page-header" class="page-header" hidden>
+      <div>
+        <p class="eyebrow">OPERATIONS / <span id="section">OVERVIEW</span> · <span id="sidebar-dataset">Original V3 synthetic</span></p>
+        <h1 id="title">Cold-chain overview</h1>
+        <p id="subtitle">A clear view of every batch, from storage to delivery.</p>
+      </div>
+      <button id="refresh">Refresh data</button>
+    </div>
+
+    <section id="dataset-region" class="dataset-region" aria-label="Dataset selection" hidden>
+      <label for="dataset-select">Dataset</label>
+      <span class="select-wrap"><select id="dataset-select" disabled><option>Loading datasets…</option></select></span>
+      <p id="dataset-description"></p>
+    </section>
+
+    <div id="message" role="status" aria-live="polite"></div>
+    <section id="content" aria-live="polite"></section>
+    <footer>FrostGuard research prototype · Illustrative scores and synthetic evidence</footer>
+  </main>
+
+  <dialog id="detail">
+    <button id="close-detail" aria-label="Close batch details">Close</button>
+    <div id="detail-content"></div>
+  </dialog>
+
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

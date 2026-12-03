@@ -1,3 +1,5 @@
+> Implementation handoff updated 2026-12-01. See phase_0_closure.md for the DEC-04 proof scope and normalization qualifications. Earlier blanket proof claims below are historical.
+
 # FROSTGUARD — Lossless-Join Decomposition Verification Report
 ## Formal Relational Lossless-Join Proofs for TASK-006 (Reconciled Baseline)
 

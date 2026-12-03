@@ -1,0 +1,17 @@
+[
+  {
+    "rule_id": "BRPE-DIR-01",
+    "relationship_type": "direct",
+    "rule_version": "2.0.0-PROTOTYPE"
+  },
+  {
+    "rule_id": "BRPE-SPL-03",
+    "relationship_type": "split_child",
+    "rule_version": "2.0.0-PROTOTYPE"
+  },
+  {
+    "rule_id": "BRPE-COL-02",
+    "relationship_type": "co_located",
+    "rule_version": "2.0.0-PROTOTYPE"
+  }
+]
