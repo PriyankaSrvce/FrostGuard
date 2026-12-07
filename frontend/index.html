@@ -4,58 +4,134 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="frostguard-api-base" content="">
-  <title>FrostGuard · Cold-chain intelligence</title>
-  <link rel="stylesheet" href="/assets/style.css">
+  <title>FROSTGUARD · Cold-chain intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css?v=11">
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="#home" id="brand-link">❄ <span>FrostGuard<small>COLD-CHAIN INTELLIGENCE</small></span></a>
-      <nav id="public-nav" class="topnav" aria-label="Public navigation">
-        <button data-public-view="home" class="active">Home</button>
-        <button data-public-view="about">About</button>
-        <button data-public-view="login" class="nav-cta">Sign in</button>
-      </nav>
-      <nav id="app-nav" class="topnav" aria-label="Workspace navigation" hidden>
-        <button data-view="overview" class="active">Overview</button>
-        <button data-view="batches">Batch inventory</button>
-        <button data-view="history">Location history</button>
-        <button data-view="readings">Sensor feed</button>
-        <button data-view="live-assessments">Live assessments</button>
-        <button data-view="events">Sensor events</button>
-        <button data-view="quarantine">Quarantine</button>
-        <button data-view="audit">Audit trail</button>
-        <button id="logout" class="nav-signout">Sign out</button>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <div id="page-header" class="page-header" hidden>
-      <div>
-        <p class="eyebrow">OPERATIONS / <span id="section">OVERVIEW</span> · <span id="sidebar-dataset">Original V3 synthetic</span></p>
-        <h1 id="title">Cold-chain overview</h1>
-        <p id="subtitle">A clear view of every batch, from storage to delivery.</p>
+  <div id="app-shell" class="app-shell">
+    <!-- Public Topbar (visible when signed out) -->
+    <header id="public-topbar" class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#home" id="brand-link">
+          <svg width="30" height="30" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M14 2L4 6V13C4 19.5 8.2 24.6 14 26C19.8 24.6 24 19.5 24 13V6L14 2Z" fill="#1D63B8" stroke="#13488A" stroke-width="1.5"/>
+            <path d="M14 7V21M7.5 10.5L20.5 17.5M7.5 17.5L20.5 10.5" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="14" cy="14" r="2" fill="#FFFFFF"/>
+          </svg>
+          <span>FROSTGUARD<small>Biologics Cold-Chain Intelligence</small></span>
+        </a>
+        <nav id="public-nav" class="topnav" aria-label="Public navigation">
+          <button data-public-view="home" class="active">Home</button>
+          <button data-public-view="about">About</button>
+          <button data-public-view="login" class="nav-cta">Sign in</button>
+        </nav>
       </div>
-      <button id="refresh">Refresh data</button>
+    </header>
+
+    <div class="workspace-frame">
+      <!-- Persistent Pale-Cyan Sidebar (visible when signed in) -->
+      <aside id="app-sidebar" class="sidebar" hidden>
+        <div class="sidebar-top">
+          <a class="brand sidebar-brand" href="#overview" id="sidebar-brand-link">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M14 2L4 6V13C4 19.5 8.2 24.6 14 26C19.8 24.6 24 19.5 24 13V6L14 2Z" fill="#1D63B8" stroke="#13488A" stroke-width="1.5"/>
+              <path d="M14 7V21M7.5 10.5L20.5 17.5M7.5 17.5L20.5 10.5" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="14" cy="14" r="2" fill="#FFFFFF"/>
+            </svg>
+            <span>FROSTGUARD<small>Biologics Cold-Chain</small></span>
+          </a>
+
+          <div class="console-badge">
+            <div class="console-badge-title">Operations Console</div>
+            <div class="console-badge-sub mono" id="sidebar-dataset">Original V3 synthetic</div>
+          </div>
+
+          <nav id="app-nav" class="sidebar-nav" aria-label="Workspace navigation" hidden>
+            <div class="nav-group">
+              <div class="nav-group-label">Overview</div>
+              <button data-view="overview" class="active"><span class="material-symbols-outlined" aria-hidden="true">dashboard</span>Dashboard overview</button>
+            </div>
+            <div class="nav-group">
+              <div class="nav-group-label">Batch Operations</div>
+              <button data-view="batches"><span class="material-symbols-outlined" aria-hidden="true">inventory_2</span>Batch inventory</button>
+              <button data-view="history"><span class="material-symbols-outlined" aria-hidden="true">route</span>Location history</button>
+            </div>
+            <div class="nav-group">
+              <div class="nav-group-label">Telemetry &amp; Risk</div>
+              <button data-view="readings"><span class="material-symbols-outlined" aria-hidden="true">sensors</span>Sensor feed</button>
+              <button data-view="live-assessments"><span class="material-symbols-outlined" aria-hidden="true">analytics</span>Live assessments</button>
+              <button data-view="events"><span class="material-symbols-outlined" aria-hidden="true">notifications_active</span>Sensor events</button>
+            </div>
+            <div class="nav-group">
+              <div class="nav-group-label">Governance</div>
+              <button data-view="quarantine"><span class="material-symbols-outlined" aria-hidden="true">gpp_maybe</span>Quarantine</button>
+              <button data-view="audit"><span class="material-symbols-outlined" aria-hidden="true">history_edu</span>Audit trail</button>
+            </div>
+          </nav>
+        </div>
+
+        <div class="sidebar-footer">
+          <button id="logout" class="nav-signout"><span class="material-symbols-outlined" aria-hidden="true">logout</span>Sign out</button>
+          <div class="compliance-pill mono">WHO PQS E006 · 21 CFR Part 11</div>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <div class="main-column">
+        <!-- Sticky Authenticated Topbar -->
+        <header id="workspace-topbar" class="workspace-topbar" hidden>
+          <div class="breadcrumb">
+            <span>FROSTGUARD</span>
+            <span aria-hidden="true">&gt;</span>
+            <strong id="section">OVERVIEW</strong>
+          </div>
+          <div class="topbar-status">
+            <span class="nominal-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              2°–8°C Nominal
+            </span>
+            <button id="quick-search-btn" type="button" class="quick-search-btn" title="Jump to Batch inventory (Ctrl+K)">
+              <span class="quick-search-label"><span class="material-symbols-outlined" aria-hidden="true">search</span>Find a batch</span>
+              <kbd class="mono">Ctrl K</kbd>
+            </button>
+            <button id="refresh" type="button" class="btn-icon-text">
+              <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
+              <span>Refresh</span>
+            </button>
+          </div>
+        </header>
+
+        <main class="workspace-main">
+          <div id="page-header" class="page-header" hidden>
+            <div>
+              <h1 id="title">Cold-chain overview</h1>
+              <p id="subtitle">A clear view of every batch, from storage to delivery.</p>
+            </div>
+          </div>
+
+          <section id="dataset-region" class="dataset-region" aria-label="Dataset selection" hidden>
+            <label for="dataset-select">Active Dataset</label>
+            <span class="select-wrap"><select id="dataset-select" disabled><option>Loading datasets…</option></select></span>
+            <p id="dataset-description"></p>
+          </section>
+
+          <div id="message" role="status" aria-live="polite"></div>
+          <section id="content" aria-live="polite"></section>
+          <footer>FrostGuard research prototype · Illustrative scores and synthetic evidence · WHO PQS E006 / 21 CFR Part 11</footer>
+        </main>
+      </div>
     </div>
-
-    <section id="dataset-region" class="dataset-region" aria-label="Dataset selection" hidden>
-      <label for="dataset-select">Dataset</label>
-      <span class="select-wrap"><select id="dataset-select" disabled><option>Loading datasets…</option></select></span>
-      <p id="dataset-description"></p>
-    </section>
-
-    <div id="message" role="status" aria-live="polite"></div>
-    <section id="content" aria-live="polite"></section>
-    <footer>FrostGuard research prototype · Illustrative scores and synthetic evidence</footer>
-  </main>
+  </div>
 
   <dialog id="detail">
     <button id="close-detail" aria-label="Close batch details">Close</button>
     <div id="detail-content"></div>
   </dialog>
 
-  <script src="/assets/app.js" defer></script>
+  <script src="/assets/app.js?v=11" defer></script>
 </body>
 </html>
