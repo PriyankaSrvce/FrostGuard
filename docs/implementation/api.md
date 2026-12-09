@@ -1,5 +1,7 @@
 # API reference
 
+> **FastAPI & Swagger UI:** The backend runs on **FastAPI + Uvicorn** (`backend/app.py`). Interactive API docs are served at `/docs` (Swagger UI), `/redoc` (ReDoc), and `/openapi.json` (`GET /` redirects to `/docs`). Cross-origin deployment (Vercel → Render) is configured via `CORS_ORIGINS`, `SESSION_COOKIE_SAMESITE`, `SESSION_COOKIE_SECURE`, `HOST`, and `PORT`.
+
 All resource endpoints require a signed-in session. POST requests after login require the X-CSRF-Token returned by login. JSON request bodies must be objects. SQL values are parameterized.
 
 | Method | Route | Behaviour |

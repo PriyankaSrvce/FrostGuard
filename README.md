@@ -7,6 +7,8 @@ A local Flask, MySQL and MongoDB application with green dashboard panels on a wh
 - [Setup and sign-in](docs/implementation/setup.md)
 - [Dashboard filters, sorting and location history](docs/implementation/dashboard_filters.md)
 - [10× dataset copy and dataset selector](docs/implementation/dataset_expansion.md)
+- [Technical report](docs/implementation/technical_report.md)
+- [Anonymous DOCX/PDF technical report deliverables](docs/implementation/report_documents.md)
 - [Implementation roadmap and decisions](docs/implementation/roadmap.md)
 - [API reference](docs/implementation/api.md)
 - [Verification and remaining scope](docs/implementation/verification.md)
@@ -79,7 +81,7 @@ Validation Against Original (data/normalized/validation/ & tests/data_validation
 | :--- | :--- | :--- | :--- |
 | **Project Folder Structure & Root Templates** | Infrastructure | **Implemented (`TASK-001`)** | 96 directories created; `.gitignore` and `.env.example` established |
 | **Chronological Agent Logging & Task Summaries** | Governance | **Implemented (`TASK-001`)** | `docs/project_log/log.txt`, `docs/project_log/task_summaries/`, and `tasks/task_001_initial_project_setup/` |
-| **Permanent Working Rules (Sections A–K)** | Governance | **Implemented (`TASK-001`)** | Documented in [permanent_working_rules.md](file:///Users/apple/Documents/5th%20sem%20el/DBMS_EL/docs/project_overview/permanent_working_rules.md) |
+| **Permanent Working Rules (Sections A–K)** | Governance | **Implemented (`TASK-001`)** | Summarized in this README (original `DBMS_EL` reference archived outside this repo) |
 | **Dataset Understanding & Inventory (`TASK-002` Prompt 1)** | Data Engineering | **Implemented (`TASK-002` Prompt 1)** | 19-sheet & 220-column inventory, Data Dictionary review, 46-relationship inventory, and executed notebook under `tasks/task_002_dataset_understanding_audit/` |
 | **Detailed Statistical Profiling (`TASK-002` Prompt 2A)** | Data Engineering | **Implemented (`TASK-002` Prompt 2A)** | Executed notebook `02_detailed_statistical_profiling.ipynb`, 7 domain profiling reports, 12 CSV profiling tables, and 6 SVG figures under `tasks/task_002_dataset_understanding_audit/` |
 | **Logical & Relational Integrity Audit (`TASK-002` Prompt 2B)** | Data Engineering | **Implemented (`TASK-002` Prompt 2B)** | Executed notebook `03_logical_relational_integrity_audit.ipynb`, 8 CSV audit tables, 14 master findings `FIND-01`..`FIND-14`, targeted reconciliations completed under `tasks/task_002_dataset_understanding_audit/` |

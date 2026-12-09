@@ -11,6 +11,7 @@ def finite(value):
     return number
 
 def risk_tier(score):
+    """Map a normalized [0, 1] CPIS score to one of the four operational integrity tiers."""
     score = finite(score)
     if not 0 <= score <= 1:
         raise ValueError('CPIS must be between zero and one')
@@ -23,6 +24,7 @@ def risk_tier(score):
     return 'compromised'
 
 def cpis(stresses, weights):
+    """Compute Composite Product Integrity Score: 1 - sum(stress_i * weight_i), bounded to [0, 1]."""
     values = [finite(stresses[factor]) for factor in FACTORS]
     coefficients = [finite(weights[factor]) for factor in FACTORS]
     if any(value < 0 or value > 1 for value in values + coefficients):
@@ -33,6 +35,7 @@ def cpis(stresses, weights):
     return {'score':score,'tier':risk_tier(score),'formula_version':'V3-BOUNDED-1'}
 
 def mkt(temperatures, durations, activation_energy=83144):
+    """Compute Mean Kinetic Temperature (°C) using a log-sum-exp stabilized Arrhenius weighting."""
     energy = finite(activation_energy)
     if not temperatures or len(temperatures) != len(durations) or energy <= 0:
         raise ValueError('MKT needs matching readings, positive durations and activation energy')
@@ -46,6 +49,7 @@ def mkt(temperatures, durations, activation_energy=83144):
     return -energy/(8.314*log_mean)-273.15
 
 def ersl(expiry, assessed_on, severities, penalty_per_unit=3):
+    """Compute Effective Remaining Shelf Life (days), deducting severity-weighted excursion penalties."""
     penalty = finite(penalty_per_unit)
     if penalty < 0:
         raise ValueError('Penalty must be nonnegative')
