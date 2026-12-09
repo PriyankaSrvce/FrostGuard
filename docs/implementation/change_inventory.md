@@ -84,3 +84,7 @@ The green/white theme, dropdown browsing, sorting, location-history API, 17 read
 ## TASK-017 expanded copy
 
 All generator, loader, copied-data, reader, backend, frontend, test and documentation changes are enumerated in [dataset_expansion.md](dataset_expansion.md), including database state and the explicitly approved narrow reader account. Source data and files remain unchanged.
+
+## Technical report
+
+`technical_report.md` consolidates the implemented architecture, physical schema, data pipeline, analytics, API, security, dashboard, reproducibility, verification results and remaining technical limitations as of 2026-12-03.

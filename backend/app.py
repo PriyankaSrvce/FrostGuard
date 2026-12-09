@@ -111,6 +111,7 @@ app = FastAPI(
 
 
 def rows(sql, parameters=None, connection_engine=None):
+    """Execute a parameterized SQL query and return rows as a list of dicts."""
     with (connection_engine if connection_engine is not None else engine).connect() as conn:
         return [dict(row) for row in conn.execute(text(sql), parameters or {}).mappings()]
 
@@ -146,6 +147,7 @@ async def unavailable_handler(request: Request, exc: Exception):
 
 @app.middleware('http')
 async def request_context_middleware(request: Request, call_next):
+    """Bind request-scoped dataset/actor ContextVars and enforce JSON object bodies on POST."""
     session = request.session
     selected = session.get('dataset', 'original') if 'username' in session else 'original'
     dataset_token = set_active_dataset(selected)
@@ -173,6 +175,8 @@ _default_samesite = 'none' if _cors_origins else 'strict'
 _cookie_samesite = os.environ.get('SESSION_COOKIE_SAMESITE', _default_samesite).lower()
 _cookie_secure = os.environ.get('SESSION_COOKIE_SECURE', 'true' if _cookie_samesite == 'none' else 'false').lower() in {'1', 'true', 'yes'}
 
+# Middleware order matters: SessionMiddleware runs before request_context_middleware,
+# and CORSMiddleware is added last so it wraps all responses (including errors/preflight).
 app.add_middleware(
     SessionMiddleware,
     secret_key=_secret_key,
@@ -196,6 +200,7 @@ def require_user(
     x_csrf_token: Optional[str] = Header(default=None, alias='X-CSRF-Token'),
     x_frostguard_dataset: Optional[str] = Header(default=None, alias='X-FrostGuard-Dataset'),
 ):
+    """Verify authenticated session, CSRF token on writes, tab dataset sync, and read-only guard."""
     session = request.session
     if 'username' not in session:
         raise ApiError(401, 'Sign in to continue')
@@ -664,6 +669,7 @@ def ingest(
 
 
 def evaluate_ingestion(conn, reading_id, document, product):
+    """Compute live stress, CPIS, MKT, ERSL, lineage risk, and quarantine triggers in one SQL transaction."""
     batch_id = document['batch_id']
     recorded = datetime.fromisoformat(document['recorded_at']).replace(tzinfo=None)
     prior = conn.execute(
@@ -769,6 +775,7 @@ def live_assessments(session=Depends(require_user)):
 
 
 def deliver_outbox(key):
+    """Idempotently upsert a committed SQL outbox reading into MongoDB and mark it delivered."""
     records = rows('SELECT payload FROM ingestion_outbox WHERE id=:id', {'id': key})
     document = records[0]['payload']
     if isinstance(document, str):

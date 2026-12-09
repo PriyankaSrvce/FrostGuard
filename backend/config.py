@@ -12,6 +12,7 @@ _active_dataset: ContextVar[str] = ContextVar('active_dataset', default='origina
 
 
 def load_environment():
+    """Load key=value pairs from .env into os.environ without overriding existing host env vars."""
     path = ROOT / '.env'
     if path.exists():
         for line in path.read_text().splitlines():
@@ -38,6 +39,7 @@ DATASETS = {
 
 
 def _mysql_connect_args():
+    """Configure optional TLS/SSL arguments for managed Cloud MySQL providers (e.g., Aiven, TiDB)."""
     ca_path = os.environ.get('MYSQL_SSL_CA')
     if ca_path:
         return {'ssl': {'ca': ca_path}}
@@ -64,6 +66,7 @@ mongo_client = MongoClient(os.environ.get('MONGO_URI', 'mongodb://127.0.0.1:2701
 
 
 def set_active_dataset(dataset_id: str):
+    """Bind the selected dataset ID to the current async/thread request context."""
     return _active_dataset.set(dataset_id if dataset_id in DATASETS else 'original')
 
 

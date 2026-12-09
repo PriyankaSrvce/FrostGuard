@@ -37,3 +37,7 @@ Final browser inspection verified the refreshed overview, live sensor feed and t
 ## TASK-017 dataset expansion
 
 63 checks passed across generator, selection, existing filters and expanded integration suites. All expanded SQL fields and Mongo documents matched the exports, and all retained export values matched their source under the documented identifier remapping. Source SQL/Mongo and workbook fingerprints remained identical. The read-only account was verified to lack original-database access. Browser overview showed 5,000 batches and 100,000 readings with replication labelling. Full evidence and limitations are in [dataset_expansion.md](dataset_expansion.md).
+
+## Technical report verification
+
+The complete suite was rerun after restarting healthy local MySQL and MongoDB services: **87 passed, 1 warning in 2.79 seconds**. The warning is the existing Starlette deprecation notice for the FastAPI test client. The technical report consolidates the checked implementation and its boundaries in [technical_report.md](technical_report.md).

@@ -3601,3 +3601,12 @@ Files created/modified and database changes: complete inventory in docs/implemen
 Issues: quoted SQL parser fixed; replica-metadata validation strengthened; two automated access-review rejections resolved through explicit exact-scope user approval; a later browser tab became unavailable, so no unverified browser claims were made.
 Final report: The separate10x copy is ready in the dashboard with5000 batches and100000 readings. It uses labelled generated replicas; original data are unchanged. The task passed63 checks and has complete Markdown documentation.
 Status: complete. Next approved task: none started.
+
+2026-12-03 — TASK-018 technical report
+Objective: prepare a proper technical report for the implemented project.
+Exact prompt: now listen prepare a proper report for technical part okayyy
+Actions performed: inspected the current FastAPI backend, dataset-scoped database configuration, analytics module, SQL schema and operations files, frontend, setup scripts, expansion records, API guide, dashboard record, raw-data audit, verification record and tests. Created docs/implementation/technical_report.md with architecture, storage, data pipeline, analytics, API, security, dashboard, setup, verification, limitations and source evidence. Updated README.md, docs/implementation/change_inventory.md, docs/implementation/verification.md and added docs/project_log/task_summaries/TASK-018_technical_report.md.
+Verification: restarted healthy local MySQL and MongoDB services and reran the complete suite: 87 passed, 1 warning in 2.79s. The warning is the existing Starlette test-client deprecation notice. No source workbook, original SQL rows or original Mongo rows were modified.
+Decisions: report describes the current FastAPI implementation rather than earlier Flask history; it labels the expanded dataset as deterministic scale-test replication and keeps scientific, clinical and production limitations explicit.
+Status: complete. Next approved task: none started.
+2026-12-03 | TASK-019 | Created anonymous 24-page technical report in DOCX and PDF using REPORT FORMAT 2026.docx as the layout reference; embedded figures/tables/captions; rendered and visually inspected all pages; scrubbed personal metadata.
