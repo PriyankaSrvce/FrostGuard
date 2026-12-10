@@ -3610,3 +3610,4 @@ Verification: restarted healthy local MySQL and MongoDB services and reran the c
 Decisions: report describes the current FastAPI implementation rather than earlier Flask history; it labels the expanded dataset as deterministic scale-test replication and keeps scientific, clinical and production limitations explicit.
 Status: complete. Next approved task: none started.
 2026-12-03 | TASK-019 | Created anonymous 24-page technical report in DOCX and PDF using REPORT FORMAT 2026.docx as the layout reference; embedded figures/tables/captions; rendered and visually inspected all pages; scrubbed personal metadata.
+2026-12-09 | Dashboard troubleshooting | Fixed local frontend asset/CORS issues and added the current Docker-gateway SELECT grant for frostguard_expanded_reader; verified 10× availability with 5,000 batches and 100,000 observations.

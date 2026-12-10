@@ -34,7 +34,7 @@ async function api(path, options = {}) {
     },
   });
   const data = await response.json();
-  if (response.status === 401 && path !== 'login' && path !== 'session') {
+  if (response.status === 401 && path !== 'login' && path !== 'session' && path !== 'register') {
     setAuthUI(false);
     view = 'login';
     render();
@@ -119,7 +119,8 @@ function renderAbout() {
     </section>`;
 }
 
-function renderLogin() {
+function renderLogin(mode = 'login') {
+  const isRegister = mode === 'register';
   content.innerHTML = `
     <section class="login-page">
       <div class="login-split">
@@ -136,24 +137,35 @@ function renderLogin() {
             <div>
               <p class="eyebrow">Hybrid SQL–NoSQL Access</p>
               <h1>Cold-chain batch integrity &amp; risk console</h1>
-              <p>Sign in with your verified operator credentials to monitor real-time telemetry, QA inspections, and quarantine propagation.</p>
+              <p>${isRegister
+                ? 'First time here? Create your operator account once, then sign in anytime with your username or email.'
+                : 'Sign in with your username or email and password to monitor real-time telemetry, QA inspections, and quarantine propagation.'}</p>
             </div>
           </div>
         </div>
         <div class="login-form-panel">
-          <h2>Sign in to your account</h2>
-          <p>Enter your operator username and password to start an audited session.</p>
+          <h2>${isRegister ? 'Create your account' : 'Sign in to your account'}</h2>
+          <p>${isRegister
+            ? 'Register your username, email, and password to get started.'
+            : 'Enter your username or email and password to start an audited session.'}</p>
           <form id="login-form">
-            <label>Operator username
+            <label>${isRegister ? 'Username' : 'Username or email'}
               <div class="input-with-icon">
                 <span class="material-symbols-outlined field-icon" aria-hidden="true">person</span>
-                <input name="username" autocomplete="username" placeholder="Enter username" required>
+                <input name="username" autocomplete="username" placeholder="${isRegister ? 'Choose a username' : 'Enter username or email'}" required>
               </div>
             </label>
+            ${isRegister ? `
+            <label>Email address
+              <div class="input-with-icon">
+                <span class="material-symbols-outlined field-icon" aria-hidden="true">mail</span>
+                <input name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+              </div>
+            </label>` : ''}
             <label>Password
               <div class="input-with-icon">
                 <span class="material-symbols-outlined field-icon" aria-hidden="true">lock</span>
-                <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter password" required>
+                <input id="login-password" name="password" type="password" autocomplete="${isRegister ? 'new-password' : 'current-password'}" placeholder="${isRegister ? 'At least 5 characters' : 'Enter password'}" required>
                 <button type="button" id="toggle-pw" class="pw-toggle" aria-label="Show or hide password">
                   <span class="material-symbols-outlined" aria-hidden="true">visibility</span>
                 </button>
@@ -161,11 +173,14 @@ function renderLogin() {
             </label>
             <p id="login-error" role="alert"></p>
             <button class="primary" type="submit" style="display:inline-flex;align-items:center;justify-content:center;gap:8px">
-              <span class="material-symbols-outlined" aria-hidden="true">login</span>
-              <span>Sign in to console</span>
+              <span class="material-symbols-outlined" aria-hidden="true">${isRegister ? 'person_add' : 'login'}</span>
+              <span>${isRegister ? 'Create account & sign in' : 'Sign in to console'}</span>
             </button>
           </form>
-          <button class="link-btn" type="button" data-public-go="home">← Back to Home</button>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap">
+            <button class="link-btn" type="button" id="switch-auth-mode">${isRegister ? 'Already have an account? Sign in' : 'First time here? Create account'}</button>
+            <button class="link-btn" type="button" data-public-go="home">← Back to Home</button>
+          </div>
         </div>
       </div>
     </section>`;
@@ -173,14 +188,18 @@ function renderLogin() {
     const pw = document.querySelector('#login-password');
     pw.type = pw.type === 'password' ? 'text' : 'password';
   };
+  document.querySelector('#switch-auth-mode').onclick = () => renderLogin(isRegister ? 'login' : 'register');
   document.querySelector('#login-form').onsubmit = async event => {
     event.preventDefault();
     const errorEl = document.querySelector('#login-error');
     errorEl.textContent = '';
     const submit = event.target.querySelector('button[type="submit"]');
+    const label = submit.querySelector('span:last-child');
+    const originalLabel = label ? label.textContent : '';
     submit.disabled = true;
+    if (label) label.textContent = isRegister ? 'Creating account…' : 'Signing in…';
     try {
-      const user = await api('login', {
+      const user = await api(isRegister ? 'register' : 'login', {
         method: 'POST',
         body: JSON.stringify(Object.fromEntries(new FormData(event.target))),
       });
@@ -188,6 +207,7 @@ function renderLogin() {
     } catch (error) {
       errorEl.textContent = error.message;
       submit.disabled = false;
+      if (label) label.textContent = originalLabel;
     }
   };
 }

@@ -6,6 +6,7 @@ import json
 import logging
 import math
 import os
+import re
 import secrets
 from typing import Any, Literal, Optional
 
@@ -20,7 +21,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from starlette.middleware.sessions import SessionMiddleware
 import uvicorn
-from werkzeug.security import check_password_hash
+from werkzeug.security import check_password_hash, generate_password_hash
 
 from backend.analytics import cpis, ersl, mkt, propagate, sensor_integrity, update_stress
 from backend.config import (
@@ -49,6 +50,14 @@ class ApiError(Exception):
 class LoginPayload(BaseModel):
     model_config = ConfigDict(extra='allow')
     username: str = ''
+    email: str = ''
+    password: str = ''
+
+
+class RegisterPayload(BaseModel):
+    model_config = ConfigDict(extra='allow')
+    username: str = ''
+    email: str = ''
     password: str = ''
 
 
@@ -170,10 +179,14 @@ async def request_context_middleware(request: Request, call_next):
 
 
 _secret_key = os.environ['APP_SECRET']
-_cors_origins = [origin.strip().rstrip('/') for origin in os.environ.get('CORS_ORIGINS', '').split(',') if origin.strip()]
-_default_samesite = 'none' if _cors_origins else 'strict'
-_cookie_samesite = os.environ.get('SESSION_COOKIE_SAMESITE', _default_samesite).lower()
-_cookie_secure = os.environ.get('SESSION_COOKIE_SECURE', 'true' if _cookie_samesite == 'none' else 'false').lower() in {'1', 'true', 'yes'}
+_cors_env = os.environ.get('CORS_ORIGINS', '').strip()
+_cors_origins = (
+    [origin.strip().rstrip('/') for origin in _cors_env.split(',') if origin.strip()]
+    if _cors_env
+    else ['http://127.0.0.1:3000', 'http://localhost:3000']
+)
+_cookie_samesite = os.environ.get('SESSION_COOKIE_SAMESITE', 'lax').lower()
+_cookie_secure = os.environ.get('SESSION_COOKIE_SECURE', 'false').lower() in {'1', 'true', 'yes'}
 
 # Middleware order matters: SessionMiddleware runs before request_context_middleware,
 # and CORSMiddleware is added last so it wraps all responses (including errors/preflight).
@@ -239,19 +252,87 @@ def health():
     }
 
 
-@app.post('/api/login', tags=['System'], summary='Sign in and start session')
-def login(payload: LoginPayload, request: Request):
-    users = rows(
+def _find_user(identifier: str):
+    """Look up an operator account by username or email in MongoDB first, falling back to MySQL."""
+    cleaned = identifier.strip()
+    if not cleaned:
+        return None
+    try:
+        mongo_user = dataset_mongo('original').app_users.find_one(
+            {'$or': [{'username': cleaned}, {'email': cleaned.lower()}]},
+            {'_id': 0},
+        )
+        if mongo_user:
+            return mongo_user
+    except PyMongoError:
+        pass
+    sql_users = rows(
         'SELECT * FROM app_users WHERE username=:name',
-        {'name': payload.username},
+        {'name': cleaned},
         connection_engine=original_engine,
     )
-    if not users or not check_password_hash(users[0]['password_hash'], payload.password):
-        raise ApiError(401, 'Username or password is incorrect')
+    return sql_users[0] if sql_users else None
+
+
+@app.post('/api/register', tags=['System'], summary='Create a new operator account and sign in')
+def register(payload: RegisterPayload, request: Request):
+    username = payload.username.strip()
+    email = payload.email.strip().lower()
+    password = payload.password
+    if not re.fullmatch(r'[A-Za-z0-9_.-]{3,64}', username):
+        raise ApiError(400, 'Username must be 3–64 characters (letters, numbers, _, ., -)')
+    if not re.fullmatch(r'[^@\s]+@[^@\s]+\.[^@\s]+', email) or len(email) > 254:
+        raise ApiError(400, 'Provide a valid email address')
+    if len(password) < 5:
+        raise ApiError(400, 'Password must be at least 5 characters')
+    db = dataset_mongo('original')
+    if db.app_users.find_one({'$or': [{'username': username}, {'email': email}]}, {'_id': 1}):
+        raise ApiError(409, 'Username or email is already registered')
+    if rows('SELECT username FROM app_users WHERE username=:name', {'name': username}, connection_engine=original_engine):
+        raise ApiError(409, 'Username is already registered')
+    password_hash = generate_password_hash(password)
+    now = datetime.now(timezone.utc)
+    db.app_users.insert_one({
+        'username': username,
+        'email': email,
+        'password_hash': password_hash,
+        'role': 'viewer',
+        'created_at': now,
+        'last_login_at': now,
+    })
+    with original_engine.begin() as conn:
+        conn.execute(
+            text('INSERT INTO app_users(username, password_hash, role) VALUES (:u, :h, :r)'),
+            {'u': username, 'h': password_hash, 'r': 'viewer'},
+        )
     request.session.clear()
     request.session.update(
-        username=users[0]['username'],
-        role=users[0]['role'],
+        username=username,
+        email=email,
+        role='viewer',
+        csrf=secrets.token_hex(32),
+        dataset='original',
+    )
+    return JSONResponse(status_code=201, content=dict(request.session))
+
+
+@app.post('/api/login', tags=['System'], summary='Sign in with username or email and start session')
+def login(payload: LoginPayload, request: Request):
+    identifier = (payload.username or payload.email).strip()
+    user = _find_user(identifier)
+    if not user or not check_password_hash(user['password_hash'], payload.password):
+        raise ApiError(401, 'Username/email or password is incorrect')
+    try:
+        dataset_mongo('original').app_users.update_one(
+            {'username': user['username']},
+            {'$set': {'last_login_at': datetime.now(timezone.utc)}},
+        )
+    except PyMongoError:
+        pass
+    request.session.clear()
+    request.session.update(
+        username=user['username'],
+        role=user['role'],
         csrf=secrets.token_hex(32),
         dataset='original',
     )

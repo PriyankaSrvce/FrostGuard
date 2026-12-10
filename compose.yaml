@@ -26,4 +26,6 @@ services:
       retries: 30
 volumes:
   mysql_data:
+    name: frostguard_mysql_data
   mongo_data:
+    name: frostguard_mongo_data
