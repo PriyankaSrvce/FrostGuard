@@ -9,11 +9,11 @@ FrostGuard is a full-stack pharmaceutical and vaccine cold-chain monitoring plat
 ## Key Capabilities
 
 - **Hybrid SQL–NoSQL Persistence:**
-  - **MySQL 8.4 (`:3307`)**: 21 normalized relational tables, analytical views (`vw_batch_dashboard`, `vw_cpis`), stored procedure (`sp_compute_cpis`), version-locked `quarantine_orders`, `ingestion_outbox`, and trigger-protected immutable `audit_log`.
-  - **MongoDB 8.0 (`:27018`)**: Time-series `sensor_readings` (`10,000` source observations; `100,000` in the 10× demo) and `app_users` operator store.
+  - **MySQL 8.4 (`:3307`)**: 21 core normalized tables + operational, trip, early-warning, hash-chain, and device-registry tables (`001`–`008` SQL scripts), analytical views (`vw_batch_dashboard`, `vw_cpis`), stored procedures (`sp_compute_cpis`, `sp_evaluate_ersl`, `sp_lineage`), version-locked `quarantine_orders`, `ingestion_outbox`, and trigger-protected immutable `audit_log`.
+  - **MongoDB 8.0 (`:27018`)**: Time-series `sensor_readings` (`10,000` source observations; `100,000` in the 10× demo), `app_users` operator store, and geospatial `trip_points`.
 - **FastAPI Backend & Native Swagger UI (`/docs`):**
   - 21 REST endpoints with cookie-based sessions, `X-CSRF-Token` protection, role-based access control (`viewer`, `warehouse_officer`, `quality_manager`, `admin`), and CORS support for decoupled **Vercel + Render** deployment.
-  - First-time account registration (`POST /api/register`) and **username or email** sign-in (`POST /api/login`) stored in MongoDB `app_users` with MySQL sync. New accounts are `viewer`; repeated failed sign-ins are temporarily blocked.
+  - First-time account registration (`POST /api/register`) and **username or email** sign-in (`POST /api/login`) stored in MongoDB `app_users` with MySQL sync. Repeated failed sign-ins are temporarily rate-limited.
 - **Multi-Factor Cold-Chain Analytics (`backend/analytics.py`):**
   - **CPIS** (Composite Product Integrity Score across thermal, humidity, light, mechanical shock, and age).
   - **MKT** (Log-sum-exp stabilized Mean Kinetic Temperature).
@@ -78,17 +78,9 @@ sh scripts/setup.sh
    ```
 3. **Start Frontend Dashboard (`http://127.0.0.1:3000`):**
    ```sh
-   /opt/anaconda3/envs/frostguard/bin/python -c "
-   import http.server, os
-   os.chdir('frontend')
-   class H(http.server.SimpleHTTPRequestHandler):
-       def translate_path(self, path):
-           if path.startswith('/assets/'):
-               path = '/' + path[len('/assets/'):]
-           return super().translate_path(path)
-   http.server.ThreadingHTTPServer(('127.0.0.1', 3000), H).serve_forever()
-   "
+   /opt/anaconda3/envs/frostguard/bin/python scripts/serve_frontend.py
    ```
+   *(Or run `sh scripts/demo.sh` to start databases, backend, and frontend together.)*
 4. **Stop Services:** Press `Ctrl + C` in the backend/frontend terminals, then run:
    ```sh
    docker compose -p frostguard stop
@@ -135,17 +127,19 @@ Trip data is **synthetic**: GPS, movement and attacks are simulated. Method, par
 
 ```text
 FrostGuard-main/
-├── backend/                  # FastAPI app (app.py), DB config (config.py), risk engine (analytics.py), early_warning.py, cyber_signals.py
-├── frontend/                 # Static UI (index.html, style.css, app.js, vercel.json)
-├── database/mysql/           # 001_schema.sql, 002_operations.sql, 003_analytics.sql, 004_trips.sql
+├── backend/                  # FastAPI app (app.py), config.py, analytics.py, early_warning.py, cyber_signals.py, devices.py, extras.py, operations.py, simulation.py
+├── frontend/                 # Static UI (index.html, style.css, app.js, ops.js, sim.js, demo.html, vercel.json)
+├── database/mysql/           # 001_schema.sql – 008_devices.sql (tables, triggers, views, trips, early warning, devices)
 ├── synthetic/                # Seeded synthetic trip generator and its documented parameters
-├── ml/                       # Features, small PyTorch models, runtime for the learned models (models/ is generated, not committed)
-├── experiments/              # Experiment scripts E1, E2, E7, E8 (results in docs/enhancement/results/)
-├── scripts/                  # setup.sh, run.sh, loaders, 10x dataset expansion, user management
-├── tests/                    # 141 automated tests + FastAPI TestClient adapter (conftest.py)
-├── report/                   # Detailed 300+ line per-phase reports (Phases 1–8) & project flow
+├── ml/                       # Features, PyTorch/sklearn models, runtime, threat classifier (models/model_card.json)
+├── experiments/              # Experiment scripts E1–E15 (results in docs/enhancement/results/)
+├── demo/                     # Live demo script (DEMO_SCRIPT.md) and 8 scenario JSONs
+├── scripts/                  # setup.sh, run.sh, demo.sh, serve_frontend.py, loaders, 10x expansion, repair & sealing
+├── tests/                    # 157 automated tests + FastAPI TestClient adapter (conftest.py)
+├── report/                   # Detailed 300+ line per-phase reports (Phases 1–8), flow & schema images
 ├── docs/implementation/      # API, setup, filters, roadmap, dataset expansion & audit docs
-├── tasks/                    # Chronological task workspaces (task_001 – task_017)
+├── docs/enhancement/         # Enhancement backlog, method, experiment log & decision log
+├── tasks/                    # Chronological task workspaces (task_001 – task_028 summaries)
 ├── output/technical_report/  # Generated technical report (PDF, DOCX, figures)
 ├── compose.yaml              # Docker Compose for MySQL 8.4 & MongoDB 8.0
 └── requirements.txt          # Python dependencies
@@ -158,10 +152,12 @@ FrostGuard-main/
 ## Documentation & Phase Reports
 
 - **Per-Phase Reports:** [report/README.md](report/README.md) · [End-to-End Flow](report/project_flow_and_phases.md)
-- **Setup & Local Run:** [docs/implementation/setup.md](docs/implementation/setup.md)
+- **Schema Diagrams & Code Images:** [Hybrid Schema](report/mysql_mongodb_schema.png) · [MySQL DDL](report/mysql_schema_code.png) · [MongoDB Schema](report/mongodb_schema_code.png)
+- **Setup & Local Run:** [docs/implementation/setup.md](docs/implementation/setup.md) · [Live Demo Script](demo/DEMO_SCRIPT.md)
 - **API Reference:** [docs/implementation/api.md](docs/implementation/api.md) (or live at `/docs` when running)
 - **Dashboard Filters & History:** [docs/implementation/dashboard_filters.md](docs/implementation/dashboard_filters.md)
 - **10× Replicated Demo:** [docs/implementation/dataset_expansion.md](docs/implementation/dataset_expansion.md)
+- **Enhancement Experiments & ML:** [docs/enhancement/README.md](docs/enhancement/README.md) · [Model Card](models/model_card.json)
 - **Roadmap & Design Decisions:** [docs/implementation/roadmap.md](docs/implementation/roadmap.md)
 - **Verification & Scope:** [docs/implementation/verification.md](docs/implementation/verification.md)
 
@@ -169,5 +165,5 @@ FrostGuard-main/
 
 ## Known Audit & Research Boundaries
 
-- **Raw Workbook Import Precision:** [docs/implementation/raw_data_integrity_audit.md](docs/implementation/raw_data_integrity_audit.md) confirmed the raw workbook is unchanged and flagged import precision defects affecting 50 phone numbers and 6,948 timestamps (repair pending).
-- **Research Extensions:** Learned AI advisory models and clinical/field calibration remain future research scope; live ingestion uses explicit prototype calibration (`EXPOSURE-24H-PROTOTYPE-1`).
+- **Raw Workbook Import Precision:** [docs/implementation/raw_data_integrity_audit.md](docs/implementation/raw_data_integrity_audit.md) confirmed the raw workbook is unchanged and flagged import precision defects affecting 50 phone numbers and 6,948 timestamps (repair script provided at `scripts/repair_import_precision.py`).
+- **Research & Simulation Boundaries:** Live batch ingestion uses explicit prototype calibration (`EXPOSURE-24H-PROTOTYPE-1`). Synthetic trips, ML forecast/threat-type models (`ml/`, `models/model_card.json`), and live simulation scenarios (`demo/`) operate on simulated data; clinical/field calibration remains future work.
