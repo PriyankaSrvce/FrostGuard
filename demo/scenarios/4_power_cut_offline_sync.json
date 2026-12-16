@@ -1,0 +1,28 @@
+{
+ "format": "frostguard-sim-scenario/1",
+ "note": "SIMULATED. Replaying this file with the same database gives the same trip.",
+ "origin": "2",
+ "destination": "41",
+ "vehicle_id": "2",
+ "items": [
+  {
+   "batch_id": "BATCH-COV-202401-0200",
+   "doses": 5000.0
+  },
+  {
+   "batch_id": "BATCH-COR-202402-0071",
+   "doses": 5000.0
+  }
+ ],
+ "seed": 6,
+ "start": "2024-06-30T10:00:00",
+ "triggers": [
+  {
+   "kind": "power_cut",
+   "start": 20,
+   "duration_steps": 24
+  }
+ ],
+ "title": "Power cut with offline buffering",
+ "description": "Vehicle power is lost for 4 hours: cooling and the data link stop, the logger keeps recording on its battery. Signal silence is raised during the cut; the buffered readings arrive when power returns and are checked then."
+}

@@ -106,3 +106,10 @@ The audit compares every retained imported field, every source telemetry record 
 ## Documentation changes
 
 Added this report and a TASK-015 summary, appended the master project log, and added a current fidelity finding to the README. Database and workbook contents were inspected through read-only queries.
+
+## Repair record, 2026-12-14
+
+`scripts/repair_import_precision.py` widened the three columns and restored 50 phone numbers, 500 CPIS
+timestamps and 6,448 assessment timestamps from the workbook; a second run changed nothing. A dump was taken
+first (`work/`, not in Git). `prepare_database.py` now generates the wider types and microsecond JSON. A fresh
+database load with the new schema has not been tested. The findings above describe the state before repair.

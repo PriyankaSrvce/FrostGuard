@@ -75,7 +75,7 @@
 
 ### Phase 7: Frontend Dashboard & Redesign (`TASK-012`, `TASK-016` + Top-Nav & Cyan/Aqua Update)
 - Built the interactive dashboard (`frontend/index.html`, `frontend/style.css`, `frontend/app.js`) with dropdown filtering, multi-column sorting, pagination, UTC location history (`TASK-016`), batch detail modals, `<canvas>` temperature charts, and sensor ingestion.
-- **UI Redesign:** Replaced the left sidebar with a sticky **top navigation bar**, added dedicated **Home**, **About**, and **Login** pages, styled the interface in a **cyan & aqua** palette, and added `frontend/vercel.json` + configurable `API_BASE` for Vercel deployment.
+- **UI Redesign:** Uses a left sidebar in the signed-in workspace and a top bar on public pages, added dedicated **Home**, **About**, and **Login** pages, styled the interface in a blue-and-white palette, and added `frontend/vercel.json` + configurable `API_BASE` for Vercel deployment.
 
 ### Phase 8: Dataset Expansion & System Testing (`TASK-013`, `TASK-014`, `TASK-017`)
 - **10× Replicated Demo (`TASK-017`):** Added a separate read-only dataset (`frostguard_expanded_10x`) with 5,000 batches and 100,000 readings selectable from the dashboard.

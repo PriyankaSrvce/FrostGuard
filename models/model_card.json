@@ -1,0 +1,68 @@
+{
+ "trained": "2026-12-15",
+ "seed": 20261215,
+ "data": "SIMULATED trips, generator 1.1.0; training uses the canonical seed train split only",
+ "sklearn": "1.9.1",
+ "numpy": "2.4.6",
+ "forecast": {
+  "experiment": "E3",
+  "model": "HistGradientBoostingClassifier",
+  "target": "true breach within 120 min",
+  "cutoff": 0.8668693856724323,
+  "false_alarm_budget": 0.05,
+  "trained_on_trips": 449,
+  "expected_test": {
+   "recall_seen": {
+    "mean": 0.6739818009983913,
+    "ci95": 0.08487838537956045
+   },
+   "median_lead_seen": {
+    "mean": 138.0,
+    "ci95": 13.642000504976453
+   },
+   "false_alarm_normal": {
+    "mean": 0.06373197365936292,
+    "ci95": 0.024706564161213532
+   }
+  },
+  "not_selected": "LSTM (E3): lower recall than gradient boosting; linear trend (E3): lower recall and lead"
+ },
+ "anomaly": {
+  "experiment": "E4",
+  "model": "IsolationForest",
+  "role": "secondary data-quality score; not used for alerts or the threat score",
+  "cutoff": 0.6831712693948228,
+  "false_alarm_budget": 0.05,
+  "trained_on_trips": 212,
+  "expected_test_detect_signal_silence": {
+   "mean": 0.9544426406926407,
+   "ci95": 0.03247495955206683
+  },
+  "not_selected": "LSTM autoencoder (E4): no scenario beats the rules by 10 points"
+ },
+ "threat": {
+  "experiment": "E5",
+  "model": "RandomForestClassifier",
+  "classes": [
+   "accident",
+   "cooling_failure",
+   "door_tamper",
+   "frozen_sensor",
+   "location_spoof",
+   "normal",
+   "replay",
+   "route_deviation",
+   "signal_silence"
+  ],
+  "trained_on_trips": 500,
+  "expected_test_macro_f1": {
+   "mean": 0.8766135264036599,
+   "ci95": 0.014173092483596085
+  },
+  "rule_baseline_macro_f1": {
+   "mean": 0.6118336279878219,
+   "ci95": 0.012183205582098957
+  }
+ },
+ "warning": "Simulated data only. Models never override the rule-based safety checks. joblib files are pickles: load only files you trained yourself."
+}

@@ -1,0 +1,33 @@
+{
+ "format": "frostguard-sim-scenario/1",
+ "note": "SIMULATED. Replaying this file with the same database gives the same trip.",
+ "origin": "2",
+ "destination": "41",
+ "vehicle_id": "1",
+ "items": [
+  {
+   "batch_id": "BATCH-COV-202401-0200",
+   "doses": 5000.0
+  },
+  {
+   "batch_id": "BATCH-COR-202402-0071",
+   "doses": 5000.0
+  }
+ ],
+ "seed": 6,
+ "start": "2024-06-30T08:00:00",
+ "triggers": [
+  {
+   "kind": "route_deviation",
+   "start": 30,
+   "duration_steps": 16
+  },
+  {
+   "kind": "jamming",
+   "start": 36,
+   "duration_steps": 12
+  }
+ ],
+ "title": "Hijack attempt on a high-value load",
+ "description": "The van leaves its route and the signal is then jammed. Route deviation and signal silence are raised; the temperature never leaves its range, so the original system would have seen nothing."
+}

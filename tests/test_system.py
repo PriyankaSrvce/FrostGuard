@@ -112,7 +112,7 @@ def test_ingestion_idempotency():
         key='test-'+uuid.uuid4().hex
         headers={'X-CSRF-Token':'integration-token','Idempotency-Key':key}
         batch_id='BATCH-BCG-202401-0057'
-        payload={'batch_id':batch_id,'device_id':'TEST-DEVICE','recorded_at':'2024-06-30T12:00:00Z','temperature_c':9,'humidity_pct':50,'light_lux':10,'shock_g':.1}
+        payload={'batch_id':batch_id,'device_id':'DEV-TEL-02','recorded_at':'2024-06-30T12:00:00Z','temperature_c':9,'humidity_pct':50,'light_lux':10,'shock_g':.1}   # gateway registered at the batch's facility (B13b)
         try:
             first=client.post('/api/sensor-readings',json=payload,headers=headers)
             assert first.status_code==201
@@ -123,9 +123,17 @@ def test_ingestion_idempotency():
             assert client.post('/api/sensor-readings',json=payload,headers=headers).status_code==200
             assert client.post('/api/sensor-readings',json={**payload,'temperature_c':10},headers=headers).status_code==409
             assert mongo.sensor_readings.count_documents({'_id':'live-'+key})==1
+            # B13b: an unregistered device is refused and kept as evidence; a facility device elsewhere is refused too
+            bad=client.post('/api/sensor-readings',json={**payload,'device_id':'ROGUE-TEST-1'},headers={**headers,'Idempotency-Key':key+'-x'})
+            assert bad.status_code==403 and 'not in the device registry' in bad.json['error']
+            assert client.post('/api/sensor-readings',json={**payload,'device_id':'DEV-TEL-01'},headers={**headers,'Idempotency-Key':key+'-y'}).json['error'].startswith('Device DEV-TEL-01 is registered to facility 1')
+            with engine.connect() as conn:
+                assert conn.execute(text("SELECT reason FROM Untrusted_Reading WHERE device_id='ROGUE-TEST-1'")).scalar()=='unregistered'
+                assert conn.execute(text('SELECT COUNT(*) FROM ingestion_outbox WHERE id IN (:a,:b)'),{'a':key+'-x','b':key+'-y'}).scalar()==0
         finally:
             mongo.sensor_readings.delete_one({'_id':'live-'+key})
             with engine.begin() as conn:
+                conn.execute(text("DELETE FROM Untrusted_Reading WHERE device_id IN ('ROGUE-TEST-1','DEV-TEL-01') AND actor='integration_test'"))
                 conn.execute(text('DELETE FROM live_risk_assessments WHERE reading_id=:id'),{'id':key})
                 conn.execute(text('DELETE FROM live_assessments WHERE reading_id=:id'),{'id':key})
                 conn.execute(text('DELETE FROM ingestion_outbox WHERE id=:id'),{'id':key})

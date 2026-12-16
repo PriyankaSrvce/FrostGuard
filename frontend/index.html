@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
   <div id="app-shell" class="app-shell">
@@ -54,21 +54,25 @@
             <div class="nav-group">
               <div class="nav-group-label">Overview</div>
               <button data-view="overview" class="active"><span class="material-symbols-outlined" aria-hidden="true">dashboard</span>Dashboard overview</button>
+              <button data-view="simulation"><span class="material-symbols-outlined" aria-hidden="true">local_shipping</span>Live simulation</button>
             </div>
             <div class="nav-group">
               <div class="nav-group-label">Batch Operations</div>
               <button data-view="batches"><span class="material-symbols-outlined" aria-hidden="true">inventory_2</span>Batch inventory</button>
+              <button data-view="expiring"><span class="material-symbols-outlined" aria-hidden="true">event_busy</span>Expiring batches</button>
               <button data-view="history"><span class="material-symbols-outlined" aria-hidden="true">route</span>Location history</button>
             </div>
             <div class="nav-group">
               <div class="nav-group-label">Telemetry &amp; Risk</div>
               <button data-view="readings"><span class="material-symbols-outlined" aria-hidden="true">sensors</span>Sensor feed</button>
               <button data-view="live-assessments"><span class="material-symbols-outlined" aria-hidden="true">analytics</span>Live assessments</button>
+              <button data-view="alerts"><span class="material-symbols-outlined" aria-hidden="true">crisis_alert</span>Alerts and incidents</button>
               <button data-view="events"><span class="material-symbols-outlined" aria-hidden="true">notifications_active</span>Sensor events</button>
             </div>
             <div class="nav-group">
               <div class="nav-group-label">Governance</div>
               <button data-view="quarantine"><span class="material-symbols-outlined" aria-hidden="true">gpp_maybe</span>Quarantine</button>
+              <button data-view="users"><span class="material-symbols-outlined" aria-hidden="true">manage_accounts</span>Users and access</button>
               <button data-view="audit"><span class="material-symbols-outlined" aria-hidden="true">history_edu</span>Audit trail</button>
             </div>
           </nav>
@@ -132,6 +136,8 @@
     <div id="detail-content"></div>
   </dialog>
 
-  <script src="app.js?v=11" defer></script>
+  <script src="app.js?v=14" defer></script>
+  <script src="ops.js?v=13" defer></script>
+  <script src="sim.js?v=3" defer></script>
 </body>
 </html>

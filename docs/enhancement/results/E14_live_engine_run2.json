@@ -1,0 +1,216 @@
+{
+  "part_A_normal_trips": {
+    "temp_minus_setpoint": {
+      "ks_live_vs_generator": 0.0535,
+      "ks_generator_pairs_max": 0.0186,
+      "ks_generator_pairs_median": 0.0092,
+      "pass": false,
+      "mean_live": 0.0233,
+      "mean_generator": 0.0154
+    },
+    "humidity": {
+      "ks_live_vs_generator": 0.0063,
+      "ks_generator_pairs_max": 0.0114,
+      "ks_generator_pairs_median": 0.0058,
+      "pass": true,
+      "mean_live": 43.5282,
+      "mean_generator": 43.4919
+    },
+    "light": {
+      "ks_live_vs_generator": 0.008,
+      "ks_generator_pairs_max": 0.0101,
+      "ks_generator_pairs_median": 0.0058,
+      "pass": true,
+      "mean_live": 10.1063,
+      "mean_generator": 10.1155
+    },
+    "shock": {
+      "ks_live_vs_generator": 0.0063,
+      "ks_generator_pairs_max": 0.0111,
+      "ks_generator_pairs_median": 0.0056,
+      "pass": true,
+      "mean_live": 0.2202,
+      "mean_generator": 0.2206
+    },
+    "trip_samples": {
+      "ks_live_vs_generator": 0.04,
+      "ks_generator_pairs_max": 0.075,
+      "ks_generator_pairs_median": 0.0625,
+      "pass": true,
+      "mean_live": 193.445,
+      "mean_generator": 191.035
+    },
+    "share_moving": {
+      "ks_live_vs_generator": 0.03,
+      "ks_generator_pairs_max": 0.14,
+      "ks_generator_pairs_median": 0.0825,
+      "pass": true,
+      "mean_live": 0.9275,
+      "mean_generator": 0.9267
+    },
+    "share_no_reading": {
+      "ks_live_vs_generator": 0.07,
+      "ks_generator_pairs_max": 0.155,
+      "ks_generator_pairs_median": 0.085,
+      "pass": true,
+      "mean_live": 0.0236,
+      "mean_generator": 0.0227
+    }
+  },
+  "part_B_scenarios": {
+    "cooling_failure": {
+      "rule": "temperature_out_of_range",
+      "detected_generator": 0.347,
+      "detected_live": 0.3,
+      "diff_ci95": [
+        -0.152,
+        0.059
+      ],
+      "pass_detection": true,
+      "true_breach_generator": 0.347,
+      "true_breach_live": 0.313,
+      "breach_diff_ci95": [
+        -0.14,
+        0.073
+      ],
+      "pass_breach": true
+    },
+    "door_tamper": {
+      "rule": "door_light_persistent",
+      "detected_generator": 0.613,
+      "detected_live": 0.667,
+      "diff_ci95": [
+        -0.055,
+        0.162
+      ],
+      "pass_detection": true,
+      "true_breach_generator": 0.853,
+      "true_breach_live": 0.887,
+      "breach_diff_ci95": [
+        -0.043,
+        0.109
+      ],
+      "pass_breach": true
+    },
+    "accident": {
+      "rule": "impact",
+      "detected_generator": 1.0,
+      "detected_live": 0.993,
+      "diff_ci95": [
+        -0.02,
+        0.006
+      ],
+      "pass_detection": true,
+      "true_breach_generator": 0.007,
+      "true_breach_live": 0.007,
+      "breach_diff_ci95": [
+        -0.018,
+        0.018
+      ],
+      "pass_breach": true
+    },
+    "route_deviation": {
+      "rule": "route_deviation",
+      "detected_generator": 1.0,
+      "detected_live": 1.0,
+      "diff_ci95": [
+        0.0,
+        0.0
+      ],
+      "pass_detection": true,
+      "true_breach_generator": 0.0,
+      "true_breach_live": 0.007,
+      "breach_diff_ci95": [
+        -0.006,
+        0.02
+      ],
+      "pass_breach": true
+    },
+    "signal_silence": {
+      "rule": "signal_silence",
+      "detected_generator": 0.74,
+      "detected_live": 0.833,
+      "diff_ci95": [
+        0.001,
+        0.185
+      ],
+      "pass_detection": false,
+      "true_breach_generator": 0.0,
+      "true_breach_live": 0.007,
+      "breach_diff_ci95": [
+        -0.006,
+        0.02
+      ],
+      "pass_breach": true
+    },
+    "location_spoof": {
+      "rule": "speed_jump",
+      "detected_generator": 1.0,
+      "detected_live": 1.0,
+      "diff_ci95": [
+        0.0,
+        0.0
+      ],
+      "pass_detection": true,
+      "true_breach_generator": 0.0,
+      "true_breach_live": 0.0,
+      "breach_diff_ci95": [
+        0.0,
+        0.0
+      ],
+      "pass_breach": true
+    },
+    "frozen_sensor": {
+      "rule": "frozen_sensor",
+      "detected_generator": 0.987,
+      "detected_live": 1.0,
+      "diff_ci95": [
+        -0.005,
+        0.032
+      ],
+      "pass_detection": true,
+      "true_breach_generator": 0.347,
+      "true_breach_live": 0.367,
+      "breach_diff_ci95": [
+        -0.088,
+        0.128
+      ],
+      "pass_breach": true
+    },
+    "replay": {
+      "rule": "replayed_readings",
+      "detected_generator": 1.0,
+      "detected_live": 1.0,
+      "diff_ci95": [
+        0.0,
+        0.0
+      ],
+      "pass_detection": true,
+      "true_breach_generator": 0.347,
+      "true_breach_live": 0.313,
+      "breach_diff_ci95": [
+        -0.14,
+        0.073
+      ],
+      "pass_breach": true
+    }
+  },
+  "live_only": {
+    "long_delay": {
+      "rules": [
+        "long_stop"
+      ],
+      "detected": 1.0,
+      "true_breach": 0.007
+    },
+    "power_cut": {
+      "rules": [
+        "signal_silence"
+      ],
+      "detected": 0.92,
+      "true_breach": 0.067
+    }
+  },
+  "trips_A": 200,
+  "trips_B_per_scenario": 150
+}

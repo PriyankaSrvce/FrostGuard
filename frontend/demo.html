@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FrostGuard offline demo (simulated recordings)</title>
+  <link rel="stylesheet" href="style.css?v=13">
+  <style>
+    body { background: var(--surface-low); }
+    .demo-wrap { max-width: 1500px; margin: 0 auto; padding: 20px; }
+    .demo-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+    .demo-head h1 { margin: 0; font-size: 26px; color: var(--dark-text); }
+    .demo-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .demo-list button { text-align: left; display: flex; flex-direction: column; gap: 4px; }
+    .demo-list button.active { border-color: var(--primary-teal); background: var(--surface-container); }
+    .demo-list small { font-weight: 400; font-size: 12.5px; color: var(--on-surface-variant); }
+  </style>
+</head>
+<body>
+  <div class="demo-wrap">
+    <div class="demo-head">
+      <div><h1>FrostGuard live simulation, offline backup</h1>
+        <p class="hint">Recorded runs of the live simulation. They play in the browser with no backend or database. All data is simulated. The live version is the "Live simulation" page of the dashboard.</p></div>
+    </div>
+    <div id="demo-list" class="demo-list"></div>
+    <section id="sim-root"><p class="hint">Choose a recording above.</p></section>
+  </div>
+  <script src="demo/recordings/bundle.js"></script>
+  <script src="sim.js?v=3"></script>
+  <script>
+    (function () {
+      const data = window.FROSTGUARD_RECORDINGS;
+      const list = document.querySelector('#demo-list'), root = document.querySelector('#sim-root');
+      if (!data) { root.innerHTML = '<p class="sim-err">No recordings found. Run scripts/make_demo.py to create them.</p>'; return; }
+      const esc = v => String(v).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+      list.innerHTML = data.index.map(i => `<button data-name="${esc(i.name)}"><strong>${esc(i.title)}</strong><small>${esc(i.description)}</small></button>`).join('');
+      list.addEventListener('click', e => {
+        const b = e.target.closest('button[data-name]'); if (!b) return;
+        list.querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b));
+        window.playRecording(root, data.items[b.dataset.name]);
+      });
+      const first = new URLSearchParams(location.search).get('play');
+      if (first && data.items[first]) list.querySelector(`[data-name="${first}"]`).click();
+    })();
+  </script>
+</body>
+</html>

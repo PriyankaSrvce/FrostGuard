@@ -1,0 +1,176 @@
+{
+ "Q1_route_points_by_day": {
+  "table": "Trip_Route_Point",
+  "table_rows": 190346,
+  "index": "ix_trp_time (recorded_at)",
+  "before": {
+   "plan": [
+    {
+     "table": "Trip_Route_Point",
+     "type": "ALL",
+     "key": null,
+     "rows": 189397
+    }
+   ],
+   "median_ms": 30.45818750251783,
+   "q1_ms": 29.98293799464591,
+   "q3_ms": 31.214750008075498
+  },
+  "after": {
+   "plan": [
+    {
+     "table": "Trip_Route_Point",
+     "type": "range",
+     "key": "ix_trp_time",
+     "rows": 1703
+    }
+   ],
+   "median_ms": 4.941896004311275,
+   "q1_ms": 4.80457274170476,
+   "q3_ms": 5.055604247900192
+  },
+  "time_ratio": 0.16225180844732642,
+  "rows_scanned_halved": true,
+  "adopted": true
+ },
+ "Q2_threats_by_severity_and_time": {
+  "table": "Threat_Event",
+  "table_rows": 1351,
+  "index": "ix_threat_sev_time (severity, detected_at)",
+  "before": {
+   "plan": [
+    {
+     "table": "Threat_Event",
+     "type": "ALL",
+     "key": null,
+     "rows": 1351
+    }
+   ],
+   "median_ms": 0.7484379966626875,
+   "q1_ms": 0.7239270016725641,
+   "q3_ms": 0.8030307544686366
+  },
+  "after": {
+   "plan": [
+    {
+     "table": "Threat_Event",
+     "type": "range",
+     "key": "ix_threat_sev_time",
+     "rows": 23
+    }
+   ],
+   "median_ms": 0.42337500053690746,
+   "q1_ms": 0.3946982469642535,
+   "q3_ms": 0.4559065018838737
+  },
+  "time_ratio": 0.565678122202176,
+  "rows_scanned_halved": true,
+  "adopted": false
+ },
+ "Q3_unacknowledged_incidents": {
+  "table": "Incident_Report",
+  "table_rows": 574,
+  "index": "ix_incident_ack (acknowledged_at, escalation_level)",
+  "before": {
+   "plan": [
+    {
+     "table": "Incident_Report",
+     "type": "ALL",
+     "key": null,
+     "rows": 544
+    }
+   ],
+   "median_ms": 0.6396460012183525,
+   "q1_ms": 0.5758537517976947,
+   "q3_ms": 0.7002812526479829
+  },
+  "after": {
+   "plan": [
+    {
+     "table": "Incident_Report",
+     "type": "ref",
+     "key": "ix_incident_ack",
+     "rows": 574
+    }
+   ],
+   "median_ms": 0.6011875011608936,
+   "q1_ms": 0.5499372527992819,
+   "q3_ms": 0.6253754982026294
+  },
+  "time_ratio": 0.9398753373206339,
+  "rows_scanned_halved": false,
+  "adopted": false
+ },
+ "Q4_shipments_same_vehicle_overlap": {
+  "table": "Shipment",
+  "table_rows": 1000,
+  "index": "ix_ship_vehicle_time (vehicle_id, departed_at, arrived_at)",
+  "before": {
+   "plan": [
+    {
+     "table": "s1",
+     "type": "ref",
+     "key": "batch_id",
+     "rows": 1
+    },
+    {
+     "table": "s2",
+     "type": "ref",
+     "key": "vehicle_id",
+     "rows": 20
+    },
+    {
+     "table": "Shipment",
+     "type": "index",
+     "key": "batch_id",
+     "rows": 1000
+    }
+   ],
+   "median_ms": 0.38581200351472944,
+   "q1_ms": 0.3688537544803694,
+   "q3_ms": 0.4067295012646355
+  },
+  "after": {
+   "plan": [
+    {
+     "table": "s1",
+     "type": "ref",
+     "key": "batch_id",
+     "rows": 1
+    },
+    {
+     "table": "s2",
+     "type": "ref",
+     "key": "vehicle_id",
+     "rows": 20
+    },
+    {
+     "table": "Shipment",
+     "type": "index",
+     "key": "batch_id",
+     "rows": 1000
+    }
+   ],
+   "median_ms": 0.4473745066206902,
+   "q1_ms": 0.43310374530847184,
+   "q3_ms": 0.4736769951705355
+  },
+  "time_ratio": 1.1595660646769133,
+  "rows_scanned_halved": false,
+  "adopted": false
+ },
+ "Q5_trips_near_point_mongo": {
+  "documents": 185135,
+  "indexed_2dsphere": {
+   "median_ms": 5.726916999265086,
+   "results": 172
+  },
+  "unindexed_scan_planar_approximation": {
+   "median_ms": 201.9745830039028,
+   "results": 172
+  },
+  "time_ratio": 0.02835464202520187,
+  "adopted": true,
+  "note": "the unindexed form uses a flat-earth distance on every document, so result counts can differ slightly"
+ }
+}

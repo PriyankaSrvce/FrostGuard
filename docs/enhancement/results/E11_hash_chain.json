@@ -1,0 +1,39 @@
+{
+  "chains": 1001,
+  "records_in_trip_chains": 190346,
+  "build_seconds_all_records": 0.72,
+  "bytes_stored_hashes": 12182144,
+  "untampered_all_verify": true,
+  "tamper_results": {
+    "edit_value": {
+      "trials": 1000,
+      "detected_chain_only": 1000,
+      "detected_with_saved_head": 1000
+    },
+    "delete_middle": {
+      "trials": 1000,
+      "detected_chain_only": 1000,
+      "detected_with_saved_head": 1000
+    },
+    "insert": {
+      "trials": 1000,
+      "detected_chain_only": 1000,
+      "detected_with_saved_head": 1000
+    },
+    "swap_adjacent": {
+      "trials": 1000,
+      "detected_chain_only": 1000,
+      "detected_with_saved_head": 1000
+    },
+    "truncate_tail": {
+      "trials": 1000,
+      "detected_chain_only": 1000,
+      "detected_with_saved_head": 1000
+    },
+    "truncate_tail_and_hashes": {
+      "trials": 1000,
+      "detected_chain_only": 0,
+      "detected_with_saved_head": 1000
+    }
+  }
+}

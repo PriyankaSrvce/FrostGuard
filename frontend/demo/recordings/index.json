@@ -1,0 +1,100 @@
+[
+ {
+  "name": "1_normal_trip",
+  "title": "Normal trip",
+  "description": "High-value vaccines in an active, well-insulated van. Nothing goes wrong: the line stays green. (Seed chosen for a clean run: E13 found an alert on 16.8 % of normal trips.)",
+  "seed": 3,
+  "samples": 112,
+  "alerts": [],
+  "final_level": "green"
+ },
+ {
+  "name": "2_cooling_failure",
+  "title": "Cooling failure, warned before the breach",
+  "description": "The refrigeration of a passive, medium-insulation van fails. The forecast model warns (amber) before the temperature leaves 2-8 \u00b0C (red), and the nearest suitable facility is proposed.",
+  "seed": 4,
+  "samples": 121,
+  "alerts": [
+   "breach_forecast",
+   "temperature_out_of_range",
+   "impact"
+  ],
+  "final_level": "red"
+ },
+ {
+  "name": "3_hijack_attempt",
+  "title": "Hijack attempt on a high-value load",
+  "description": "The van leaves its route and the signal is then jammed. Route deviation and signal silence are raised; the temperature never leaves its range, so the original system would have seen nothing.",
+  "seed": 6,
+  "samples": 149,
+  "alerts": [
+   "route_deviation",
+   "signal_silence"
+  ],
+  "final_level": "amber"
+ },
+ {
+  "name": "4_power_cut_offline_sync",
+  "title": "Power cut with offline buffering",
+  "description": "Vehicle power is lost for 4 hours: cooling and the data link stop, the logger keeps recording on its battery. Signal silence is raised during the cut; the buffered readings arrive when power returns and are checked then.",
+  "seed": 6,
+  "samples": 150,
+  "alerts": [
+   "signal_silence",
+   "temperature_out_of_range"
+  ],
+  "final_level": "red"
+ },
+ {
+  "name": "5_door_tamper",
+  "title": "Door opened at an unplanned stop",
+  "description": "The van stops and the container is opened for an hour. Light in the sealed container and the long stop are raised; warm air pushes the temperature out of range.",
+  "seed": 8,
+  "samples": 129,
+  "alerts": [
+   "temperature_out_of_range",
+   "door_light_persistent",
+   "long_stop",
+   "impact"
+  ],
+  "final_level": "red"
+ },
+ {
+  "name": "6_frozen_sensor",
+  "title": "Frozen sensor hiding a cooling failure",
+  "description": "An attacker disables cooling and freezes the temperature reading so nothing looks wrong. The frozen-sensor rule fires while the true temperature (grey dashes, simulation only) climbs.",
+  "seed": 8,
+  "samples": 122,
+  "alerts": [
+   "frozen_sensor",
+   "breach_forecast",
+   "temperature_out_of_range"
+  ],
+  "final_level": "red"
+ },
+ {
+  "name": "7_gps_spoof",
+  "title": "GPS spoofing",
+  "description": "The reported position jumps far from the real one. The impossible-speed rule fires; the dashed circle shows where the van really is.",
+  "seed": 10,
+  "samples": 110,
+  "alerts": [
+   "route_deviation",
+   "speed_jump"
+  ],
+  "final_level": "amber"
+ },
+ {
+  "name": "8_unknown_device",
+  "title": "Unknown device feeding fake readings",
+  "description": "An attacker switches off cooling and plants a device that reports normal values. The device registry flags it at its first reading; its readings are shown in purple and not used, so signal silence follows. The grey dashes show the real temperature climbing. (B13b, experiment E15)",
+  "seed": 11,
+  "samples": 95,
+  "alerts": [
+   "unknown_device",
+   "signal_silence",
+   "temperature_out_of_range"
+  ],
+  "final_level": "red"
+ }
+]

@@ -1,0 +1,170 @@
+{
+ "A_v3": {
+  "label": "V3 stored CPIS stresses",
+  "batches": 500,
+  "baseline_tier_counts": {
+   "compromised": 2,
+   "assess": 9,
+   "monitor": 17,
+   "intact": 472
+  },
+  "weight_perturbation": {
+   "kappa=20": {
+    "share_changing_tier_mean": 0.019366,
+    "ci95": 0.0002573038684340192,
+    "share_changing_among_not_intact": 0.2642321428571429
+   },
+   "kappa=50": {
+    "share_changing_tier_mean": 0.013469000000000004,
+    "ci95": 0.00019627094605841806,
+    "share_changing_among_not_intact": 0.19171428571428573
+   },
+   "kappa=100": {
+    "share_changing_tier_mean": 0.009915,
+    "ci95": 0.0002753666307549506,
+    "share_changing_among_not_intact": 0.14346428571428568
+   },
+   "kappa=200": {
+    "share_changing_tier_mean": 0.007242000000000001,
+    "ci95": 9.596663864767443e-05,
+    "share_changing_among_not_intact": 0.10617857142857143
+   }
+  },
+  "equal_weights_share_changing": 0.04,
+  "cutoff_shift_share_changing": {
+   "-0.10": 0.022,
+   "-0.05": 0.014,
+   "+0.05": 0.022,
+   "+0.10": 0.062
+  },
+  "formula_check_max_abs_diff_vs_stored": 4.850000000000687e-05
+ },
+ "B_generated_trips": {
+  "label": "generated trips (accumulated stress, observed readings)",
+  "batches": 1000,
+  "baseline_tier_counts": {
+   "compromised": 0,
+   "assess": 0,
+   "monitor": 0,
+   "intact": 1000
+  },
+  "weight_perturbation": {
+   "kappa=20": {
+    "share_changing_tier_mean": 0.0,
+    "ci95": 0.0,
+    "share_changing_among_not_intact": null
+   },
+   "kappa=50": {
+    "share_changing_tier_mean": 0.0,
+    "ci95": 0.0,
+    "share_changing_among_not_intact": null
+   },
+   "kappa=100": {
+    "share_changing_tier_mean": 0.0,
+    "ci95": 0.0,
+    "share_changing_among_not_intact": null
+   },
+   "kappa=200": {
+    "share_changing_tier_mean": 0.0,
+    "ci95": 0.0,
+    "share_changing_among_not_intact": null
+   }
+  },
+  "equal_weights_share_changing": 0.0,
+  "cutoff_shift_share_changing": {
+   "-0.10": 0.0,
+   "-0.05": 0.0,
+   "+0.05": 0.0,
+   "+0.10": 0.0
+  },
+  "cpis_after_trip": {
+   "accident": {
+    "min": 0.9652,
+    "median": 0.9864,
+    "max": 0.9915
+   },
+   "cooling_failure": {
+    "min": 0.9257,
+    "median": 0.9861,
+    "max": 0.9918
+   },
+   "door_tamper": {
+    "min": 0.9418,
+    "median": 0.9815,
+    "max": 0.9918
+   },
+   "frozen_sensor": {
+    "min": 0.9656,
+    "median": 0.9869,
+    "max": 0.9918
+   },
+   "location_spoof": {
+    "min": 0.9651,
+    "median": 0.9865,
+    "max": 0.9918
+   },
+   "normal": {
+    "min": 0.9643,
+    "median": 0.9873,
+    "max": 0.9918
+   },
+   "replay": {
+    "min": 0.9638,
+    "median": 0.9867,
+    "max": 0.9918
+   },
+   "route_deviation": {
+    "min": 0.9639,
+    "median": 0.9874,
+    "max": 0.9918
+   },
+   "signal_silence": {
+    "min": 0.9659,
+    "median": 0.9873,
+    "max": 0.9918
+   }
+  },
+  "max_thermal_stress": 0.10305555555555555,
+  "by_scenario_baseline_tier": {
+   "accident": {
+    "intact": 38
+   },
+   "cooling_failure": {
+    "intact": 96
+   },
+   "door_tamper": {
+    "intact": 96
+   },
+   "frozen_sensor": {
+    "intact": 77
+   },
+   "location_spoof": {
+    "intact": 38
+   },
+   "normal": {
+    "intact": 424
+   },
+   "replay": {
+    "intact": 58
+   },
+   "route_deviation": {
+    "intact": 96
+   },
+   "signal_silence": {
+    "intact": 77
+   }
+  }
+ },
+ "seeds": [
+  20261215,
+  20261216,
+  20261217,
+  20261218,
+  20261219,
+  20261220,
+  20261221,
+  20261222,
+  20261223,
+  20261224
+ ]
+}

@@ -1,0 +1,146 @@
+{
+  "part_A_stored_trips": {
+    "trips": 1000,
+    "trips_with_unknown_device_alert": 0,
+    "trips_whose_other_alerts_changed": 0
+  },
+  "part_B_substitute_device": {
+    "U_unregistered": {
+      "trips": 150,
+      "true_breach_share": 0.287,
+      "P1": {
+        "unknown_device_detected": 1.0,
+        "delay_after_first_reading_samples": {
+          "max": 0,
+          "median": 0.0
+        },
+        "other_rule_after_onset": 0.26,
+        "other_rules_fired_after_onset": {
+          "temperature_out_of_range": 18,
+          "impact": 17,
+          "route_deviation": 5
+        },
+        "detected_by_anything": 1.0,
+        "breach_trips_warned_before_breach_by_unknown_device": 1.0,
+        "breach_trips_warned_before_breach_by_other_rules": 0.0,
+        "breach_shown_on_temperature_line": 0.419,
+        "median_lead_hours": 3.17
+      },
+      "P2": {
+        "unknown_device_detected": 1.0,
+        "delay_after_first_reading_samples": {
+          "max": 0,
+          "median": 0.0
+        },
+        "other_rule_after_onset": 1.0,
+        "other_rules_fired_after_onset": {
+          "signal_silence": 149,
+          "temperature_out_of_range": 18,
+          "impact": 17,
+          "route_deviation": 5
+        },
+        "detected_by_anything": 1.0,
+        "breach_trips_warned_before_breach_by_unknown_device": 1.0,
+        "breach_trips_warned_before_breach_by_other_rules": 0.93,
+        "breach_shown_on_temperature_line": 0.419,
+        "median_lead_hours": 3.17
+      }
+    },
+    "O_other_vehicle": {
+      "trips": 150,
+      "true_breach_share": 0.287,
+      "P1": {
+        "unknown_device_detected": 1.0,
+        "delay_after_first_reading_samples": {
+          "max": 0,
+          "median": 0.0
+        },
+        "other_rule_after_onset": 0.24,
+        "other_rules_fired_after_onset": {
+          "temperature_out_of_range": 20,
+          "impact": 16,
+          "route_deviation": 3
+        },
+        "detected_by_anything": 1.0,
+        "breach_trips_warned_before_breach_by_unknown_device": 1.0,
+        "breach_trips_warned_before_breach_by_other_rules": 0.023,
+        "breach_shown_on_temperature_line": 0.465,
+        "median_lead_hours": 3.83
+      },
+      "P2": {
+        "unknown_device_detected": 1.0,
+        "delay_after_first_reading_samples": {
+          "max": 0,
+          "median": 0.0
+        },
+        "other_rule_after_onset": 0.993,
+        "other_rules_fired_after_onset": {
+          "signal_silence": 149,
+          "temperature_out_of_range": 20,
+          "impact": 16,
+          "route_deviation": 2
+        },
+        "detected_by_anything": 1.0,
+        "breach_trips_warned_before_breach_by_unknown_device": 1.0,
+        "breach_trips_warned_before_breach_by_other_rules": 0.977,
+        "breach_shown_on_temperature_line": 0.465,
+        "median_lead_hours": 3.83
+      }
+    },
+    "S_own_id_copy": {
+      "trips": 150,
+      "true_breach_share": 0.3,
+      "P1": {
+        "unknown_device_detected": 0.0,
+        "delay_after_first_reading_samples": {
+          "max": null,
+          "median": null
+        },
+        "other_rule_after_onset": 0.353,
+        "other_rules_fired_after_onset": {
+          "temperature_out_of_range": 28,
+          "impact": 23,
+          "route_deviation": 3,
+          "long_stop": 1
+        },
+        "detected_by_anything": 0.353,
+        "breach_trips_warned_before_breach_by_unknown_device": 0.0,
+        "breach_trips_warned_before_breach_by_other_rules": 0.0,
+        "breach_shown_on_temperature_line": 0.622,
+        "median_lead_hours": null
+      },
+      "P2": {
+        "unknown_device_detected": 0.0,
+        "delay_after_first_reading_samples": {
+          "max": null,
+          "median": null
+        },
+        "other_rule_after_onset": 0.353,
+        "other_rules_fired_after_onset": {
+          "temperature_out_of_range": 28,
+          "impact": 23,
+          "route_deviation": 3,
+          "long_stop": 1
+        },
+        "detected_by_anything": 0.353,
+        "breach_trips_warned_before_breach_by_unknown_device": 0.0,
+        "breach_trips_warned_before_breach_by_other_rules": 0.0,
+        "breach_shown_on_temperature_line": 0.622,
+        "median_lead_hours": null
+      }
+    }
+  },
+  "hypotheses": {
+    "H1_U_and_O_detected_all_at_first_reading": true,
+    "H2_S_never_detected_by_registry": true,
+    "H3_other_rules_under_P1_below_20pct": {
+      "U_unregistered": false,
+      "O_other_vehicle": false,
+      "S_own_id_copy": false
+    },
+    "H4_P2_never_fewer_detections_than_P1": true
+  },
+  "seed": 20261217,
+  "profile": "standard",
+  "note": "SIMULATED attacks; perfect registry."
+}

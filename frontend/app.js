@@ -441,12 +441,14 @@ async function render() {
     return;
   }
 
-  const titles={overview:'Cold-chain overview',batches:'Batch inventory',history:'Batch location history',readings:'Sensor feed','live-assessments':'Live assessments',events:'Sensor events',quarantine:'Quarantine management',audit:'Audit trail'};
+  const titles={overview:'Cold-chain overview',batches:'Batch inventory',history:'Batch location history',readings:'Sensor feed','live-assessments':'Live assessments',events:'Sensor events',quarantine:'Quarantine management',audit:'Audit trail',alerts:'Alerts and incidents',expiring:'Expiring batches',users:'Users and access'};
   document.querySelector('#title').textContent=titles[view];
   document.querySelector('#subtitle').textContent = view === 'history' ? 'Find recorded batch locations and shipment intervals by place and time.' : 'Browse your cold-chain records with filters and sorting.';
   document.querySelector('#section').textContent=view.toUpperCase();
   document.querySelectorAll('#app-nav button[data-view]').forEach(button=>button.classList.toggle('active',button.dataset.view===view));
   try {
+    if (view === 'simulation') { await renderSim(generation); return; }
+    if (OPS_VIEWS.includes(view)) { await renderOps(view, generation); return; }
     if(view==='overview') {
       const [overview,batches]=await Promise.all([api('overview'),api('batches?tier=assess')]);
       if (generation !== renderGeneration) return;
@@ -485,6 +487,7 @@ async function render() {
           <button type="button" class="link-btn" data-go-view="batches" style="margin:0;padding:0">View all ${number(c.batches)} batches →</button>
         </div>
         ${batchTable(batches.items)}`;
+      renderLiveScores(generation);
     } else if (view === 'batches' || view === 'history') {
       await renderExplorer(view, generation);
     } else {
@@ -525,14 +528,14 @@ async function render() {
                   </div>
                 </div>
                 <form id="ingest-form" class="sensor-form">
-                  <label>Batch ID<input name="batch_id" required placeholder="Existing batch ID"></label>
-                  <label>Device ID<input name="device_id" required maxlength="100"></label>
-                  <label>Recorded time (local)<input name="recorded_at" type="datetime-local" required></label>
-                  <label>Interval duration (minutes)<input name="duration_minutes" type="number" value="10" min="0.01" max="1440" step="any" required></label>
-                  <label>Temperature (°C)<input name="temperature_c" type="number" step="any" min="-273.14" required></label>
-                  <label>Humidity (%)<input name="humidity_pct" type="number" min="0" max="100" step="any" required></label>
-                  <label>Light (lux)<input name="light_lux" type="number" min="0" step="any" required></label>
-                  <label>Shock (g)<input name="shock_g" type="number" min="0" step="any" required></label>
+                  <label>Batch ID (existing batch)<input name="batch_id" list="batch-id-list" required placeholder="e.g. BATCH-BCG-202401-0057"><datalist id="batch-id-list"></datalist></label>
+                  <label>Device ID (a registered device; unknown devices are refused)<input name="device_id" required maxlength="100" placeholder="e.g. DEV-TEL-02"></label>
+                  <label>Recorded time (local · after last reading)<input name="recorded_at" type="datetime-local" required></label>
+                  <label>Interval duration (0.01–1440 min)<input name="duration_minutes" type="number" value="10" min="0.01" max="1440" step="any" required></label>
+                  <label>Temperature (°C · &gt; -273.15, nominal 2–8)<input name="temperature_c" type="number" step="any" min="-273.14" required placeholder="e.g. 4.5"></label>
+                  <label>Humidity (% · 0–100)<input name="humidity_pct" type="number" min="0" max="100" step="any" required placeholder="e.g. 50"></label>
+                  <label>Light (lux · ≥ 0)<input name="light_lux" type="number" min="0" step="any" required placeholder="e.g. 10"></label>
+                  <label>Shock (g · ≥ 0)<input name="shock_g" type="number" min="0" step="any" required placeholder="e.g. 0.1"></label>
                   <button class="primary" style="grid-column:1 / -1">Submit reading</button>
                 </form>
               </div>
@@ -704,6 +707,14 @@ async function render() {
     }
     if (generation !== renderGeneration) return;
     if(view==='readings' && !activeDataset.read_only) {
+      const batchList = document.querySelector('#batch-id-list');
+      if (batchList) {
+        dashboardOptions().then(opts => {
+          if (generation === renderGeneration) {
+            batchList.innerHTML = opts.batches.map(b => `<option value="${escapeHtml(b.batch_id)}"></option>`).join('');
+          }
+        }).catch(() => {});
+      }
       const ingestForm = document.querySelector('#ingest-form');
       const guard1 = document.querySelector('#guard-step-1');
       const guard2 = document.querySelector('#guard-step-2');
@@ -782,6 +793,7 @@ async function openBatch(id) {
       <div class="table-wrap"><table><thead><tr><th>Event</th><th>Propagation Path</th><th>Risk</th></tr></thead><tbody>${data.risk.map(row=>`<tr><td class="mono">${escapeHtml(row.source_event_id)}</td><td>${escapeHtml(row.propagation_path)}</td><td>${badge(row.risk_tier)}</td></tr>`).join('')}</tbody></table></div>`;
     document.querySelector('#detail').showModal();
     if(data.readings.length) drawChart(data.readings);
+    enrichBatch(id, data, generation);
   } catch(error){if (generation === datasetGeneration) showError(error);}
 }
 
@@ -831,6 +843,7 @@ async function loadDatasetChoices() {
 
 async function startSession(user) {
   csrf = user.csrf;
+  userRole = user.role || 'viewer';
   setAuthUI(true);
   view = 'overview';
   clearDatasetView();

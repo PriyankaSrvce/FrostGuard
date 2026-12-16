@@ -103,3 +103,6 @@ data/raw/
 
 # Local runtime credentials, extracted references and implementation scratch files
 /work/
+
+# Trained model files are pickles: reproduce with scripts/train_models.py, do not commit or load files you did not train
+/models/*.joblib

@@ -1,0 +1,135 @@
+{
+ "seeds": [
+  20261215,
+  20261216,
+  20261217,
+  20261218,
+  20261219,
+  20261220,
+  20261221,
+  20261222,
+  20261223,
+  20261224
+ ],
+ "comparison": [
+  {
+   "group": "frozen (-20 to -15)",
+   "signal": "temperature_c",
+   "ks_mean": 0.1336,
+   "ks_sd": 0.0108,
+   "mean_v3": -17.5093,
+   "mean_gen": -17.4822,
+   "sd_v3": 0.5948,
+   "sd_gen": 0.5814,
+   "p95_v3": -16.61,
+   "p95_gen": -16.53,
+   "max_v3": -16.51,
+   "max_gen": -14.8,
+   "acf3h_v3": 0.0142,
+   "acf3h_gen": -0.0683,
+   "ks_ci95": 0.0067
+  },
+  {
+   "group": "refrigerated (2 to 8)",
+   "signal": "humidity_pct",
+   "ks_mean": 0.0218,
+   "ks_sd": 0.0065,
+   "mean_v3": 43.5494,
+   "mean_gen": 43.473,
+   "sd_v3": 4.8803,
+   "sd_gen": 4.932,
+   "p95_v3": 51.2,
+   "p95_gen": 51.1329,
+   "max_v3": 52.0,
+   "max_gen": 71.0312,
+   "acf3h_v3": -0.0201,
+   "acf3h_gen": -0.0816,
+   "ks_ci95": 0.004
+  },
+  {
+   "group": "refrigerated (2 to 8)",
+   "signal": "light_lux",
+   "ks_mean": 0.0228,
+   "ks_sd": 0.0065,
+   "mean_v3": 10.13,
+   "mean_gen": 10.1263,
+   "sd_v3": 5.8241,
+   "sd_gen": 7.5339,
+   "p95_v3": 19.0,
+   "p95_gen": 19.0016,
+   "max_v3": 20.0,
+   "max_gen": 290.9414,
+   "acf3h_v3": -0.0375,
+   "acf3h_gen": -0.0857,
+   "ks_ci95": 0.004
+  },
+  {
+   "group": "refrigerated (2 to 8)",
+   "signal": "shock_g",
+   "ks_mean": 0.072,
+   "ks_sd": 0.0045,
+   "mean_v3": 0.1585,
+   "mean_gen": 0.2142,
+   "sd_v3": 0.0807,
+   "sd_gen": 0.2521,
+   "p95_v3": 0.286,
+   "p95_gen": 0.7169,
+   "max_v3": 0.3,
+   "max_gen": 4.2948,
+   "acf3h_v3": -0.0106,
+   "acf3h_gen": -0.0911,
+   "ks_ci95": 0.0028
+  },
+  {
+   "group": "refrigerated (2 to 8)",
+   "signal": "temperature_c",
+   "ks_mean": 0.0858,
+   "ks_sd": 0.0055,
+   "mean_v3": 4.9981,
+   "mean_gen": 5.0081,
+   "sd_v3": 0.5777,
+   "sd_gen": 0.5867,
+   "p95_v3": 5.9,
+   "p95_gen": 5.99,
+   "max_v3": 6.0,
+   "max_gen": 7.4,
+   "acf3h_v3": -0.0131,
+   "acf3h_gen": -0.0834,
+   "ks_ci95": 0.0034
+  }
+ ],
+ "sensitivity_cooling_failure_breach_share": {
+  "baseline": {
+   "mean": 0.32708333333333334,
+   "sd": 0.05686393359981742
+  },
+  "ambient_mean=25": {
+   "mean": 0.225,
+   "sd": 0.054426460323388055
+  },
+  "ambient_mean=35": {
+   "mean": 0.39791666666666664,
+   "sd": 0.04443901876604489
+  },
+  "ambient_mean=40": {
+   "mean": 0.48125,
+   "sd": 0.018633899812498255
+  },
+  "box_tau x0.5": {
+   "mean": 0.6208333333333333,
+   "sd": 0.035016117320774226
+  },
+  "box_tau x2.0": {
+   "mean": 0.058333333333333334,
+   "sd": 0.026145625829189865
+  },
+  "control_tau=15min": {
+   "mean": 0.325,
+   "sd": 0.04623404379410865
+  },
+  "control_tau=60min": {
+   "mean": 0.3479166666666667,
+   "sd": 0.05442646032338804
+  }
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "thermal_events_used_warm": 43,
+ "thermal_events_excluded_cold": 18,
+ "cold_events_by_severity": {
+  "critical": 18
+ },
+ "per_severity": [
+  {
+   "severity": "critical",
+   "events": 1,
+   "measured_c": 18.5,
+   "hours": 10.7333,
+   "penalty_days": 24,
+   "arrhenius_days_median": 1.5595,
+   "arrhenius_days_p95": 1.5595,
+   "penalty_over_arrhenius_median": 15.3892
+  },
+  {
+   "severity": "high",
+   "events": 15,
+   "measured_c": 15.5,
+   "hours": 7.0333,
+   "penalty_days": 12,
+   "arrhenius_days_median": 0.6604,
+   "arrhenius_days_p95": 1.2426,
+   "penalty_over_arrhenius_median": 18.1703
+  },
+  {
+   "severity": "low",
+   "events": 12,
+   "measured_c": 11.0,
+   "hours": 0.9583,
+   "penalty_days": 3,
+   "arrhenius_days_median": 0.0442,
+   "arrhenius_days_p95": 1.6101,
+   "penalty_over_arrhenius_median": 67.876
+  },
+  {
+   "severity": "medium",
+   "events": 15,
+   "measured_c": 11.0,
+   "hours": 0.7167,
+   "penalty_days": 6,
+   "arrhenius_days_median": 0.0316,
+   "arrhenius_days_p95": 0.0869,
+   "penalty_over_arrhenius_median": 190.0601
+  }
+ ],
+ "penalty_per_severity_unit_matching_arrhenius_least_squares_days": 0.15102229401896325,
+ "current_penalty_per_unit_days": 3,
+ "generated_trips_with_breach": {
+  "cooling_failure": {
+   "trips": 34,
+   "arrhenius_days_median": 0.10209163273593591,
+   "arrhenius_days_p95": 0.24015967846691783,
+   "hours_out_median": 2.0
+  },
+  "door_tamper": {
+   "trips": 79,
+   "arrhenius_days_median": 0.04308473223313218,
+   "arrhenius_days_p95": 0.11178707416540921,
+   "hours_out_median": 0.8333333333333334
+  }
+ }
+}

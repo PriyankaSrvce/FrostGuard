@@ -3,7 +3,7 @@ import pytest
 from sqlalchemy import text
 from sqlalchemy.exc import DBAPIError
 from backend.app import app
-from backend.config import dataset_engine
+from backend.config import dataset_engine, dataset_mongo
 
 @pytest.fixture
 def client():
@@ -29,7 +29,9 @@ def test_expanded_selection_and_source_recovery(client):
     assert client.get('/api/location-history').json['total'] == 110000
     choose(client,'original')
     source = client.get('/api/overview').json
-    assert source['counts']['batches'] == 500 and source['observations'] == 10000
+    assert source['counts']['batches'] == 500
+    # Live readings may have been added locally; only the imported ones are fixed.
+    assert dataset_mongo('original').sensor_readings.count_documents({'source':'V3_SYNTHETIC'}) == 10000
 
 
 def test_replica_detail_and_filters(client):

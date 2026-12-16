@@ -1,0 +1,33 @@
+{
+  "model_loaded": true,
+  "cases": [
+    {
+      "route": "2->24",
+      "vehicle": "21",
+      "samples": 119,
+      "identical_on_replay": true,
+      "ms_per_sample_median": 1.92,
+      "ms_per_sample_p95": 3.83,
+      "alerts": [
+        "frozen_sensor",
+        "route_deviation"
+      ],
+      "final_level": "amber"
+    },
+    {
+      "route": "4->30",
+      "vehicle": "41",
+      "samples": 89,
+      "identical_on_replay": true,
+      "ms_per_sample_median": 1.41,
+      "ms_per_sample_p95": 3.77,
+      "alerts": [
+        "door_light_persistent",
+        "long_stop",
+        "signal_silence",
+        "temperature_out_of_range"
+      ],
+      "final_level": "red"
+    }
+  ]
+}

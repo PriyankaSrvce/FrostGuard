@@ -1,0 +1,28 @@
+{
+ "format": "frostguard-sim-scenario/1",
+ "note": "SIMULATED. Replaying this file with the same database gives the same trip.",
+ "origin": "2",
+ "destination": "41",
+ "vehicle_id": "2",
+ "items": [
+  {
+   "batch_id": "BATCH-COV-202401-0200",
+   "doses": 5000.0
+  },
+  {
+   "batch_id": "BATCH-COR-202402-0071",
+   "doses": 5000.0
+  }
+ ],
+ "seed": 4,
+ "start": "2024-06-30T08:00:00",
+ "triggers": [
+  {
+   "kind": "cooling_failure",
+   "start": 24,
+   "duration_steps": 48
+  }
+ ],
+ "title": "Cooling failure, warned before the breach",
+ "description": "The refrigeration of a passive, medium-insulation van fails. The forecast model warns (amber) before the temperature leaves 2-8 \u00b0C (red), and the nearest suitable facility is proposed."
+}

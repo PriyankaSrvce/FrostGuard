@@ -175,7 +175,7 @@ def build(output=OUTPUT):
     tables = expand(base,keys)
     sql = (ROOT/'database/mysql/001_schema.sql').read_text()
     verification = validate(tables,base,keys,FACTOR,sql)
-    sql = sql.replace('DATETIME','DATETIME(6)').replace('FLOAT','DOUBLE')
+    sql = re.sub(r'DATETIME(?!\()','DATETIME(6)',sql).replace('FLOAT','DOUBLE')
     sql = re.sub(r'(contact_phone\s+)DOUBLE',r'\1VARCHAR(32)',sql)
     for name in REMAP:
         sql = sql.replace(f'CREATE TABLE `{name}` (',f'CREATE TABLE `{name}` (\n\tsource_record_id VARCHAR(100) NOT NULL,\n\treplica_index SMALLINT NOT NULL,\n\tis_replica BOOLEAN NOT NULL,')

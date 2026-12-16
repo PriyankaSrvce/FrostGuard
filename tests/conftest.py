@@ -18,6 +18,10 @@ class CompatResponse:
     def json(self):
         return self._response.json()
 
+    @property
+    def text(self):
+        return self._response.text
+
 
 class CompatTestClient:
     def __init__(self, fastapi_app):

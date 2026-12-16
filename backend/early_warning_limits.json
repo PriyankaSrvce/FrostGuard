@@ -1,0 +1,57 @@
+{
+ "meta": {
+  "experiment": "E6",
+  "calibrated_on_seed": 20261215,
+  "generator_version": "1.1.0",
+  "date": "2026-12-15",
+  "targets": {
+   "standard": 0.01,
+   "strict": 0.05
+  },
+  "note": "Limits are samples (10 min each) for run rules, km for route_deviation, km/h for speed_jump, a multiple of the product shock limit for impact. SIMULATED data."
+ },
+ "profiles": {
+  "standard": {
+   "route_deviation": 0.5482850035962608,
+   "long_stop": 5.0,
+   "door_light_persistent": 2.0,
+   "signal_silence": 7.0,
+   "frozen_sensor": 6.0,
+   "speed_jump": 42.794190945685365,
+   "replayed_readings": 1.0,
+   "impact": 1.0,
+   "alert_score": 0.8611111111111113
+  },
+  "strict": {
+   "route_deviation": 0.49697407478231787,
+   "long_stop": 4.0,
+   "door_light_persistent": 2.0,
+   "signal_silence": 5.0,
+   "frozen_sensor": 5.0,
+   "speed_jump": 37.484586663113184,
+   "replayed_readings": 1.0,
+   "impact": 1.0,
+   "alert_score": 0.935897435897436
+  }
+ },
+ "precision": {
+  "standard": {
+   "route_deviation": 0.8125,
+   "long_stop": 0.6923076923076923,
+   "door_light_persistent": 0.9333333333333333,
+   "signal_silence": 0.9166666666666666,
+   "frozen_sensor": 0.9545454545454546,
+   "speed_jump": 0.8611111111111112,
+   "replayed_readings": 0.9411764705882353
+  },
+  "strict": {
+   "route_deviation": 0.6666666666666666,
+   "long_stop": 0.8076923076923077,
+   "door_light_persistent": 0.9333333333333333,
+   "signal_silence": 0.7272727272727273,
+   "frozen_sensor": 0.9583333333333334,
+   "speed_jump": 0.717391304347826,
+   "replayed_readings": 0.9411764705882353
+  }
+ }
+}

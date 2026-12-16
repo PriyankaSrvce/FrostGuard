@@ -1,0 +1,75 @@
+{
+  "outage_30min": {
+    "trips": 200,
+    "readings": 37570,
+    "lost": 0,
+    "duplicates_stored": 0,
+    "order_violations": 0,
+    "peak_buffer_bytes_max_trip": 664,
+    "max_delivery_delay_min": 30
+  },
+  "outage_60min": {
+    "trips": 200,
+    "readings": 37570,
+    "lost": 0,
+    "duplicates_stored": 0,
+    "order_violations": 0,
+    "peak_buffer_bytes_max_trip": 1159,
+    "max_delivery_delay_min": 60
+  },
+  "outage_120min": {
+    "trips": 200,
+    "readings": 37570,
+    "lost": 0,
+    "duplicates_stored": 0,
+    "order_violations": 0,
+    "peak_buffer_bytes_max_trip": 2150,
+    "max_delivery_delay_min": 120
+  },
+  "outage_240min": {
+    "trips": 200,
+    "readings": 37570,
+    "lost": 0,
+    "duplicates_stored": 0,
+    "order_violations": 0,
+    "peak_buffer_bytes_max_trip": 4100,
+    "max_delivery_delay_min": 240
+  },
+  "outage_480min": {
+    "trips": 200,
+    "readings": 37570,
+    "lost": 0,
+    "duplicates_stored": 0,
+    "order_violations": 0,
+    "peak_buffer_bytes_max_trip": 8089,
+    "max_delivery_delay_min": 480
+  },
+  "alert_delay_when_alert_falls_inside_outage": {
+    "outage_30min": {
+      "trips_with_alert_in_outage": 5,
+      "max_extra_delay_min": 30,
+      "mean_extra_delay_min": 28.0
+    },
+    "outage_60min": {
+      "trips_with_alert_in_outage": 6,
+      "max_extra_delay_min": 50,
+      "mean_extra_delay_min": 28.3
+    },
+    "outage_120min": {
+      "trips_with_alert_in_outage": 9,
+      "max_extra_delay_min": 120,
+      "mean_extra_delay_min": 80.0
+    },
+    "outage_240min": {
+      "trips_with_alert_in_outage": 26,
+      "max_extra_delay_min": 240,
+      "mean_extra_delay_min": 132.7
+    },
+    "outage_480min": {
+      "trips_with_alert_in_outage": 49,
+      "max_extra_delay_min": 480,
+      "mean_extra_delay_min": 249.8
+    }
+  },
+  "pass_all_correctness": true
+}

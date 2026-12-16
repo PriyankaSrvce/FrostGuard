@@ -1,0 +1,228 @@
+{
+  "trips_with_true_breach": 158,
+  "without_early_warning": {
+    "alerted": 132,
+    "of": 158,
+    "warned_before_breach": 0,
+    "median_lead_min": 0.0,
+    "q1": -10.0,
+    "q3": 0.0
+  },
+  "with_early_warning": {
+    "alerted": 158,
+    "of": 158,
+    "warned_before_breach": 100,
+    "median_lead_min": 140.0,
+    "q1": 0.0,
+    "q3": 380.0
+  },
+  "curve": [
+    {
+      "response_min": 0,
+      "trips_without": 0,
+      "doses_without": 0,
+      "trips_with": 100,
+      "doses_with": 2638572
+    },
+    {
+      "response_min": 15,
+      "trips_without": 0,
+      "doses_without": 0,
+      "trips_with": 99,
+      "doses_with": 2600301
+    },
+    {
+      "response_min": 30,
+      "trips_without": 0,
+      "doses_without": 0,
+      "trips_with": 98,
+      "doses_with": 2570794
+    },
+    {
+      "response_min": 45,
+      "trips_without": 0,
+      "doses_without": 0,
+      "trips_with": 98,
+      "doses_with": 2570794
+    },
+    {
+      "response_min": 60,
+      "trips_without": 0,
+      "doses_without": 0,
+      "trips_with": 98,
+      "doses_with": 2570794
+    },
+    {
+      "response_min": 75,
+      "trips_without": 0,
+      "doses_without": 0,
+      "trips_with": 98,
+      "doses_with": 2570794
+    },
+    {
+      "response_min": 90,
+      "trips_without": 0,
+      "doses_without": 0,
+      "trips_with": 96,
+      "doses_with": 2508356
+    },
+    {
+      "response_min": 105,
+      "trips_without": 0,
+      "doses_without": 0,
+      "trips_with": 94,
+      "doses_with": 2419634
+    },
+    {
+      "response_min": 120,
+      "trips_without": 0,
+      "doses_without": 0,
+      "trips_with": 93,
+      "doses_with": 2400115
+    },
+    {
+      "response_min": 135,
+      "trips_without": 0,
+      "doses_without": 0,
+      "trips_with": 79,
+      "doses_with": 2034012
+    },
+    {
+      "response_min": 150,
+      "trips_without": 0,
+      "doses_without": 0,
+      "trips_with": 79,
+      "doses_with": 2034012
+    },
+    {
+      "response_min": 165,
+      "trips_without": 0,
+      "doses_without": 0,
+      "trips_with": 71,
+      "doses_with": 1853922
+    },
+    {
+      "response_min": 180,
+      "trips_without": 0,
+      "doses_without": 0,
+      "trips_with": 69,
+      "doses_with": 1803458
+    },
+    {
+      "response_min": 195,
+      "trips_without": 0,
+      "doses_without": 0,
+      "trips_with": 66,
+      "doses_with": 1695579
+    },
+    {
+      "response_min": 210,
+      "trips_without": 0,
+      "doses_without": 0,
+      "trips_with": 63,
+      "doses_with": 1594844
+    },
+    {
+      "response_min": 225,
+      "trips_without": 0,
+      "doses_without": 0,
+      "trips_with": 56,
+      "doses_with": 1377957
+    },
+    {
+      "response_min": 240,
+      "trips_without": 0,
+      "doses_without": 0,
+      "trips_with": 49,
+      "doses_with": 1198546
+    }
+  ],
+  "doses_total_breaching_trips": 3998941,
+  "false_alarms": {
+    "trips_without_breach": 842,
+    "with_any_alert": 416,
+    "by_scenario": {
+      "accident": [
+        38,
+        20
+      ],
+      "cooling_failure": [
+        62,
+        38
+      ],
+      "door_tamper": [
+        17,
+        2
+      ],
+      "frozen_sensor": [
+        53,
+        53
+      ],
+      "location_spoof": [
+        38,
+        38
+      ],
+      "normal": [
+        423,
+        71
+      ],
+      "replay": [
+        38,
+        38
+      ],
+      "route_deviation": [
+        96,
+        96
+      ],
+      "signal_silence": [
+        77,
+        60
+      ]
+    }
+  },
+  "attacks_with_no_temperature_breach": {
+    "accident": {
+      "trips": 38,
+      "alerted_with_rules_or_model": 20,
+      "alerted_by_original_system": 0
+    },
+    "cooling_failure": {
+      "trips": 62,
+      "alerted_with_rules_or_model": 38,
+      "alerted_by_original_system": 0
+    },
+    "door_tamper": {
+      "trips": 17,
+      "alerted_with_rules_or_model": 2,
+      "alerted_by_original_system": 0
+    },
+    "frozen_sensor": {
+      "trips": 53,
+      "alerted_with_rules_or_model": 53,
+      "alerted_by_original_system": 0
+    },
+    "location_spoof": {
+      "trips": 38,
+      "alerted_with_rules_or_model": 38,
+      "alerted_by_original_system": 0
+    },
+    "replay": {
+      "trips": 38,
+      "alerted_with_rules_or_model": 38,
+      "alerted_by_original_system": 0
+    },
+    "route_deviation": {
+      "trips": 96,
+      "alerted_with_rules_or_model": 96,
+      "alerted_by_original_system": 0
+    },
+    "signal_silence": {
+      "trips": 77,
+      "alerted_with_rules_or_model": 60,
+      "alerted_by_original_system": 0
+    }
+  },
+  "model_only_earlier": {
+    "trips_where_model_forecast_is_the_first_alert": 33
+  }
+}

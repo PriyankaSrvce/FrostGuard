@@ -1,0 +1,28 @@
+{
+ "format": "frostguard-sim-scenario/1",
+ "note": "SIMULATED. Replaying this file with the same database gives the same trip.",
+ "origin": "2",
+ "destination": "41",
+ "vehicle_id": "1",
+ "items": [
+  {
+   "batch_id": "BATCH-COV-202401-0200",
+   "doses": 5000.0
+  },
+  {
+   "batch_id": "BATCH-COR-202402-0071",
+   "doses": 5000.0
+  }
+ ],
+ "seed": 10,
+ "start": "2024-06-30T08:00:00",
+ "triggers": [
+  {
+   "kind": "gps_spoof",
+   "start": 35,
+   "duration_steps": 10
+  }
+ ],
+ "title": "GPS spoofing",
+ "description": "The reported position jumps far from the real one. The impossible-speed rule fires; the dashed circle shows where the van really is."
+}

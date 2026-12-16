@@ -1,0 +1,27 @@
+{
+  "trips_with_true_breach": 158,
+  "product_needs": {
+    "freezer": 19,
+    "cold": 139
+  },
+  "no_suitable_facility_at_all": 0,
+  "nearest_any_unsuitable": 64,
+  "share_nearest_any_unsuitable": 0.4050632911392405,
+  "extra_km_when_unsuitable": {
+    "median": 51.15,
+    "q1": 13.759999999999998,
+    "q3": 111.45500000000001,
+    "max": 437.26000000000005
+  },
+  "nearest_suitable_vs_destination_km": {
+    "median_suitable": 122.26,
+    "median_destination": 366.7496521318242,
+    "share_suitable_closer_than_destination": 0.9050632911392406
+  },
+  "reasons_listed_for_unsuitable_nearest_facility_(first_3_zones,_multi-count)": {
+    "no backup power": 64,
+    "not enough free space": 59,
+    "zone type is": 15
+  },
+  "distance": "straight line"
+}

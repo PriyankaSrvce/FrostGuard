@@ -1,0 +1,22 @@
+{
+ "format": "frostguard-sim-scenario/1",
+ "note": "SIMULATED. Replaying this file with the same database gives the same trip.",
+ "origin": "2",
+ "destination": "41",
+ "vehicle_id": "1",
+ "items": [
+  {
+   "batch_id": "BATCH-COV-202401-0200",
+   "doses": 5000.0
+  },
+  {
+   "batch_id": "BATCH-COR-202402-0071",
+   "doses": 5000.0
+  }
+ ],
+ "seed": 3,
+ "start": "2024-06-30T08:00:00",
+ "triggers": [],
+ "title": "Normal trip",
+ "description": "High-value vaccines in an active, well-insulated van. Nothing goes wrong: the line stays green. (Seed chosen for a clean run: E13 found an alert on 16.8 % of normal trips.)"
+}

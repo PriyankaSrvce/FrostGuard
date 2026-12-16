@@ -8,10 +8,10 @@ import math
 import os
 import re
 import secrets
+import time
 from typing import Any, Literal, Optional
 
 from fastapi import Depends, FastAPI, Header, Query, Request
-from fastapi.exceptions import RequestValidationError
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, RedirectResponse
@@ -24,6 +24,7 @@ import uvicorn
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from backend.analytics import cpis, ersl, mkt, propagate, sensor_integrity, update_stress
+from backend.devices import check_reading, record_untrusted
 from backend.config import (
     DATASETS,
     active_dataset_id,
@@ -39,6 +40,22 @@ from backend.config import (
 logger = logging.getLogger('frostguard.api')
 MAX_CONTENT_LENGTH = 64 * 1024
 _current_actor: ContextVar[str] = ContextVar('current_actor', default='system')
+
+# Security policy, not an experimentally tuned value: NIST SP 800-63B requires failed attempts to be
+# limited (at most 100 consecutive). Kept in process memory, so it resets on restart and is per worker.
+LOGIN_MAX_FAILURES = int(os.environ.get('LOGIN_MAX_FAILURES', '10'))
+LOGIN_WINDOW_SECONDS = int(os.environ.get('LOGIN_WINDOW_SECONDS', '900'))
+_login_failures: dict[tuple[str, str], list[float]] = {}
+
+
+def _recent_failures(key):
+    cutoff = time.monotonic() - LOGIN_WINDOW_SECONDS
+    recent = [moment for moment in _login_failures.get(key, []) if moment > cutoff]
+    if recent:
+        _login_failures[key] = recent
+    else:
+        _login_failures.pop(key, None)
+    return recent
 
 
 class ApiError(Exception):
@@ -135,11 +152,6 @@ async def validation_handler(request: Request, exc: RequestValidationError):
     return JSONResponse(status_code=400, content={'error': 'Invalid request parameters'})
 
 
-@app.exception_handler(RequestValidationError)
-async def validation_error_handler(request: Request, exc: RequestValidationError):
-    return JSONResponse(status_code=400, content={'error': f'Invalid request: {exc.errors()}'})
-
-
 @app.exception_handler(ValueError)
 @app.exception_handler(KeyError)
 @app.exception_handler(TypeError)
@@ -217,6 +229,12 @@ def require_user(
     session = request.session
     if 'username' not in session:
         raise ApiError(401, 'Sign in to continue')
+    try:
+        mongo_user = dataset_mongo('original').app_users.find_one({'username': session['username']}, {'_id': 0, 'role': 1})
+        if mongo_user and mongo_user.get('role') and session.get('role') != mongo_user['role']:
+            session['role'] = mongo_user['role']
+    except PyMongoError:
+        pass
     if request.method != 'GET' and not secrets.compare_digest(x_csrf_token or '', session.get('csrf', '')):
         raise ApiError(403, 'Invalid session token')
     endpoint_name = request.scope.get('endpoint').__name__ if request.scope.get('endpoint') else ''
@@ -229,7 +247,7 @@ def require_user(
     if (
         DATASETS[active_dataset_id()]['read_only']
         and request.method != 'GET'
-        and endpoint_name not in {'logout', 'select_dataset', 'calculate', 'propagation'}
+        and endpoint_name not in {'logout', 'select_dataset', 'calculate', 'propagation', 'sim_check_load', 'sim_create', 'sim_advance', 'sim_trigger'}   # simulations write nothing
     ):
         raise ApiError(403, 'The replicated demo is read only. Switch to the original workspace to submit readings or change orders.')
     return session
@@ -320,8 +338,22 @@ def register(payload: RegisterPayload, request: Request):
 def login(payload: LoginPayload, request: Request):
     identifier = (payload.username or payload.email).strip()
     user = _find_user(identifier)
+    attempt = (
+        request.client.host if request.client else 'unknown',
+        (user['username'] if user else identifier).lower(),
+    )
+    if len(_recent_failures(attempt)) >= LOGIN_MAX_FAILURES:
+        raise ApiError(429, 'Too many failed sign-in attempts. Please try again later.')
     if not user or not check_password_hash(user['password_hash'], payload.password):
+        _login_failures.setdefault(attempt, []).append(time.monotonic())
+        try:  # best effort: the audit trail feeds backend/cyber_signals.py; never block the response
+            with original_engine.begin() as conn:
+                conn.execute(text("INSERT INTO audit_log(actor,action,detail) VALUES (:actor,'login_failed',:detail)"),
+                             {'actor': attempt[1][:100], 'detail': 'client ' + attempt[0][:60]})
+        except SQLAlchemyError:
+            pass
         raise ApiError(401, 'Username/email or password is incorrect')
+    _login_failures.pop(attempt, None)
     try:
         dataset_mongo('original').app_users.update_one(
             {'username': user['username']},
@@ -669,7 +701,9 @@ def ingest(
     payload: SensorReadingPayload,
     idempotency_key: str = Header(default='', alias='Idempotency-Key'),
     session=Depends(require_user),
+    vehicle_id: Optional[str] = None,
 ):
+    """vehicle_id (optional): the vehicle that sent the reading; when given, the device must be registered to it (B13b)."""
     if session['role'] not in ('admin', 'warehouse_officer'):
         raise ApiError(403, 'Your role cannot ingest readings')
     if not 1 <= len(idempotency_key) <= 100:
@@ -699,6 +733,12 @@ def ingest(
     if not data:
         raise ApiError(404, 'Batch not found')
     batch_row = data[0]
+    # B13b: only a registered, active device that belongs where the reading says it was may change a batch's assessment
+    untrusted = check_reading(payload.device_id, batch_id, batch_row['current_location'], vehicle_id)
+    if untrusted:
+        evidence = json.dumps({**payload.model_dump(), 'idempotency_key': idempotency_key, 'vehicle_id': vehicle_id}, default=str)
+        record_untrusted(session['username'], payload.device_id, untrusted[0], batch_id, vehicle_id, evidence, f'{untrusted[1]} Reading for {batch_id} refused (key {idempotency_key}).')
+        raise ApiError(403, untrusted[1] + ' The reading was kept as evidence and not used.')
     document = {
         'source': 'LOCAL_INGESTION',
         'batch_id': batch_id,
@@ -929,6 +969,16 @@ def event_propagation(event_id: str, session=Depends(require_user)):
         'assessments': list(assessed.values()),
         'evidence': 'V3 synthetic direct-exposure roots, overlapping occupancy evidence, departures from the breach zone during its window, and recorded split lineage',
     }
+
+
+from backend.operations import build_router  # noqa: E402  (needs require_user and ingest defined above)
+app.include_router(build_router(require_user, rows, ApiError, ingest, SensorReadingPayload))
+from backend.devices import build_devices_router  # noqa: E402
+app.include_router(build_devices_router(require_user, rows, ApiError))
+from backend.extras import build_extras_router  # noqa: E402
+app.include_router(build_extras_router(require_user, rows, ApiError, ingest, SensorReadingPayload))
+from backend.simulation import build_sim_router  # noqa: E402
+app.include_router(build_sim_router(require_user, rows, ApiError))
 
 
 if __name__ == '__main__':

@@ -3611,3 +3611,75 @@ Decisions: report describes the current FastAPI implementation rather than earli
 Status: complete. Next approved task: none started.
 2026-12-03 | TASK-019 | Created anonymous 24-page technical report in DOCX and PDF using REPORT FORMAT 2026.docx as the layout reference; embedded figures/tables/captions; rendered and visually inspected all pages; scrubbed personal metadata.
 2026-12-09 | Dashboard troubleshooting | Fixed local frontend asset/CORS issues and added the current Docker-gateway SELECT grant for frostguard_expanded_reader; verified 10× availability with 5,000 batches and 100,000 observations.
+
+2026-12-13 — TASK-020 enhancement planning and documentation
+Exact prompts:
+1. "now we need to make a lot of changes okayyy so if u find any things which we can add up let us know"
+2. "okayyy listen we will first list all changes or additions we can do possibly okayy before that listen for final demo we need to show a complete simulation like a vehicle and the whole environment the batches getting loaded it tracks and finally when smtg goes the green coloured line changes to red so this can be a good live demo we can show and on top of this for high cost vaccines or smtg which is of valuable might be attacked so for that we need to detect the effect before hand report for now we will collect all additions we can make okayy"
+3. "yeah yeah we can have synthetic data but we must state from where we got it and what statistical analysis we did while creating just randomly we cant create one we need to give proper reasons and answers and can u say what all aiml stuff is included now after add ons"
+4. "heyy listen we cant have fixed thresholds or anything as such we need to run few experiments some tests and then come to a conclusion but we should also say what tests we did why how etc etc everything in this case a proper documentation of all our work has to be made so that we dont loose information okaay"
+Response and actions: listed additions, described data provenance and proposed AI/ML, then created docs/enhancement/ (6 Markdown files) and the TASK-020 summary, and appended this entry.
+Verification: read-only checks of code constants, batch expiry dates, provenance sheets and sensor statistics. Application tests not run.
+Status: planning recorded; additions not implemented; experiments not run.
+
+2026-12-14 — TASK-021 fixes (plan.md section 6)
+Exact prompt: "Start the fixes"
+Actions: new accounts default to viewer; failed-login limit; werkzeug added; removed duplicate validation handler that exposed internals; setup/run scripts fall back to python3; rewrote .env.example; corrected outdated docs; added scripts/repair_import_precision.py and ran it on the local original database after a mysqldump to work/; updated schema generator and expansion script; added tests/test_auth_security.py.
+Test correction: the expanded integration test counted live readings as source data (10003 vs 10000); it now counts source documents only.
+Verification: baseline 86 passed, 1 failed (above); after changes 89 passed, 1 warning. Expanded export regenerated identically. Fresh database load not tested; browser not checked.
+Open: three existing accounts in MongoDB still have the admin role. Nothing committed.
+
+2026-12-15 — Phase breakdown (plan.md)
+Exact prompts: "heyy for frostguard if smtg is running can u stop that ?" and "yeah now lets start one by one and finish all things we had planned , okay divide the contents into some phases and then we will finish one by one"
+Actions: stopped the two FrostGuard database containers and Docker Desktop (data kept in volumes). Replaced the build order in plan.md with phases 0-6 and done-criteria; recorded the decision in docs/enhancement/05_decision_log.md.
+Status: planning only; no code changed. Next: Phase 1.
+
+2026-12-15 — Simulation moved to last phase
+Exact prompt: "simulation we can later okayy"
+Actions: reordered plan.md phases (simulation screen is now Phase 6; early warning, AI/ML, dashboard/database and extras come first, using generator-made scenarios); recorded in the decision log.
+Status: planning only; no code changed. Next: Phase 1.
+
+2026-12-15 - TASK-022 Phase 1 data and evidence
+Exact prompt: "Start Phase 1"
+Actions: built synthetic/ generator and parameter table; trip tables (004_trips.sql) and loader; experiments E1, E2, E7, E8 with records in docs/enhancement/04_experiment_log.md; tests added; plan.md ticked for built-and-tested items.
+Verification: 99 tests passed (89 earlier + 10 new); loader run twice with identical counts (1,000 trips, 190,346 route points); E2 over 10 seeds.
+Open: no real reference dataset; ERSL penalty and stress saturation need a team decision; Docker and containers left running; nothing committed.
+
+2026-12-15 - TASK-023 Phase 2 early warning
+Exact prompt: "Start Phase 2"
+Actions: generator 1.1.0 (dropouts, logger resolution) and E2/E7/E8 repeat; early-warning rules and shipped limits from E6 (pre-registered, run three times, first run discarded for a bug); cyber signals; failed logins logged to audit trail; High_Value_Product table and dispatch guard trigger; batch runner writing Threat_Event and Incident_Report; tests; docs and plan ticks.
+Verification: 112 tests passed (99 earlier + 13 new); runner and installers idempotent; failed login confirmed in audit_log.
+Open: rules cannot warn ahead of cooling failure or door held open (Phase 3); high-value list placeholder; B13b; nothing committed.
+
+2026-12-15 - TASK-024 Phase 3 AI/ML
+Exact prompt: "Start Phase 3"
+Actions: asked and received approval to install scikit-learn and PyTorch; pre-registered E3-E5; built ml/ package; ran E3 (forecast), E4 (anomaly), E5 (threat type) and ablation E5b over 10 seeds; trained and shipped the selected models (models/ not committed); wired forecast alerts and threat-type estimate into scripts/run_early_warning.py; tests; docs and plan ticks.
+Verification: 117 tests passed (112 earlier + 5 new); E5 rerun after refactor gave the same results.
+Open: LSTM untuned; nothing committed; Docker and containers running.
+
+2026-12-15 - TASK-025 Phase 4 dashboard and database
+Exact prompt: "Start Phase 4"
+Actions: operations API and frontend views (alerts, acknowledgement, escalation, email outbox, users, exports, CSV upload, expiring, graph, charts, stored procedures, MongoDB queries); installer and Mongo loader; experiment E9 for indexes (incident: Shipment foreign-key index dropped by mistake, restored, script guarded); tests; browser check; docs and plan ticks.
+Verification: 130 tests passed; browser check of the main views on a temporary account (removed).
+Open: escalation policy values, real email delivery, small-screen layout, nothing committed.
+
+2026-12-15 - TASK-026 Phase 5 extras
+Exact prompt: "Start Phase 5"
+Actions: pre-registered E10-E13; built backend/extras.py (nearest facility, barcode check, hash chain, offline buffer and ordered sync), tables Scan_Event and Record_Chain with installer and sealing script, batch-window panel; ran E10-E13.
+Verification: 141 tests passed (130 earlier + 11 new); ops.js syntax checked; the new panel was not opened in a browser.
+Open: zone temperature assumption, chain head storage, vehicle-side alarm, false alarm level, nothing committed.
+
+2026-12-16 - TASK-027 Phase 6 live simulation and demo
+Exact prompts: "Start Phase 6"; then "listen do not ask me for approval to move for next phase u can directly move okayy but make sure u do it properly so now do all phases until tokens get over"
+Actions: live trip engine synthetic/live.py with fault and attack triggers; pre-registered and ran E14 (three runs: two engine bugs and one experiment bug fixed after run 1, measurement fix after run 2, post-hoc check on jamming); simulation sessions and API backend/simulation.py (writes nothing); Live simulation page frontend/sim.js; 7 demo scenarios and offline recordings (scripts/make_demo.py, frontend/demo.html); one-command demo scripts/demo.sh with scripts/demo_check.py; demo talk track demo/DEMO_SCRIPT.md; tests; browser check; docs and plan ticks.
+Verification: 151 tests passed (141 earlier + 10 new); all 7 demo stories verified by make_demo.py; browser check on a temporary account (removed), servers I started were stopped.
+Also ran scripts/demo.sh end to end (ready in one go; stopped, ports free).
+Open: frozen-sensor false alarm on slow cooling failure, single-process sessions, earlier open items, nothing committed.
+
+2026-12-16 - TASK-028 B13b unknown-device detection
+Exact prompt: "Yes, build B13b"
+Actions: pre-registered E15; device registry (008_devices.sql, install_devices.py) with owners from source data and one logger per vehicle; generator 1.2.0 adds device_id (checked identical otherwise, old manifest kept); unknown_device rule with untrusted readings kept as evidence and not used; check wired into ingestion, sync, CSV upload, early-warning runner and simulation; three substitute-device triggers in the live engine; device API; demo scenario 8; ran E15 (H1, H2, H4 met; H3 failed as worded); tests; docs.
+Verification: 157 tests passed (151 earlier + 6 new; 3 existing tests changed to registered devices); 7 earlier demo scenarios replay identically; make_demo 8/8; installer idempotent; offline page checked in the browser; servers I started were stopped.
+Open: signed readings for perfect copies, batches at facilities without devices, registry upkeep, chain re-seal, nothing committed.
+
+2026-12-16 - Fix: scripts/demo.sh now sets the backend PORT=5050 explicitly. A launcher that exported PORT=3000 made the backend take the dashboard port and exit. Added .claude/launch.json (frostguard-demo) to start the demo from the desktop app. Verified: backend health ready, dashboard 200.

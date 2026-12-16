@@ -1,0 +1,1518 @@
+{
+ "seeds": [
+  20261215,
+  20261216,
+  20261217,
+  20261218,
+  20261219,
+  20261220,
+  20261221,
+  20261222,
+  20261223,
+  20261224
+ ],
+ "fa_budget": 0.05,
+ "summary": {
+  "R": {
+   "false_alarm_normal": {
+    "mean": 0.054772446127911836,
+    "ci95": 0.01570306555011578
+   },
+   "detect": {
+    "accident": {
+     "mean": 0.7333730158730158,
+     "ci95": 0.03539595371076546
+    },
+    "cooling_failure": {
+     "mean": 0.23467693177410687,
+     "ci95": 0.07154677535893435
+    },
+    "door_tamper": {
+     "mean": 0.606488493260345,
+     "ci95": 0.06000053505697503
+    },
+    "frozen_sensor": {
+     "mean": 0.9954545454545455,
+     "ci95": 0.0089090909090909
+    },
+    "location_spoof": {
+     "mean": 1.0,
+     "ci95": 0.0
+    },
+    "replay": {
+     "mean": 1.0,
+     "ci95": 0.0
+    },
+    "route_deviation": {
+     "mean": 1.0,
+     "ci95": 0.0
+    },
+    "signal_silence": {
+     "mean": 0.8347054480607111,
+     "ci95": 0.05059328345201529
+    }
+   },
+   "delay": {
+    "accident": {
+     "mean": 37.5,
+     "ci95": 5.704988070880507
+    },
+    "cooling_failure": {
+     "mean": 137.0,
+     "ci95": 33.287958450132955
+    },
+    "door_tamper": {
+     "mean": 20.0,
+     "ci95": 0.0
+    },
+    "frozen_sensor": {
+     "mean": 33.0,
+     "ci95": 2.9939494540378155
+    },
+    "location_spoof": {
+     "mean": 0.0,
+     "ci95": 0.0
+    },
+    "replay": {
+     "mean": 0.0,
+     "ci95": 0.0
+    },
+    "route_deviation": {
+     "mean": 10.0,
+     "ci95": 0.0
+    },
+    "signal_silence": {
+     "mean": 56.0,
+     "ci95": 4.333723059397722
+    }
+   }
+  },
+  "IF": {
+   "false_alarm_normal": {
+    "mean": 0.0587524675885545,
+    "ci95": 0.016503237091324924
+   },
+   "detect": {
+    "accident": {
+     "mean": 0.03194444444444444,
+     "ci95": 0.03247707326816632
+    },
+    "cooling_failure": {
+     "mean": 0.03893264169540504,
+     "ci95": 0.023787446766788307
+    },
+    "door_tamper": {
+     "mean": 0.480971371896669,
+     "ci95": 0.1851769768578538
+    },
+    "frozen_sensor": {
+     "mean": 0.18322906568262604,
+     "ci95": 0.14005507575433793
+    },
+    "location_spoof": {
+     "mean": 0.0,
+     "ci95": 0.0
+    },
+    "replay": {
+     "mean": 0.04878630141788036,
+     "ci95": 0.037858335602336084
+    },
+    "route_deviation": {
+     "mean": 0.020476190476190474,
+     "ci95": 0.02268339252176129
+    },
+    "signal_silence": {
+     "mean": 0.9544426406926407,
+     "ci95": 0.03247495955206683
+    }
+   },
+   "delay": {
+    "accident": {
+     "mean": 93.33333333333333,
+     "ci95": 109.90767842957005
+    },
+    "cooling_failure": {
+     "mean": 1277.142857142857,
+     "ci95": 456.54026474488893
+    },
+    "door_tamper": {
+     "mean": 15.5,
+     "ci95": 3.710220119256179
+    },
+    "frozen_sensor": {
+     "mean": 515.7142857142857,
+     "ci95": 343.71544432374094
+    },
+    "location_spoof": null,
+    "replay": {
+     "mean": 866.0,
+     "ci95": 786.2409971503647
+    },
+    "route_deviation": {
+     "mean": 736.6666666666666,
+     "ci95": 1034.4971682470239
+    },
+    "signal_silence": {
+     "mean": 40.0,
+     "ci95": 2.921795490599725
+    }
+   }
+  },
+  "AE": {
+   "false_alarm_normal": {
+    "mean": 0.061314749687659174,
+    "ci95": 0.022611476946603704
+   },
+   "detect": {
+    "accident": {
+     "mean": 0.06166666666666667,
+     "ci95": 0.06534240677735087
+    },
+    "cooling_failure": {
+     "mean": 0.07214367630113705,
+     "ci95": 0.03046151662137894
+    },
+    "door_tamper": {
+     "mean": 0.6518005133636536,
+     "ci95": 0.0682810884521814
+    },
+    "frozen_sensor": {
+     "mean": 0.0296234272550062,
+     "ci95": 0.022892920734408614
+    },
+    "location_spoof": {
+     "mean": 0.9697368421052632,
+     "ci95": 0.032576051605379804
+    },
+    "replay": {
+     "mean": 0.011929824561403509,
+     "ci95": 0.01572257275835565
+    },
+    "route_deviation": {
+     "mean": 0.9390112303155782,
+     "ci95": 0.02528087462151086
+    },
+    "signal_silence": {
+     "mean": 0.2861336470546997,
+     "ci95": 0.09923085094267751
+    }
+   },
+   "delay": {
+    "accident": {
+     "mean": 260.0,
+     "ci95": 366.68242390384626
+    },
+    "cooling_failure": {
+     "mean": 525.0,
+     "ci95": 275.20506899401397
+    },
+    "door_tamper": {
+     "mean": 28.5,
+     "ci95": 4.144935329880176
+    },
+    "frozen_sensor": {
+     "mean": 867.0,
+     "ci95": 429.8570906708414
+    },
+    "location_spoof": {
+     "mean": 0.0,
+     "ci95": 0.0
+    },
+    "replay": {
+     "mean": 435.0,
+     "ci95": 343.0
+    },
+    "route_deviation": {
+     "mean": 24.0,
+     "ci95": 2.8478139764465733
+    },
+    "signal_silence": {
+     "mean": 288.5,
+     "ci95": 193.5623357531682
+    }
+   }
+  }
+ },
+ "paired_detect_minus_rules": {
+  "IF_minus_R": {
+   "accident": {
+    "mean": -0.7014285714285714,
+    "ci95": 0.05142624214682916
+   },
+   "cooling_failure": {
+    "mean": -0.1957442900787018,
+    "ci95": 0.07355228907971277
+   },
+   "door_tamper": {
+    "mean": -0.12551712136367602,
+    "ci95": 0.2137915343433339
+   },
+   "frozen_sensor": {
+    "mean": -0.8122254797719194,
+    "ci95": 0.1434267456059517
+   },
+   "location_spoof": {
+    "mean": -1.0,
+    "ci95": 0.0
+   },
+   "replay": {
+    "mean": -0.9512136985821196,
+    "ci95": 0.03785833560233608
+   },
+   "route_deviation": {
+    "mean": -0.9795238095238096,
+    "ci95": 0.02268339252176129
+   },
+   "signal_silence": {
+    "mean": 0.11973719263192946,
+    "ci95": 0.034058413753488184
+   }
+  },
+  "AE_minus_R": {
+   "accident": {
+    "mean": -0.6717063492063492,
+    "ci95": 0.06210263739984367
+   },
+   "cooling_failure": {
+    "mean": -0.16253325547296982,
+    "ci95": 0.08721895965148095
+   },
+   "door_tamper": {
+    "mean": 0.0453120201033087,
+    "ci95": 0.048873434768219204
+   },
+   "frozen_sensor": {
+    "mean": -0.9658311181995393,
+    "ci95": 0.025785438828997427
+   },
+   "location_spoof": {
+    "mean": -0.030263157894736846,
+    "ci95": 0.032576051605379804
+   },
+   "replay": {
+    "mean": -0.9880701754385965,
+    "ci95": 0.01572257275835564
+   },
+   "route_deviation": {
+    "mean": -0.06098876968442187,
+    "ci95": 0.02528087462151086
+   },
+   "signal_silence": {
+    "mean": -0.5485718010060116,
+    "ci95": 0.10262692457217705
+   }
+  }
+ },
+ "per_seed": {
+  "20261215": {
+   "IF": {
+    "cutoff": 0.6831712693948228,
+    "test": {
+     "false_alarm_normal": 0.058823529411764705,
+     "by_scenario": {
+      "accident": {
+       "detect": 0.125,
+       "delay": 10.0
+      },
+      "cooling_failure": {
+       "detect": 0.034482758620689655,
+       "delay": 2510.0
+      },
+      "door_tamper": {
+       "detect": 0.7894736842105263,
+       "delay": 10.0
+      },
+      "frozen_sensor": {
+       "detect": 0.4444444444444444,
+       "delay": 210.0
+      },
+      "location_spoof": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "replay": {
+       "detect": 0.05263157894736842,
+       "delay": 1810.0
+      },
+      "route_deviation": {
+       "detect": 0.05,
+       "delay": 1790.0
+      },
+      "signal_silence": {
+       "detect": 1.0,
+       "delay": 40.0
+      }
+     }
+    }
+   },
+   "AE": {
+    "cutoff": 0.19845843315124512,
+    "test": {
+     "false_alarm_normal": 0.0784313725490196,
+     "by_scenario": {
+      "accident": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "cooling_failure": {
+       "detect": 0.13793103448275862,
+       "delay": 495.0
+      },
+      "door_tamper": {
+       "detect": 0.6842105263157895,
+       "delay": 30.0
+      },
+      "frozen_sensor": {
+       "detect": 0.1111111111111111,
+       "delay": 1035.0
+      },
+      "location_spoof": {
+       "detect": 1.0,
+       "delay": 0.0
+      },
+      "replay": {
+       "detect": 0.05263157894736842,
+       "delay": 260.0
+      },
+      "route_deviation": {
+       "detect": 1.0,
+       "delay": 20.0
+      },
+      "signal_silence": {
+       "detect": 0.35,
+       "delay": 180.0
+      }
+     }
+    }
+   },
+   "R": {
+    "test": {
+     "false_alarm_normal": 0.0196078431372549,
+     "by_scenario": {
+      "accident": {
+       "detect": 0.75,
+       "delay": 60.0
+      },
+      "cooling_failure": {
+       "detect": 0.20689655172413793,
+       "delay": 215.0
+      },
+      "door_tamper": {
+       "detect": 0.5263157894736842,
+       "delay": 20.0
+      },
+      "frozen_sensor": {
+       "detect": 1.0,
+       "delay": 40.0
+      },
+      "location_spoof": {
+       "detect": 1.0,
+       "delay": 0.0
+      },
+      "replay": {
+       "detect": 1.0,
+       "delay": 0.0
+      },
+      "route_deviation": {
+       "detect": 1.0,
+       "delay": 10.0
+      },
+      "signal_silence": {
+       "detect": 0.85,
+       "delay": 60.0
+      }
+     }
+    }
+   }
+  },
+  "20261216": {
+   "IF": {
+    "cutoff": 0.6779947112071087,
+    "test": {
+     "false_alarm_normal": 0.11764705882352941,
+     "by_scenario": {
+      "accident": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "cooling_failure": {
+       "detect": 0.13043478260869565,
+       "delay": 1430.0
+      },
+      "door_tamper": {
+       "detect": 0.8461538461538461,
+       "delay": 10.0
+      },
+      "frozen_sensor": {
+       "detect": 0.625,
+       "delay": 145.0
+      },
+      "location_spoof": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "replay": {
+       "detect": 0.047619047619047616,
+       "delay": 1860.0
+      },
+      "route_deviation": {
+       "detect": 0.10714285714285714,
+       "delay": 150.0
+      },
+      "signal_silence": {
+       "detect": 0.95,
+       "delay": 30.0
+      }
+     }
+    }
+   },
+   "AE": {
+    "cutoff": 0.1977299302816391,
+    "test": {
+     "false_alarm_normal": 0.08823529411764706,
+     "by_scenario": {
+      "accident": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "cooling_failure": {
+       "detect": 0.043478260869565216,
+       "delay": 270.0
+      },
+      "door_tamper": {
+       "detect": 0.6153846153846154,
+       "delay": 30.0
+      },
+      "frozen_sensor": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "location_spoof": {
+       "detect": 1.0,
+       "delay": 0.0
+      },
+      "replay": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "route_deviation": {
+       "detect": 0.9285714285714286,
+       "delay": 25.0
+      },
+      "signal_silence": {
+       "detect": 0.1,
+       "delay": 160.0
+      }
+     }
+    }
+   },
+   "R": {
+    "test": {
+     "false_alarm_normal": 0.08823529411764706,
+     "by_scenario": {
+      "accident": {
+       "detect": 0.7142857142857143,
+       "delay": 35.0
+      },
+      "cooling_failure": {
+       "detect": 0.17391304347826086,
+       "delay": 75.0
+      },
+      "door_tamper": {
+       "detect": 0.5384615384615384,
+       "delay": 20.0
+      },
+      "frozen_sensor": {
+       "detect": 1.0,
+       "delay": 30.0
+      },
+      "location_spoof": {
+       "detect": 1.0,
+       "delay": 0.0
+      },
+      "replay": {
+       "detect": 1.0,
+       "delay": 0.0
+      },
+      "route_deviation": {
+       "detect": 1.0,
+       "delay": 10.0
+      },
+      "signal_silence": {
+       "detect": 0.75,
+       "delay": 50.0
+      }
+     }
+    }
+   }
+  },
+  "20261217": {
+   "IF": {
+    "cutoff": 0.6992818260859172,
+    "test": {
+     "false_alarm_normal": 0.05263157894736842,
+     "by_scenario": {
+      "accident": {
+       "detect": 0.08333333333333333,
+       "delay": 70.0
+      },
+      "cooling_failure": {
+       "detect": 0.041666666666666664,
+       "delay": 910.0
+      },
+      "door_tamper": {
+       "detect": 0.65,
+       "delay": 20.0
+      },
+      "frozen_sensor": {
+       "detect": 0.15789473684210525,
+       "delay": 1000.0
+      },
+      "location_spoof": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "replay": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "route_deviation": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "signal_silence": {
+       "detect": 1.0,
+       "delay": 40.0
+      }
+     }
+    }
+   },
+   "AE": {
+    "cutoff": 0.21585826575756073,
+    "test": {
+     "false_alarm_normal": 0.017543859649122806,
+     "by_scenario": {
+      "accident": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "cooling_failure": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "door_tamper": {
+       "detect": 0.5,
+       "delay": 35.0
+      },
+      "frozen_sensor": {
+       "detect": 0.05263157894736842,
+       "delay": 1460.0
+      },
+      "location_spoof": {
+       "detect": 1.0,
+       "delay": 0.0
+      },
+      "replay": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "route_deviation": {
+       "detect": 0.8695652173913043,
+       "delay": 30.0
+      },
+      "signal_silence": {
+       "detect": 0.15384615384615385,
+       "delay": 445.0
+      }
+     }
+    }
+   },
+   "R": {
+    "test": {
+     "false_alarm_normal": 0.05263157894736842,
+     "by_scenario": {
+      "accident": {
+       "detect": 0.75,
+       "delay": 40.0
+      },
+      "cooling_failure": {
+       "detect": 0.4166666666666667,
+       "delay": 145.0
+      },
+      "door_tamper": {
+       "detect": 0.6,
+       "delay": 20.0
+      },
+      "frozen_sensor": {
+       "detect": 1.0,
+       "delay": 30.0
+      },
+      "location_spoof": {
+       "detect": 1.0,
+       "delay": 0.0
+      },
+      "replay": {
+       "detect": 1.0,
+       "delay": 0.0
+      },
+      "route_deviation": {
+       "detect": 1.0,
+       "delay": 10.0
+      },
+      "signal_silence": {
+       "detect": 0.9230769230769231,
+       "delay": 50.0
+      }
+     }
+    }
+   }
+  },
+  "20261218": {
+   "IF": {
+    "cutoff": 0.7009385292001346,
+    "test": {
+     "false_alarm_normal": 0.06,
+     "by_scenario": {
+      "accident": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "cooling_failure": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "door_tamper": {
+       "detect": 0.3103448275862069,
+       "delay": 20.0
+      },
+      "frozen_sensor": {
+       "detect": 0.037037037037037035,
+       "delay": 350.0
+      },
+      "location_spoof": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "replay": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "route_deviation": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "signal_silence": {
+       "detect": 0.9375,
+       "delay": 40.0
+      }
+     }
+    }
+   },
+   "AE": {
+    "cutoff": 0.19778500497341156,
+    "test": {
+     "false_alarm_normal": 0.07,
+     "by_scenario": {
+      "accident": {
+       "detect": 0.1,
+       "delay": 820.0
+      },
+      "cooling_failure": {
+       "detect": 0.09090909090909091,
+       "delay": 470.0
+      },
+      "door_tamper": {
+       "detect": 0.7241379310344828,
+       "delay": 20.0
+      },
+      "frozen_sensor": {
+       "detect": 0.037037037037037035,
+       "delay": 500.0
+      },
+      "location_spoof": {
+       "detect": 1.0,
+       "delay": 0.0
+      },
+      "replay": {
+       "detect": 0.06666666666666667,
+       "delay": 610.0
+      },
+      "route_deviation": {
+       "detect": 0.9130434782608695,
+       "delay": 20.0
+      },
+      "signal_silence": {
+       "detect": 0.375,
+       "delay": 165.0
+      }
+     }
+    }
+   },
+   "R": {
+    "test": {
+     "false_alarm_normal": 0.05,
+     "by_scenario": {
+      "accident": {
+       "detect": 0.8,
+       "delay": 30.0
+      },
+      "cooling_failure": {
+       "detect": 0.045454545454545456,
+       "delay": 70.0
+      },
+      "door_tamper": {
+       "detect": 0.5862068965517241,
+       "delay": 20.0
+      },
+      "frozen_sensor": {
+       "detect": 1.0,
+       "delay": 40.0
+      },
+      "location_spoof": {
+       "detect": 1.0,
+       "delay": 0.0
+      },
+      "replay": {
+       "detect": 1.0,
+       "delay": 0.0
+      },
+      "route_deviation": {
+       "detect": 1.0,
+       "delay": 10.0
+      },
+      "signal_silence": {
+       "detect": 0.8125,
+       "delay": 60.0
+      }
+     }
+    }
+   }
+  },
+  "20261219": {
+   "IF": {
+    "cutoff": 0.6904618236025555,
+    "test": {
+     "false_alarm_normal": 0.056074766355140186,
+     "by_scenario": {
+      "accident": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "cooling_failure": {
+       "detect": 0.05263157894736842,
+       "delay": 740.0
+      },
+      "door_tamper": {
+       "detect": 0.6896551724137931,
+       "delay": 10.0
+      },
+      "frozen_sensor": {
+       "detect": 0.4090909090909091,
+       "delay": 210.0
+      },
+      "location_spoof": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "replay": {
+       "detect": 0.15384615384615385,
+       "delay": 80.0
+      },
+      "route_deviation": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "signal_silence": {
+       "detect": 1.0,
+       "delay": 40.0
+      }
+     }
+    }
+   },
+   "AE": {
+    "cutoff": 0.18524309992790222,
+    "test": {
+     "false_alarm_normal": 0.07476635514018691,
+     "by_scenario": {
+      "accident": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "cooling_failure": {
+       "detect": 0.10526315789473684,
+       "delay": 1350.0
+      },
+      "door_tamper": {
+       "detect": 0.6896551724137931,
+       "delay": 30.0
+      },
+      "frozen_sensor": {
+       "detect": 0.045454545454545456,
+       "delay": 1100.0
+      },
+      "location_spoof": {
+       "detect": 1.0,
+       "delay": 0.0
+      },
+      "replay": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "route_deviation": {
+       "detect": 0.9629629629629629,
+       "delay": 20.0
+      },
+      "signal_silence": {
+       "detect": 0.3684210526315789,
+       "delay": 180.0
+      }
+     }
+    }
+   },
+   "R": {
+    "test": {
+     "false_alarm_normal": 0.06542056074766354,
+     "by_scenario": {
+      "accident": {
+       "detect": 0.8,
+       "delay": 30.0
+      },
+      "cooling_failure": {
+       "detect": 0.2631578947368421,
+       "delay": 140.0
+      },
+      "door_tamper": {
+       "detect": 0.5862068965517241,
+       "delay": 20.0
+      },
+      "frozen_sensor": {
+       "detect": 0.9545454545454546,
+       "delay": 30.0
+      },
+      "location_spoof": {
+       "detect": 1.0,
+       "delay": 0.0
+      },
+      "replay": {
+       "detect": 1.0,
+       "delay": 0.0
+      },
+      "route_deviation": {
+       "detect": 1.0,
+       "delay": 10.0
+      },
+      "signal_silence": {
+       "detect": 0.8421052631578947,
+       "delay": 50.0
+      }
+     }
+    }
+   }
+  },
+  "20261220": {
+   "IF": {
+    "cutoff": 0.7126551942180863,
+    "test": {
+     "false_alarm_normal": 0.04504504504504504,
+     "by_scenario": {
+      "accident": {
+       "detect": 0.1111111111111111,
+       "delay": 200.0
+      },
+      "cooling_failure": {
+       "detect": 0.047619047619047616,
+       "delay": 1410.0
+      },
+      "door_tamper": {
+       "detect": 0.5666666666666667,
+       "delay": 20.0
+      },
+      "frozen_sensor": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "location_spoof": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "replay": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "route_deviation": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "signal_silence": {
+       "detect": 0.8333333333333334,
+       "delay": 40.0
+      }
+     }
+    }
+   },
+   "AE": {
+    "cutoff": 0.20813976228237152,
+    "test": {
+     "false_alarm_normal": 0.018018018018018018,
+     "by_scenario": {
+      "accident": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "cooling_failure": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "door_tamper": {
+       "detect": 0.5666666666666667,
+       "delay": 40.0
+      },
+      "frozen_sensor": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "location_spoof": {
+       "detect": 0.875,
+       "delay": 0.0
+      },
+      "replay": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "route_deviation": {
+       "detect": 1.0,
+       "delay": 20.0
+      },
+      "signal_silence": {
+       "detect": 0.16666666666666666,
+       "delay": 155.0
+      }
+     }
+    }
+   },
+   "R": {
+    "test": {
+     "false_alarm_normal": 0.09009009009009009,
+     "by_scenario": {
+      "accident": {
+       "detect": 0.6666666666666666,
+       "delay": 40.0
+      },
+      "cooling_failure": {
+       "detect": 0.2857142857142857,
+       "delay": 125.0
+      },
+      "door_tamper": {
+       "detect": 0.5666666666666667,
+       "delay": 20.0
+      },
+      "frozen_sensor": {
+       "detect": 1.0,
+       "delay": 40.0
+      },
+      "location_spoof": {
+       "detect": 1.0,
+       "delay": 0.0
+      },
+      "replay": {
+       "detect": 1.0,
+       "delay": 0.0
+      },
+      "route_deviation": {
+       "detect": 1.0,
+       "delay": 10.0
+      },
+      "signal_silence": {
+       "detect": 0.7083333333333334,
+       "delay": 50.0
+      }
+     }
+    }
+   }
+  },
+  "20261221": {
+   "IF": {
+    "cutoff": 0.7080846494930715,
+    "test": {
+     "false_alarm_normal": 0.01818181818181818,
+     "by_scenario": {
+      "accident": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "cooling_failure": {
+       "detect": 0.045454545454545456,
+       "delay": 740.0
+      },
+      "door_tamper": {
+       "detect": 0.14814814814814814,
+       "delay": 10.0
+      },
+      "frozen_sensor": {
+       "detect": 0.058823529411764705,
+       "delay": 1340.0
+      },
+      "location_spoof": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "replay": {
+       "detect": 0.14285714285714285,
+       "delay": 120.0
+      },
+      "route_deviation": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "signal_silence": {
+       "detect": 0.9166666666666666,
+       "delay": 50.0
+      }
+     }
+    }
+   },
+   "AE": {
+    "cutoff": 0.2057235836982727,
+    "test": {
+     "false_alarm_normal": 0.05454545454545454,
+     "by_scenario": {
+      "accident": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "cooling_failure": {
+       "detect": 0.09090909090909091,
+       "delay": 445.0
+      },
+      "door_tamper": {
+       "detect": 0.6666666666666666,
+       "delay": 30.0
+      },
+      "frozen_sensor": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "location_spoof": {
+       "detect": 0.875,
+       "delay": 0.0
+      },
+      "replay": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "route_deviation": {
+       "detect": 0.9259259259259259,
+       "delay": 30.0
+      },
+      "signal_silence": {
+       "detect": 0.25,
+       "delay": 160.0
+      }
+     }
+    }
+   },
+   "R": {
+    "test": {
+     "false_alarm_normal": 0.03636363636363636,
+     "by_scenario": {
+      "accident": {
+       "detect": 0.625,
+       "delay": 40.0
+      },
+      "cooling_failure": {
+       "detect": 0.3181818181818182,
+       "delay": 90.0
+      },
+      "door_tamper": {
+       "detect": 0.6666666666666666,
+       "delay": 20.0
+      },
+      "frozen_sensor": {
+       "detect": 1.0,
+       "delay": 30.0
+      },
+      "location_spoof": {
+       "detect": 1.0,
+       "delay": 0.0
+      },
+      "replay": {
+       "detect": 1.0,
+       "delay": 0.0
+      },
+      "route_deviation": {
+       "detect": 1.0,
+       "delay": 10.0
+      },
+      "signal_silence": {
+       "detect": 0.8333333333333334,
+       "delay": 70.0
+      }
+     }
+    }
+   }
+  },
+  "20261222": {
+   "IF": {
+    "cutoff": 0.6984731104323841,
+    "test": {
+     "false_alarm_normal": 0.057692307692307696,
+     "by_scenario": {
+      "accident": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "cooling_failure": {
+       "detect": 0.037037037037037035,
+       "delay": 1200.0
+      },
+      "door_tamper": {
+       "detect": 0.09090909090909091,
+       "delay": 20.0
+      },
+      "frozen_sensor": {
+       "detect": 0.1,
+       "delay": 355.0
+      },
+      "location_spoof": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "replay": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "route_deviation": {
+       "detect": 0.047619047619047616,
+       "delay": 270.0
+      },
+      "signal_silence": {
+       "detect": 1.0,
+       "delay": 40.0
+      }
+     }
+    }
+   },
+   "AE": {
+    "cutoff": 0.19404111802577972,
+    "test": {
+     "false_alarm_normal": 0.125,
+     "by_scenario": {
+      "accident": {
+       "detect": 0.08333333333333333,
+       "delay": 80.0
+      },
+      "cooling_failure": {
+       "detect": 0.037037037037037035,
+       "delay": 810.0
+      },
+      "door_tamper": {
+       "detect": 0.8181818181818182,
+       "delay": 20.0
+      },
+      "frozen_sensor": {
+       "detect": 0.05,
+       "delay": 240.0
+      },
+      "location_spoof": {
+       "detect": 1.0,
+       "delay": 0.0
+      },
+      "replay": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "route_deviation": {
+       "detect": 0.9523809523809523,
+       "delay": 30.0
+      },
+      "signal_silence": {
+       "detect": 0.3181818181818182,
+       "delay": 140.0
+      }
+     }
+    }
+   },
+   "R": {
+    "test": {
+     "false_alarm_normal": 0.07692307692307693,
+     "by_scenario": {
+      "accident": {
+       "detect": 0.75,
+       "delay": 30.0
+      },
+      "cooling_failure": {
+       "detect": 0.14814814814814814,
+       "delay": 125.0
+      },
+      "door_tamper": {
+       "detect": 0.8181818181818182,
+       "delay": 20.0
+      },
+      "frozen_sensor": {
+       "detect": 1.0,
+       "delay": 30.0
+      },
+      "location_spoof": {
+       "detect": 1.0,
+       "delay": 0.0
+      },
+      "replay": {
+       "detect": 1.0,
+       "delay": 0.0
+      },
+      "route_deviation": {
+       "detect": 1.0,
+       "delay": 10.0
+      },
+      "signal_silence": {
+       "detect": 1.0,
+       "delay": 50.0
+      }
+     }
+    }
+   }
+  },
+  "20261223": {
+   "IF": {
+    "cutoff": 0.705662354731614,
+    "test": {
+     "false_alarm_normal": 0.08333333333333333,
+     "by_scenario": {
+      "accident": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "cooling_failure": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "door_tamper": {
+       "detect": 0.06451612903225806,
+       "delay": 25.0
+      },
+      "frozen_sensor": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "location_spoof": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "replay": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "route_deviation": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "signal_silence": {
+       "detect": 0.9523809523809523,
+       "delay": 40.0
+      }
+     }
+    }
+   },
+   "AE": {
+    "cutoff": 0.19836431741714478,
+    "test": {
+     "false_alarm_normal": 0.010416666666666666,
+     "by_scenario": {
+      "accident": {
+       "detect": 0.1,
+       "delay": 100.0
+      },
+      "cooling_failure": {
+       "detect": 0.09090909090909091,
+       "delay": 60.0
+      },
+      "door_tamper": {
+       "detect": 0.4838709677419355,
+       "delay": 30.0
+      },
+      "frozen_sensor": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "location_spoof": {
+       "detect": 0.9473684210526315,
+       "delay": 0.0
+      },
+      "replay": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "route_deviation": {
+       "detect": 0.9090909090909091,
+       "delay": 25.0
+      },
+      "signal_silence": {
+       "detect": 0.14285714285714285,
+       "delay": 1140.0
+      }
+     }
+    }
+   },
+   "R": {
+    "test": {
+     "false_alarm_normal": 0.020833333333333332,
+     "by_scenario": {
+      "accident": {
+       "detect": 0.7,
+       "delay": 30.0
+      },
+      "cooling_failure": {
+       "detect": 0.36363636363636365,
+       "delay": 155.0
+      },
+      "door_tamper": {
+       "detect": 0.4838709677419355,
+       "delay": 20.0
+      },
+      "frozen_sensor": {
+       "detect": 1.0,
+       "delay": 30.0
+      },
+      "location_spoof": {
+       "detect": 1.0,
+       "delay": 0.0
+      },
+      "replay": {
+       "detect": 1.0,
+       "delay": 0.0
+      },
+      "route_deviation": {
+       "detect": 1.0,
+       "delay": 10.0
+      },
+      "signal_silence": {
+       "detect": 0.8095238095238095,
+       "delay": 60.0
+      }
+     }
+    }
+   }
+  },
+  "20261224": {
+   "IF": {
+    "cutoff": 0.7008796853968399,
+    "test": {
+     "false_alarm_normal": 0.0380952380952381,
+     "by_scenario": {
+      "accident": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "cooling_failure": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "door_tamper": {
+       "detect": 0.6538461538461539,
+       "delay": 10.0
+      },
+      "frozen_sensor": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "location_spoof": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "replay": {
+       "detect": 0.09090909090909091,
+       "delay": 460.0
+      },
+      "route_deviation": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "signal_silence": {
+       "detect": 0.9545454545454546,
+       "delay": 40.0
+      }
+     }
+    }
+   },
+   "AE": {
+    "cutoff": 0.18589037656784058,
+    "test": {
+     "false_alarm_normal": 0.0761904761904762,
+     "by_scenario": {
+      "accident": {
+       "detect": 0.3333333333333333,
+       "delay": 40.0
+      },
+      "cooling_failure": {
+       "detect": 0.125,
+       "delay": 300.0
+      },
+      "door_tamper": {
+       "detect": 0.7692307692307693,
+       "delay": 20.0
+      },
+      "frozen_sensor": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "location_spoof": {
+       "detect": 1.0,
+       "delay": 0.0
+      },
+      "replay": {
+       "detect": 0.0,
+       "delay": null
+      },
+      "route_deviation": {
+       "detect": 0.9285714285714286,
+       "delay": 20.0
+      },
+      "signal_silence": {
+       "detect": 0.6363636363636364,
+       "delay": 160.0
+      }
+     }
+    }
+   },
+   "R": {
+    "test": {
+     "false_alarm_normal": 0.047619047619047616,
+     "by_scenario": {
+      "accident": {
+       "detect": 0.7777777777777778,
+       "delay": 40.0
+      },
+      "cooling_failure": {
+       "detect": 0.125,
+       "delay": 230.0
+      },
+      "door_tamper": {
+       "detect": 0.6923076923076923,
+       "delay": 20.0
+      },
+      "frozen_sensor": {
+       "detect": 1.0,
+       "delay": 30.0
+      },
+      "location_spoof": {
+       "detect": 1.0,
+       "delay": 0.0
+      },
+      "replay": {
+       "detect": 1.0,
+       "delay": 0.0
+      },
+      "route_deviation": {
+       "detect": 1.0,
+       "delay": 10.0
+      },
+      "signal_silence": {
+       "detect": 0.8181818181818182,
+       "delay": 60.0
+      }
+     }
+    }
+   }
+  }
+ }
+}

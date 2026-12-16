@@ -1105,3 +1105,71 @@ select { width: 100%; min-width: 0; padding-right: 34px; appearance: none; text-
   dialog { padding: 18px; }
   table { font-size: 12px; }
 }
+
+/* Phase 4: print an incident report (Print or save as PDF) */
+#print-area{display:none}
+@media print{body>*:not(#print-area){display:none!important}#print-area{display:block!important;padding:24px;font-family:Arial,sans-serif}}
+
+/* ---------- Live simulation (Phase 6, frontend/sim.js) ---------- */
+.sim-setup .sim-scenarios { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.sim-scenarios button { text-align: left; display: flex; flex-direction: column; gap: 4px; }
+.sim-scenarios small { font-weight: 400; font-size: 13px; color: var(--on-surface-variant); }
+.sim-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 12px 0 16px; }
+.sim-form label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px; }
+.sim-form select, .sim-form input { padding: 9px 10px; border: 1px solid var(--outline-variant); border-radius: 8px; background: #fff; }
+.sim-batch-wrap { max-height: 340px; overflow: auto; }
+.sim-actions { display: flex; gap: 10px; margin: 14px 0 6px; flex-wrap: wrap; }
+.sim-load-check p { margin: 6px 0; }
+.sim-err { color: var(--error-text); background: var(--error-bg); padding: 8px 12px; border-radius: 8px; }
+.sim-warn { color: var(--warning-text); background: var(--warning-bg); padding: 8px 12px; border-radius: 8px; }
+.sim-ok { color: #135E2B; background: #E6F4EA; padding: 8px 12px; border-radius: 8px; }
+.sim-capacity label { font-size: 13px; font-weight: 600; }
+.sim-capacity .bar, .sim-progress .bar, .sim-score .bar { height: 10px; background: var(--surface-container); border-radius: 9999px; overflow: hidden; }
+.sim-capacity .bar i, .sim-progress .bar i, .sim-score .bar i { display: block; height: 100%; background: var(--primary-teal); border-radius: 9999px; transition: width .4s linear; }
+.sim-top { display: grid; grid-template-columns: auto auto minmax(240px, 1fr); gap: 12px 22px; align-items: center; margin-bottom: 14px; }
+.sim-top .sim-controls { grid-column: 1 / -1; }
+.sim-clock label, .sim-progress label { display: block; font-size: 12px; color: var(--on-surface-variant); margin-bottom: 4px; }
+.sim-clock strong { font-size: 20px; }
+.sim-level { display: flex; align-items: center; gap: 10px; }
+.sim-pill { color: #fff; font-weight: 800; padding: 6px 16px; border-radius: 9999px; font-size: 15px; letter-spacing: .02em; transition: background .3s; }
+.sim-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.sim-controls button, .sim-small { padding: 8px 12px; font-size: 14px; }
+.sim-speed { display: flex; gap: 6px; align-items: center; font-size: 13px; font-weight: 600; }
+.sim-speed select { padding: 7px; border-radius: 8px; border: 1px solid var(--outline-variant); }
+.sim-banner { background: #fff; border: 2px solid var(--primary-teal); border-radius: 12px; padding: 16px 20px; margin-bottom: 14px; }
+.sim-cargo { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0; }
+.sim-crate { border: 2px dashed var(--outline-variant); border-radius: 10px; padding: 10px; min-width: 200px; display: flex; flex-direction: column; gap: 2px; opacity: .55; transition: all .3s; }
+.sim-crate.in { border-style: solid; border-color: #1E8E3E; background: #E6F4EA; opacity: 1; }
+.sim-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 14px; align-items: start; }
+.sim-main, .sim-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.sim-side .card h2 { font-size: 17px; margin-bottom: 10px; }
+#sim-map { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--outline-variant); }
+.sim-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; margin-top: 8px; align-items: center; }
+.sim-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.sim-line { display: inline-block; width: 26px; height: 5px; border-radius: 3px; }
+.sim-line.dashed { background: repeating-linear-gradient(90deg, #7D93B5 0 7px, transparent 7px 12px); }
+.sim-ghost { display: inline-block; width: 14px; height: 14px; border: 2px dashed #555; border-radius: 50%; }
+.sim-sensors { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.sim-sensors div { background: var(--surface-low); border-radius: 8px; padding: 8px 10px; }
+.sim-sensors label { display: block; font-size: 12px; color: var(--on-surface-variant); }
+.sim-sensors strong { font-size: 15px; }
+.sim-sensors small { display: block; font-size: 11px; color: var(--on-surface-variant); }
+#sim-temp { width: 100%; height: auto; }
+.sim-batch { border-top: 1px solid var(--outline-variant); padding: 10px 0; display: flex; flex-direction: column; gap: 5px; }
+.sim-batch-head { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.sim-score { display: grid; grid-template-columns: 110px 1fr auto; gap: 8px; align-items: center; font-size: 13px; }
+.sim-small-text { font-size: 12.5px; color: var(--on-surface-variant); }
+.sim-group { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--on-surface-variant); margin: 8px 0 6px; }
+.sim-trig-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.sim-trig { padding: 7px 10px; font-size: 13px; }
+.sim-trig.on { background: var(--warning-bg); border-color: var(--warning); color: var(--warning-text); opacity: 1; }
+.sim-sched { font-size: 13px; margin: 10px 0 0 18px; }
+.sim-fac { padding: 8px 10px; border-radius: 8px; background: var(--surface-low); margin-bottom: 6px; display: flex; flex-direction: column; font-size: 13px; }
+.sim-fac.best { background: #E6F4EA; border: 1px solid #1E8E3E; }
+.sim-alert { border-left: 4px solid #E8A100; padding: 6px 10px; margin-bottom: 8px; background: var(--surface-low); border-radius: 0 8px 8px 0; }
+.sim-alert.critical { border-left-color: #C62828; background: #FFF1F0; }
+.sim-alert p { margin: 4px 0; font-size: 13.5px; }
+.sim-alert small { color: var(--on-surface-variant); }
+#sim-alerts { max-height: 520px; overflow: auto; }
+.sim-report { white-space: pre-wrap; font-size: 12px; background: var(--surface-low); padding: 10px; border-radius: 8px; max-height: 300px; overflow: auto; }
+@media (max-width: 1100px) { .sim-grid { grid-template-columns: 1fr; } .sim-top { grid-template-columns: 1fr 1fr; } }

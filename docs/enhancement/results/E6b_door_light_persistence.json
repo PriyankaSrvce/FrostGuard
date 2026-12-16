@@ -1,0 +1,29 @@
+{
+ "persistence=1": {
+  "normal_trips": 424,
+  "false_alarm_rate": 0.11556603773584906,
+  "tamper_trips": 96,
+  "detect_rate": 0.8333333333333334,
+  "breach_trips_warned": 77,
+  "warned_before_breach": 0.06493506493506493,
+  "median_lead_min": 0.0
+ },
+ "persistence=2": {
+  "normal_trips": 424,
+  "false_alarm_rate": 0.0,
+  "tamper_trips": 96,
+  "detect_rate": 0.5625,
+  "breach_trips_warned": 54,
+  "warned_before_breach": 0.0,
+  "median_lead_min": -10.0
+ },
+ "persistence=3": {
+  "normal_trips": 424,
+  "false_alarm_rate": 0.0,
+  "tamper_trips": 96,
+  "detect_rate": 0.3333333333333333,
+  "breach_trips_warned": 32,
+  "warned_before_breach": 0.0,
+  "median_lead_min": -20.0
+ }
+}

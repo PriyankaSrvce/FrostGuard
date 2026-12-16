@@ -1,0 +1,28 @@
+{
+ "format": "frostguard-sim-scenario/1",
+ "note": "SIMULATED. Replaying this file with the same database gives the same trip.",
+ "origin": "2",
+ "destination": "41",
+ "vehicle_id": "1",
+ "items": [
+  {
+   "batch_id": "BATCH-COV-202401-0200",
+   "doses": 5000.0
+  },
+  {
+   "batch_id": "BATCH-COR-202402-0071",
+   "doses": 5000.0
+  }
+ ],
+ "seed": 8,
+ "start": "2024-06-30T08:00:00",
+ "triggers": [
+  {
+   "kind": "door_open",
+   "start": 40,
+   "duration_steps": 6
+  }
+ ],
+ "title": "Door opened at an unplanned stop",
+ "description": "The van stops and the container is opened for an hour. Light in the sealed container and the long stop are raised; warm air pushes the temperature out of range."
+}
